@@ -42,9 +42,9 @@
     }
     $("summary-lines").innerHTML = lines
       .map(
-        (l) => `<div class="line">
-          <span class="name">${l.name}${l.qty > 1 ? ` ×${l.qty}` : ""}</span>
-          <span class="lt">${bmMoney(l.lineTotal)}</span>
+        (l) => `<div class=\"line\">
+          <span class=\"name\">${l.name}${l.qty > 1 ? ` ×${l.qty}` : ""}</span>
+          <span class=\"lt\">${bmMoney(l.lineTotal)}</span>
         </div>`
       )
       .join("");
@@ -55,13 +55,13 @@
   function renderTotals() {
     const subtotal = BMCart.subtotal();
     const ship = selectedRate ? selectedRate.amount : null;
-    const rows = [`<div class="row"><span>Subtotal</span><span>${bmMoney(subtotal)}</span></div>`];
+    const rows = [`<div class=\"row\"><span>Subtotal</span><span>${bmMoney(subtotal)}</span></div>`];
     rows.push(
-      `<div class="row"><span>Shipping</span><span>${
+      `<div class=\"row\"><span>Shipping</span><span>${
         ship === null ? "—" : ship === 0 ? "Free" : bmMoney(ship)
       }</span></div>`
     );
-    rows.push(`<div class="row grand"><span>Total</span><span>${bmMoney(subtotal + (ship || 0))}</span></div>`);
+    rows.push(`<div class=\"row grand\"><span>Total</span><span>${bmMoney(subtotal + (ship || 0))}</span></div>`);
     $("summary-totals").innerHTML = rows.join("");
   }
 
@@ -197,6 +197,19 @@
       const data = await res.json();
       if (!res.ok || !data.clientSecret) throw new Error(data.error || "Could not start payment.");
 
+      const shipRateObj = exRates.find((r) => r.id === exRateId);
+      const shipAmount = shipRateObj ? shipRateObj.amount : 0;
+      const subtotal = BMCart.subtotal();
+      if (window.BMOrders) {
+        window.BMOrders.add({
+          items: BMCart.lines().map((l) => ({ name: l.name, qty: l.qty, lineTotal: l.lineTotal, price: l.price, sku: l.sku })),
+          total: subtotal + shipAmount,
+          shippingAmount: shipAmount,
+          address: address,
+          status: "Processing (Hand-pouring)",
+        });
+      }
+
       const { error } = await getStripe().confirmPayment({
         elements: exElements,
         clientSecret: data.clientSecret,
@@ -233,7 +246,7 @@
     resetPayment();
     const ratesBtn = $("rates-btn");
     ratesBtn.disabled = true;
-    ratesBtn.innerHTML = `<span class="spinner"></span> Getting rates…`;
+    ratesBtn.innerHTML = `<span class=\"spinner\"></span> Getting rates…`;
     setMsg("");
     try {
       const rates = await fetchRates(readAddress());
@@ -279,7 +292,7 @@
     if (!selectedRate) return;
     const payBtn = $("pay-btn");
     payBtn.disabled = true;
-    payBtn.innerHTML = `<span class="spinner"></span> Loading payment…`;
+    payBtn.innerHTML = `<span class=\"spinner\"></span> Loading payment…`;
     setMsg("");
     try {
       const res = await fetch(CHECKOUT_URL, {
@@ -314,8 +327,21 @@
     paying = true;
     const submit = $("submit-payment");
     submit.disabled = true;
-    submit.innerHTML = `<span class="spinner"></span> Processing…`;
+    submit.innerHTML = `<span class=\"spinner\"></span> Processing…`;
     payMsg("");
+
+    const subtotal = BMCart.subtotal();
+    const shipAmount = selectedRate ? selectedRate.amount : 0;
+    if (window.BMOrders) {
+      window.BMOrders.add({
+        items: BMCart.lines().map((l) => ({ name: l.name, qty: l.qty, lineTotal: l.lineTotal, price: l.price, sku: l.sku })),
+        total: subtotal + shipAmount,
+        shippingAmount: shipAmount,
+        address: readAddress(),
+        status: "Processing (Hand-pouring)",
+      });
+    }
+
     const { error, paymentIntent } = await getStripe().confirmPayment({
       elements,
       confirmParams: { return_url: location.origin + "/success.html" },
