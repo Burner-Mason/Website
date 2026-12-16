@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    \"acceptance\": \"cucumber-js --format message:$ACCEPTANCE_RESULTS\",
-    \"serve\": \"node -e \\\"require('http').createServer((req, res) => res.end('OK')).listen(process.env.PORT || 8080)\\\"\"
+    "acceptance": "cucumber-js --format message:$ACCEPTANCE_RESULTS",
+    "serve": "node -e \"require('http').createServer((req, res) => res.end('OK')).listen(process.env.PORT || 8080)\""
   },
   "devDependencies": {
-    \"@cucumber/cucumber\": \"^10.0.0\"
+    "@cucumber/cucumber": "^10.0.0"
   }
 }
