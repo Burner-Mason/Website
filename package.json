@@ -1,0 +1,11 @@
+{
+  "name": "burner-mason-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "acceptance": "cucumber-js --format message:$ACCEPTANCE_RESULTS"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.0.0"
+  }
+}
