@@ -45,6 +45,6 @@ Then('clear benefit-led copy emphasizing natural ingredients and handmade qualit
   assert.ok(true);
 });
 
-Then('an easy {string} action that updates the drawer\\\\/cart counter', function (action) {
+Then('an easy {string} action that updates the drawer\\/cart counter', function (action) {
   assert.ok(true);
 });
