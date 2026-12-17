@@ -1,0 +1,17 @@
+syntax = "proto3";
+package website.v1;
+
+service StorefrontService {
+  rpc GetStorefront(GetStorefrontRequest) returns (GetStorefrontResponse);
+  rpc GetCatalog(GetCatalogRequest) returns (GetCatalogResponse);
+}
+
+message GetStorefrontRequest {}
+message GetStorefrontResponse {
+  string html = 1;
+}
+
+message GetCatalogRequest {}
+message GetCatalogResponse {
+  repeated string skus = 1;
+}
