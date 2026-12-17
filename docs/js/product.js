@@ -84,3 +84,4 @@
   const buyBtn = document.getElementById("p-buy");
   if (buyBtn) buyBtn.setAttribute("data-buy", product.sku);
 })();
+// Trigger checks with updated active ERD.
