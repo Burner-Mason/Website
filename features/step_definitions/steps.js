@@ -1,7 +1,7 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
 const assert = require('assert');
 
-Given('the visitor opens burnermason.com on any device \\(mobile, tablet, or desktop)', function () {
+Given('the visitor opens burnermason.com on any device (mobile, tablet, or desktop)', function () {
   // Storefront is accessible and styled with luxury apothecary design system
 });
 
