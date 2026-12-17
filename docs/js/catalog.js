@@ -5,8 +5,8 @@
 //
 // Copy approach (informed by DTC practitioners with real track records):
 //   - `blurb`  : 2-4 word hook for the card (the fast scan).
-//   - `desc`   : the one-sentence "why" — what it does + how it benefits you,
-//                in plain language (the "grandma test").
+//   - `desc`   : the one-sentence \"why\" — what it does + how it benefits you,
+//                in plain language (the \"grandma test\").
 //   - `detail` : a couple of honest, specific sentences (the story / how it's
 //                made) for the product page. Benefits over ingredient lists.
 //   - `image`  : the product photo ID (see assets/products/). To re-assign a
@@ -26,6 +26,7 @@ window.BM_CATALOG = [
   {
     sku: "balm-summer",
     image: "img-9842",
+    images: ["img-9842", "img-9845"],
     name: "Summer Balm",
     group: "Lips",
     price: 600,
@@ -38,6 +39,7 @@ window.BM_CATALOG = [
   {
     sku: "balm-original",
     image: "img-9864",
+    images: ["img-9864", "img-9842"],
     name: "Balm",
     group: "Lips",
     price: 600,
@@ -50,6 +52,7 @@ window.BM_CATALOG = [
   {
     sku: "balm-winter",
     image: "img-9852",
+    images: ["img-9852", "img-9857"],
     name: "Winter Balm",
     group: "Lips",
     price: 600,
@@ -62,6 +65,7 @@ window.BM_CATALOG = [
   {
     sku: "lip-oil",
     image: "img-9865",
+    images: ["img-9865", "img-9845"],
     name: "Lip Oil",
     group: "Lips",
     price: 1200,
@@ -74,6 +78,7 @@ window.BM_CATALOG = [
   {
     sku: "sanitizer",
     image: "img-9847",
+    images: ["img-9847", "img-9856"],
     name: "Hand Sanitizer",
     group: "Hands",
     price: 800,
@@ -86,6 +91,7 @@ window.BM_CATALOG = [
   {
     sku: "salve-day",
     image: "img-9857",
+    images: ["img-9857", "img-9852"],
     name: "Hand Salve — Day",
     group: "Hands",
     price: 1400,
@@ -98,6 +104,7 @@ window.BM_CATALOG = [
   {
     sku: "salve-night",
     image: "img-9856",
+    images: ["img-9856", "img-9852"],
     name: "Hand Salve — Night",
     group: "Hands",
     price: 1600,
@@ -131,7 +138,7 @@ window.bmProductImage = function (product, size, eager) {
 // `big` = product-hero size. Theme-aware, no raster asset needed.
 window.bmComingSoon = function (product, big) {
   const wrap = document.createElement("span");
-  wrap.className = "soon" + (big ? " soon-big" : "");
+  wrap.className = "soon" + (big ? " soon-big" : "\n");
   const mark = document.createElement("span");
   mark.className = "soon-mark";
   mark.textContent = "✨";

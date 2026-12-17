@@ -16,9 +16,107 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    /* Warm Organic Wellness Redesign Font and Color System for Product Page */
+    body, button, input, select, textarea {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    h1, h2, h3, h4, .serif {
+      font-family: 'Playfair Display', "EB Garamond", Georgia, "Times New Roman", serif;
+    }
+    
+    /* Earthy Clay CTA button styling */
+    #p-add {
+      background-color: #B06F59 !important; /* clay-500 */
+      border-color: #B06F59 !important;
+      color: #FDFAF5 !important; /* cream-50 */
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    #p-add:hover {
+      background-color: #9A5B45 !important; /* clay-600 */
+      border-color: #9A5B45 !important;
+    }
+
+    /* Thumbnail switcher gallery styles */
+    .product-thumbnails {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .thumb-btn {
+      width: 64px;
+      height: 64px;
+      padding: 0;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--cream-2);
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.1s ease;
+    }
+    .thumb-btn:hover {
+      border-color: #B06F59; /* clay-500 */
+    }
+    .thumb-btn.active {
+      border-color: #B06F59; /* clay-500 */
+      box-shadow: 0 0 0 2px #B06F59;
+    }
+    .thumb-btn picture, .thumb-btn img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Trust badges responsive grid layout */
+    .trust-badge-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 32px 0;
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 768px) {
+      .trust-badge-bar {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+    .trust-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .trust-badge-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .trust-badge-content h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      margin: 0 0 6px;
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .trust-badge-content p {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      line-height: 1.4;
+      margin: 0;
+      color: var(--ink-soft);
+    }
+  </style>
 </head>
 <body>
   <div class="strip">Free shipping on orders over $35</div>
@@ -42,8 +140,11 @@
 
       <div id="product-detail">
         <div class="product-grid">
-          <div class="product-visual">
-            <span class="mark big" id="p-mark"></span>
+          <div class="product-visual-container">
+            <div class="product-visual">
+              <span class="mark big" id="p-mark"></span>
+            </div>
+            <div class="product-thumbnails" id="product-thumbnails"></div>
           </div>
           <div class="product-info">
             <div class="eyebrow" id="p-group"></div>
@@ -54,7 +155,32 @@
 
             <div class="buy">
               <button class="btn block" id="p-buy" data-buy="">Buy it now</button>
-              <button class="btn block ghost" id="p-add" data-add="">Add to cart</button>
+              <button class="btn block" id="p-add" data-add="">Add to cart</button>
+            </div>
+
+            <!-- Trust badges bar -->
+            <div class="trust-badge-bar">
+              <div class="trust-badge">
+                <span class="trust-badge-icon">🌿</span>
+                <div class="trust-badge-content">
+                  <h4>100% Natural Ingredients</h4>
+                  <p>Pure, organic plant oils and waxes with zero synthetic fragrances or parabens.</p>
+                </div>
+              </div>
+              <div class="trust-badge">
+                <span class="trust-badge-icon">⚗️</span>
+                <div class="trust-badge-content">
+                  <h4>Small Batch Handmade in Washington</h4>
+                  <p>Carefully poured and batched by artisans in Washington state.</p>
+                </div>
+              </div>
+              <div class="trust-badge">
+                <span class="trust-badge-icon">🐇</span>
+                <div class="trust-badge-content">
+                  <h4>Cruelty-Free & Sustainably Sourced</h4>
+                  <p>Ethically sourced ingredients, zero animal testing, and eco-friendly packaging.</p>
+                </div>
+              </div>
             </div>
 
             <ul class="product-meta">

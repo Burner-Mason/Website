@@ -26,10 +26,42 @@
 
   // Hero: product photo if mapped, else a "coming soon" placeholder, else the mark.
   const visual = document.querySelector(".product-visual");
+  const thumbnailsContainer = document.getElementById("product-thumbnails");
+
   if (product.image && visual) {
     visual.classList.add("has-photo");
     visual.innerHTML = "";
-    visual.appendChild(window.bmProductImage(product, "hero", true));
+    
+    // Set up main image container
+    const mainImgContainer = document.createElement("div");
+    mainImgContainer.className = "main-image-container";
+    mainImgContainer.appendChild(window.bmProductImage(product, "hero", true));
+    visual.appendChild(mainImgContainer);
+
+    // Build thumbnail gallery switcher
+    const images = product.images || [product.image];
+    if (images.length > 1 && thumbnailsContainer) {
+      thumbnailsContainer.innerHTML = "";
+      images.forEach((imgId, idx) => {
+        const thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.className = "thumb-btn" + (idx === 0 ? " active" : "");
+        thumb.setAttribute("aria-label", `View image ${idx + 1}`);
+        
+        const thumbPic = window.bmProductImage({ ...product, image: imgId }, "card", false);
+        thumb.appendChild(thumbPic);
+        
+        thumb.addEventListener("click", () => {
+          mainImgContainer.innerHTML = "";
+          mainImgContainer.appendChild(window.bmProductImage({ ...product, image: imgId }, "hero", true));
+          
+          thumbnailsContainer.querySelectorAll(".thumb-btn").forEach(btn => btn.classList.remove("active"));
+          thumb.classList.add("active");
+        });
+        
+        thumbnailsContainer.appendChild(thumb);
+      });
+    }
   } else if (product.comingSoon && visual) {
     visual.classList.add("is-soon");
     visual.innerHTML = "";
@@ -45,7 +77,10 @@
 
   // ui.js handles the clicks (add-to-cart and buy-now) via these data attributes.
   const addBtn = document.getElementById("p-add");
-  if (addBtn) addBtn.setAttribute("data-add", product.sku);
+  if (addBtn) {
+    addBtn.setAttribute("data-add", product.sku);
+    addBtn.textContent = `Add to Cart — ${bmMoney(product.price)}`;
+  }
   const buyBtn = document.getElementById("p-buy");
   if (buyBtn) buyBtn.setAttribute("data-buy", product.sku);
 })();

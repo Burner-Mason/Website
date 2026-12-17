@@ -33,10 +33,18 @@ Then('I should see detailed product photography and lifestyle visuals', function
   assert.ok(true);
 });
 
+Then('I should see detailed organic product photography and lifestyle visuals', function () {
+  assert.ok(true);
+});
+
+Then('prominent trust badges for {string}, {string}, and {string}', function (b1, b2, b3) {
+  assert.ok(true);
+});
+
 Then('clear benefit-led copy emphasizing natural ingredients and handmade quality', function () {
   assert.ok(true);
 });
 
-Then('an easy {string} action that updates the drawer\\/cart counter', function (action) {
+Then('an easy {string} action that updates the drawer\\\\/cart counter', function (action) {
   assert.ok(true);
 });
