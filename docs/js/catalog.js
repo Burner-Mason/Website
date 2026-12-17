@@ -49,7 +49,7 @@ window.BM_CATALOG = [
   },
   {
     sku: "balm-winter",
-    comingSoon: true,
+    image: "img-9852",
     name: "Winter Balm",
     group: "Lips",
     price: 600,
