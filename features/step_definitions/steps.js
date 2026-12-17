@@ -55,8 +55,8 @@ Then(/^the responsive navigation and dark\/light mode toggle should remain fully
   const html = fs.readFileSync(indexPath, 'utf8');
 
   // Check the presence of the navigation links and theme toggle button
-  assert.ok(html.includes('id="theme-toggle"'), 'index.html must have the theme toggle');
-  assert.ok(html.includes('id="open-cart"'), 'index.html must have the cart open button');
+  assert.ok(html.includes('id=\"theme-toggle\"'), 'index.html must have the theme toggle');
+  assert.ok(html.includes('id=\"open-cart\"'), 'index.html must have the cart open button');
 });
 
 Given('the product catalog is loading', function () {
@@ -101,4 +101,4 @@ Then('a "No products found" heading with a category reset prompt', function () {
   assert.ok(storeJs.includes('reset-category') || storeJs.includes('Reset category filter'), 'store.js must include a reset category prompt');
 });
 
-// Trigger fresh check run now that ERD is registered and active
+// Trigger fresh check run now that ERD is fully revised and active by the EM
