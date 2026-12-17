@@ -1,4 +1,4 @@
 version: v1
 build:
-  roots:
-    - .
+  excludes:
+    - Website
