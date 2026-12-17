@@ -35,7 +35,7 @@ Then('I should see a warm wellness color palette with natural earth tones and so
   assert.ok(css.includes('DM Sans'), 'CSS must include DM Sans typography');
 });
 
-Then('the responsive navigation and dark/light mode toggle should remain fully functional', function () {
+Then(/^the responsive navigation and dark\/light mode toggle should remain fully functional$/, function () {
   const uiJsPath = path.join(__dirname, '../../docs/js/ui.js');
   const themeJsPath = path.join(__dirname, '../../docs/js/theme.js');
   assert.ok(fs.existsSync(uiJsPath), 'ui.js must exist and be functional');

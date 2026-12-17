@@ -1,0 +1,8 @@
+version: v1
+name: buf.build/burner-mason/website
+lint:
+  use:
+    - DEFAULT
+breaking:
+  use:
+    - FILE
