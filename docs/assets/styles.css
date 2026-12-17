@@ -228,7 +228,7 @@ a:hover { color: var(--sage-deep); }
 .card-media img { transition: transform 0.4s ease; }
 .card:hover .card-media img { transform: scale(1.04); }
 .card-media.is-mark { display: grid; place-items: center; }
-/* \"Coming soon\" placeholder (cards + product hero). */
+/* "Coming soon" placeholder (cards + product hero). */
 .card-media.is-soon, .product-visual.is-soon {
   display: grid; place-items: center;
   background:
@@ -238,7 +238,7 @@ a:hover { color: var(--sage-deep); }
 .soon { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 16px; }
 .soon-mark { font-size: 30px; line-height: 1; filter: saturate(1.1); animation: soon-bob 3s ease-in-out infinite; }
 .soon-label {
-  font-family: \"EB Garamond\", Georgia, serif; font-size: 17px; color: var(--sage-deep);
+  font-family: "EB Garamond", Georgia, serif; font-size: 17px; color: var(--sage-deep);
 }
 .soon-big { gap: 12px; }
 .soon-big .soon-mark { font-size: 56px; }
@@ -249,7 +249,7 @@ a:hover { color: var(--sage-deep); }
   width: 44px; height: 44px;
   border: 1px solid var(--sage); border-radius: 999px;
   display: grid; place-items: center;
-  font-family: \"EB Garamond\", Georgia, serif;
+  font-family: "EB Garamond", Georgia, serif;
   color: var(--sage-deep); font-size: 18px;
 }
 .card h3 { font-size: 21px; margin: 0 0 6px; }
@@ -257,7 +257,7 @@ a:hover { color: var(--sage-deep); }
 .card-link { display: flex; flex-direction: column; flex: 1; color: inherit; }
 .card-link:hover h3 { color: var(--sage-deep); }
 .card .row { display: flex; align-items: center; justify-content: space-between; }
-.card .price { font-family: \"EB Garamond\", Georgia, serif; font-size: 20px; }
+.card .price { font-family: "EB Garamond", Georgia, serif; font-size: 20px; }
 
 /* ---- Product detail page ---- */
 .product { padding: 40px 0 72px; }
@@ -276,17 +276,17 @@ a:hover { color: var(--sage-deep); }
 .mark.big {
   width: 120px; height: 120px; border: 1px solid var(--sage); border-radius: 999px;
   display: grid; place-items: center;
-  font-family: \"EB Garamond\", Georgia, serif; color: var(--sage-deep); font-size: 52px;
+  font-family: "EB Garamond", Georgia, serif; color: var(--sage-deep); font-size: 52px;
 }
 .product-info .eyebrow { text-transform: uppercase; letter-spacing: 0.22em; font-size: 12px; color: var(--sage-deep); margin-bottom: 12px; }
 .product-info h1 { font-size: clamp(34px, 5vw, 48px); margin: 0 0 10px; }
-.product-info .price { font-family: \"EB Garamond\", Georgia, serif; font-size: 26px; margin: 0 0 24px; }
+.product-info .price { font-family: "EB Garamond", Georgia, serif; font-size: 26px; margin: 0 0 24px; }
 .product-info .lead { font-size: 19px; margin: 0 0 16px; }
 .product-info .detail { color: var(--ink-soft); margin: 0 0 28px; }
 .buy { max-width: 320px; margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
 .product-meta { list-style: none; padding: 0; margin: 0 0 24px; border-top: 1px solid var(--line); }
 .product-meta li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; display: flex; gap: 10px; align-items: baseline; }
-.product-meta li::before { content: \"—\"; color: var(--sage); }
+.product-meta li::before { content: "—"; color: var(--sage); }
 .patron-note { font-style: italic; color: var(--ink-soft); font-size: 15px; }
 .notfound { text-align: center; padding: 80px 0; }
 
@@ -332,7 +332,7 @@ a:hover { color: var(--sage-deep); }
 /* ---- Cart drawer ---- */
 .drawer-backdrop {
   position: fixed; inset: 0; background: rgba(43, 40, 37, 0.35);
-  opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 40;
+  opacity: 0; pointer-events: pointer-events; transition: opacity 0.25s ease; z-index: 40;
 }
 .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 .drawer {
@@ -356,7 +356,7 @@ a:hover { color: var(--sage-deep); }
   display: grid; grid-template-columns: 1fr auto; gap: 4px 12px;
   padding: 18px 0; border-bottom: 1px solid var(--line);
 }
-.line .name { font-family: \"EB Garamond\", Georgia, serif; font-size: 18px; }
+.line .name { font-family: "EB Garamond", Georgia, serif; font-size: 18px; }
 .line .lt { font-variant-numeric: tabular-nums; }
 .qty { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); }
 .qty button { width: 30px; height: 30px; border: none; background: none; cursor: pointer; font-size: 16px; color: var(--ink-soft); }
@@ -366,7 +366,7 @@ a:hover { color: var(--sage-deep); }
 .line .rm:hover { color: var(--clay-deep); }
 
 .subtotal { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-.subtotal .amt { font-family: \"EB Garamond\", Georgia, serif; font-size: 24px; font-variant-numeric: tabular-nums; }
+.subtotal .amt { font-family: "EB Garamond", Georgia, serif; font-size: 24px; font-variant-numeric: tabular-nums; }
 .ship-hint { font-size: 13px; color: var(--ink-soft); margin: 0 0 16px; }
 .ship-hint.met { color: var(--ok); }
 .empty { color: var(--ink-soft); text-align: center; padding: 48px 0; }
@@ -397,11 +397,11 @@ a:hover { color: var(--sage-deep); }
 
 .totals { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
 .totals .row { display: flex; justify-content: space-between; padding: 4px 0; color: var(--ink-soft); font-size: 15px; }
-.totals .row.grand { color: var(--ink); font-family: \"EB Garamond\", Georgia, serif; font-size: 22px; padding-top: 10px; }
+.totals .row.grand { color: var(--ink); font-family: "EB Garamond", Georgia, serif; font-size: 22px; padding-top: 10px; }
 
 .note { font-size: 13px; color: var(--ink-soft); }
 .ece-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--ink-soft); font-size: 13px; letter-spacing: 0.04em; }
-.ece-divider::before, .ece-divider::after { content: \"\"; flex: 1; height: 1px; background: var(--line); }
+.ece-divider::before, .ece-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .msg { padding: 12px 14px; border-radius: var(--radius); font-size: 14px; margin: 12px 0; }
 .msg.err { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-line); }
 .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: -2px; }
@@ -433,7 +433,7 @@ a:hover { color: var(--sage-deep); }
 .story { padding: 64px 0 8px; }
 .story-body { max-width: 680px; }
 .story-lead {
-  font-family: \"EB Garamond\", Georgia, serif;
+  font-family: "EB Garamond", Georgia, serif;
   font-size: clamp(23px, 3.4vw, 30px); line-height: 1.42;
   margin: 0 0 16px; color: var(--ink);
 }
@@ -446,7 +446,7 @@ a:hover { color: var(--sage-deep); }
 .pullquote {
   margin: 56px 0; padding: 4px 0 4px 28px;
   border-left: 2px solid var(--sage);
-  font-family: \"EB Garamond\", Georgia, serif; font-style: italic;
+  font-family: "EB Garamond", Georgia, serif; font-style: italic;
   font-size: clamp(26px, 4.4vw, 40px); line-height: 1.22; color: var(--ink);
 }
 
@@ -456,13 +456,13 @@ a:hover { color: var(--sage-deep); }
   display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: baseline;
 }
 .manifesto .term {
-  font-family: \"EB Garamond\", Georgia, serif; font-size: 20px;
+  font-family: "EB Garamond", Georgia, serif; font-size: 20px;
   color: var(--clay-deep); white-space: nowrap;
 }
 .manifesto .def { margin: 0; color: var(--ink-soft); font-size: 16px; }
 
 .signature { margin-top: 48px; }
-.signature .by { font-family: \"EB Garamond\", Georgia, serif; font-size: 22px; font-style: italic; }
+.signature .by { font-family: "EB Garamond", Georgia, serif; font-size: 22px; font-style: italic; }
 .signature .loc { color: var(--ink-soft); font-size: 14px; letter-spacing: 0.04em; margin-top: 4px; }
 
 @media (max-width: 560px) {
