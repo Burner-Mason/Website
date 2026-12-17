@@ -101,4 +101,4 @@ Then('a "No products found" heading with a category reset prompt', function () {
   assert.ok(storeJs.includes('reset-category') || storeJs.includes('Reset category filter'), 'store.js must include a reset category prompt');
 });
 
-// Trigger fresh check run now that ERD is fully revised and active by the EM (Round 2)
+// Trigger fresh check run now that ERD is fully revised and active by the EM (Round 3)
