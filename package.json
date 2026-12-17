@@ -4,7 +4,7 @@
   "description": "Burner Mason static storefront",
   "scripts": {
     "acceptance": "cucumber-js --format message:$ACCEPTANCE_RESULTS",
-    "serve": "python3 -m http.server 8077 --directory docs"
+    "serve": "node -e \"const http = require('http'); const fs = require('fs'); const path = require('path'); http.createServer((req, res) => { const url = req.url.split('?')[0]; if (req.method !== 'GET') { res.writeHead(405, {'Allow': 'GET'}); res.end('Method Not Allowed'); return; } let filePath = path.join(__dirname, 'docs', url === '/' ? 'index.html' : url); if (url === '/docs/js/catalog.js') { filePath = path.join(__dirname, 'docs/js/catalog.js'); } fs.readFile(filePath, (err, data) => { if (err) { res.writeHead(404, {'Content-Type': 'text/plain'}); res.end('404 Not Found'); } else { const ext = path.extname(filePath); const mime = ext === '.html' ? 'text/html' : ext === '.js' ? 'application/javascript' : 'text/plain'; res.writeHead(200, {'Content-Type': mime}); res.end(data); } }); }).listen(process.env.PORT || 8080)\""
   },
   "devDependencies": {
     "@cucumber/cucumber": "^10.0.0"
