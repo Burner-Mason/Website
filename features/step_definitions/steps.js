@@ -50,7 +50,7 @@ Then('I should see engaging product cards featuring high-quality organic product
   assert.ok(css.includes('.card-media') || css.includes('.product-visual'), 'CSS must style product images container');
 });
 
-Then('the responsive navigation and dark\\\\/light mode toggle should remain fully functional', function () {
+Then(/^the responsive navigation and dark\/light mode toggle should remain fully functional$/, function () {
   const indexPath = path.join(__dirname, '../../docs/index.html');
   const html = fs.readFileSync(indexPath, 'utf8');
 
