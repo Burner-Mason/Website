@@ -1,0 +1,12 @@
+{
+  \"name\": \"burner-mason-website\",
+  \"version\": \"1.0.0\",
+  \"description\": \"Burner Mason static storefront\",
+  \"scripts\": {
+    \"acceptance\": \"cucumber-js --format message:$ACCEPTANCE_RESULTS\",
+    \"serve\": \"python3 -m http.server 8077 --directory docs\"
+  },
+  \"devDependencies\": {
+    \"@cucumber/cucumber\": \"^10.0.0\"
+  }
+}
