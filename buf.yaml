@@ -1,4 +1,4 @@
 version: v1
-lint:
-  except:
-    - PACKAGE_DIRECTORY_MATCH
+build:
+  excludes:
+    - node_modules
