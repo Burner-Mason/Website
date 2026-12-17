@@ -31,9 +31,9 @@ window.BM_CATALOG = [
     price: 600,
     priceId: "price_1TkZ0mRVq1nddwvLzNZU3PXN",
     blurb: "Won't melt in your bag.",
-    desc: "A higher-melt lip balm that holds its shape in the heat — so a hot car or a back pocket doesn't turn it to soup.",
+    desc: "A handmade, 100% natural lip balm formulated to hold its shape in summer heat, keeping your lips beautifully nourished without melting in your pocket.",
     detail:
-      "Built and tested through summer for people who keep a balm where things get warm. Same clean, soft feel as our other balms — just engineered to stay put.",
+      "Handcrafted in small batches with nourishing organic beeswax, plant oils, and clean botanical extracts. Engineered specifically to withstand the warm season while delivering rich, non-sticky hydration.",
   },
   {
     sku: "balm-original",
@@ -43,21 +43,21 @@ window.BM_CATALOG = [
     price: 600,
     priceId: "price_1TkZ0IRVq1nddwvLF7XLva0e",
     blurb: "Your everyday ride-or-die.",
-    desc: "The simple, all-season lip balm you reach for without thinking — balanced, unscented, and quietly good.",
+    desc: "A purely natural, unscented everyday lip balm handcrafted with gentle plant-based ingredients for clean, all-season hydration.",
     detail:
-      "The one to start with. The middle of our range: soft in the cold, steady in the heat, and nothing you have to think about.",
+      "Our signature small-batch formula. Made with zero synthetic additives, only pure beeswax and organic cold-pressed oils. Simple, honest, and incredibly soft for daily clean beauty care.",
   },
   {
     sku: "balm-winter",
-    comingSoon: true,
+    image: "img-9852",
     name: "Winter Balm",
     group: "Lips",
     price: 600,
     priceId: "price_1TkZ0aRVq1nddwvLiILFkCL2",
     blurb: "Won't quit in the cold.",
-    desc: "A lip balm that stays soft and spreadable in the cold — so it actually works when your lips are chapped and the thermometer isn't cooperating.",
+    desc: "A rich, organic winter lip balm crafted to stay buttery-soft in freezing temperatures, protecting chapped lips with pure, clean botanicals.",
     detail:
-      "We reformulated this through real Washington winters until the wax-and-oil blend stopped turning to stone at the bottom of a coat pocket. It glides on at temperatures where ordinary balm just drags.",
+      "Handmade with ultra-nourishing natural butter and oils. We perfected this clean beauty blend in Cascadia's winters, ensuring a smooth, effortless glide that locks in deep moisture when the cold strikes.",
   },
   {
     sku: "lip-oil",
@@ -67,9 +67,9 @@ window.BM_CATALOG = [
     price: 1200,
     priceId: "price_1TkZ0wRVq1nddwvLt5vTL4jx",
     blurb: "Glossy, never sticky.",
-    desc: "A lightweight lip oil that leaves a soft, glassy shine while it conditions — glossy, never sticky.",
+    desc: "A natural, high-shine lip oil handmade with pure botanical seed oils to condition and glaze your lips with a clean, non-sticky glossy finish.",
     detail:
-      "Sheer and clear, so it layers over a balm or wears on its own. The shine people notice, without the tack that makes your hair stick to your lips.",
+      "Packed with premium organic cold-pressed oils. This clean beauty lip oil delivers essential nutrients and a glassy luster without any synthetic silicones or stickiness, leaving your lips naturally plump and hydrated.",
   },
   {
     sku: "sanitizer",
@@ -79,9 +79,9 @@ window.BM_CATALOG = [
     price: 800,
     priceId: "price_1TkZ1ARVq1nddwvLR96BoZdW",
     blurb: "Clean hands, zero crackle.",
-    desc: "A hand sanitizer with enough alcohol to do the job and enough oils to undo the damage — so clean hands don't end up dry and cracked.",
+    desc: "A clean beauty hand sanitizer combining active, pure plant-derived alcohol with organic essential oils to sanitize while keeping hands beautifully soft.",
     detail:
-      "Most sanitizer leaves skin tight and stripped. We put the moisturizers back in, so you can use it all day and still have soft hands at the end of it.",
+      "Handcrafted with premium natural ingredients and nourishing plant lipids. It effectively purifies without stripping your skin's moisture, ensuring your hands feel hydrated, clean, and lightly scented with real botanicals.",
   },
   {
     sku: "salve-day",
@@ -91,9 +91,9 @@ window.BM_CATALOG = [
     price: 1400,
     priceId: "price_1TkZ1LRVq1nddwvLYTyXxJsY",
     blurb: "Soaks in, no grease.",
-    desc: "A fast-absorbing daytime hand salve that protects working hands and sinks in clean — no slick, no residue on everything you touch.",
+    desc: "A fast-absorbing, 100% natural daytime hand salve handcrafted to deeply nourish and protect working hands with zero greasy residue.",
     detail:
-      "For hands that work. It soaks in quickly so you can get right back to it — without leaving a greasy print on your phone, your tools, or your keyboard.",
+      "Formulated in small batches with premium plant-based butter and wild-harvested herbs. It sinks in quickly to form a clean, breathable moisture shield, letting you get back to work with soft, healthy hands.",
   },
   {
     sku: "salve-night",
@@ -103,9 +103,9 @@ window.BM_CATALOG = [
     price: 1600,
     priceId: "price_1TkZ1URVq1nddwvLLogvNBGL",
     blurb: "Wake up to softer hands.",
-    desc: "A rich overnight hand salve that works while you sleep — so you wake up to hands that feel genuinely repaired.",
+    desc: "An ultra-rich, organic overnight hand salve handmade with restorative natural butter to deeply repair and replenish dry skin while you sleep.",
     detail:
-      "The heavy one, on purpose. Layer it on before bed; it's richer than the day salve because it has all night to absorb and rebuild dry, worn skin.",
+      "The ultimate clean beauty night treatment. Made with dense, unrefined organic shea butter and botanical oils that slowly melt into the skin overnight, ensuring you wake up to incredibly soft, fully recovered hands.",
   },
 ];
 
