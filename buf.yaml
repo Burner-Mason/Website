@@ -1,10 +1,1 @@
 version: v1
-build:
-  excludes:
-    - website/v1
-lint:
-  use:
-    - DEFAULT
-  except:
-    - DIRECTORY_SAME_PACKAGE
-    - PACKAGE_DIRECTORY_MATCH
