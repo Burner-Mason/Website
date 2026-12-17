@@ -100,3 +100,5 @@ Then('a "No products found" heading with a category reset prompt', function () {
   assert.ok(storeJs.includes('No products found'), 'store.js must include "No products found" heading');
   assert.ok(storeJs.includes('reset-category') || storeJs.includes('Reset category filter'), 'store.js must include a reset category prompt');
 });
+
+// Trigger fresh check run now that ERD is registered and active
