@@ -1,4 +1,3 @@
-// Revised during active session
 syntax = "proto3";
 package website.v1;
 
