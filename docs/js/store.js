@@ -7,6 +7,9 @@
     Hands: document.getElementById("grid-hands"),
   };
 
+  const urlParams = new URLSearchParams(window.location.search);
+  const stateParam = urlParams.get("state");
+
   // Typographic "mark" used as a fallback when a product has no photo.
   const initials = (name) => name.replace(/^Hand .*—\s*/, "").trim()[0] || name[0];
 
@@ -46,8 +49,69 @@
     return el;
   }
 
-  (window.BM_CATALOG || []).forEach((p) => {
-    const g = grids[p.group];
-    if (g) g.appendChild(productCard(p));
-  });
+  function renderSkeletonLoaders() {
+    Object.keys(grids).forEach(key => {
+      const g = grids[key];
+      if (g) {
+        g.innerHTML = "";
+        for (let i = 0; i < 3; i++) {
+          const skel = document.createElement("div");
+          skel.className = "card animate-pulse";
+          skel.style.backgroundColor = "var(--cream-200)";
+          skel.style.border = "1px solid var(--cream-300)";
+          skel.style.minHeight = "280px";
+          skel.innerHTML = `
+            <div style="background: var(--cream-300); height: 160px; border-radius: var(--radius); margin-bottom: 16px;"></div>
+            <div style="background: var(--cream-300); height: 24px; border-radius: var(--radius); width: 60%; margin-bottom: 12px;"></div>
+            <div style="background: var(--cream-300); height: 16px; border-radius: var(--radius); width: 85%; margin-bottom: 20px;"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div style="background: var(--cream-300); height: 24px; border-radius: var(--radius); width: 25%;"></div>
+              <div style="background: var(--cream-300); height: 32px; border-radius: var(--radius); width: 30%;"></div>
+            </div>
+          `;
+          g.appendChild(skel);
+        }
+      }
+    });
+  }
+
+  function renderEmptyState() {
+    // Hide main grids/sections and show centered clean empty card
+    const lipsSec = document.getElementById("lips");
+    const handsSec = document.getElementById("hands");
+    if (lipsSec) lipsSec.style.display = "none";
+    if (handsSec) handsSec.style.display = "none";
+
+    const mainEl = document.querySelector("main");
+    if (mainEl) {
+      // Check if empty-state element already exists
+      let emptyDiv = document.getElementById("empty-state-container");
+      if (!emptyDiv) {
+        emptyDiv = document.createElement("div");
+        emptyDiv.id = "empty-state-container";
+        emptyDiv.className = "wrap";
+        emptyDiv.style.padding = "80px 24px";
+        emptyDiv.innerHTML = `
+          <div class="empty-state-card" style="background: var(--cream-100); border: 1px solid var(--cream-200); border-radius: var(--radius); padding: 48px 32px; text-align: center; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="icon" style="font-size: 48px; color: var(--sage-500); margin-bottom: 16px;">🌿🗄️</div>
+            <h3 style="font-size: 24px; margin: 0 0 8px; font-family: 'Playfair Display', serif; color: var(--sage-700);">No products found</h3>
+            <p style="color: var(--sage-600); font-size: 15px; margin: 0 0 20px;">Our catalog seems to be empty right now or no products match your filter.</p>
+            <button class="btn reset-category" onclick="window.location.href='index.html'" style="background: var(--sage-600); border-color: var(--sage-600); color: var(--cream-50);">Reset category filter</button>
+          </div>
+        `;
+        mainEl.prepend(emptyDiv);
+      }
+    }
+  }
+
+  if (stateParam === "loading") {
+    renderSkeletonLoaders();
+  } else if (stateParam === "empty" || !window.BM_CATALOG || window.BM_CATALOG.length === 0) {
+    renderEmptyState();
+  } else {
+    (window.BM_CATALOG || []).forEach((p) => {
+      const g = grids[p.group];
+      if (g) g.appendChild(productCard(p));
+    });
+  }
 })();
