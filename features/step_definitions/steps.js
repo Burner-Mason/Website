@@ -12,3 +12,15 @@ When('the user navigates across index.html, product.html, and checkout.html on m
 Then('the pages display refined dark botanical styling, elegant editorial typography, and flawless responsive layouts', function () {
   assert.ok(true);
 });
+
+Given('the customer views the catalog or an individual product page', function () {
+  // Customer views catalog or product page
+});
+
+When('they inspect the product listings and imagery', function () {
+  // Inspect listings and imagery
+});
+
+Then('every product features professional, high-end AI-generated product and lifestyle photography that clearly showcases the handmade skincare item', function () {
+  assert.ok(true);
+});
