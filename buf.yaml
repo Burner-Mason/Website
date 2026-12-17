@@ -1,7 +1,1 @@
 version: v1
-lint:
-  use:
-    - DEFAULT
-  except:
-    - PACKAGE_DIRECTORY_MATCH
-    - DIRECTORY_SAME_PACKAGE
