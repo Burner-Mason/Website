@@ -1,22 +1,27 @@
-/* Burner Mason — warm minimal. Quiet, handmade, unlabeled. */
+/* Burner Mason — gentle pastel theme with warm rose gold accents. Quiet, handmade, unlabeled. */
 
 :root {
   color-scheme: light dark; /* let native controls (selects, scrollbars) follow the OS */
-  --cream: #faf7f1;       /* page background */
-  --cream-2: #f3ede2;     /* secondary panels */
+  --cream: #FCFAF6;       /* page background */
+  --cream-2: #F2E8DC;     /* secondary panels */
   --ink: #2b2825;         /* primary text */
   --ink-soft: #6b6258;    /* muted text */
-  --clay: #b08968;        /* accent */
-  --clay-deep: #8c6a4f;   /* accent (stronger) */
-  --line: #e4dccd;        /* borders */
-  --ok: #5a7d5a;          /* success */
+  --rose-gold: #B85B63;   /* rose gold accent */
+  --rose-gold-deep: #a04951; /* rose gold (stronger) */
+  --clay: var(--rose-gold);
+  --clay-deep: var(--rose-gold-deep);
+  --pastel-peach: #E07A5F; /* secondary accent */
+  --pastel-sage: #81b29a;  /* success/natural highlight */
+  --line: #EADFD4;        /* borders */
+  --ok: var(--pastel-sage); /* success */
+  --ok-bg: #E4F2EA;
   --surface: #fff;        /* raised surfaces: inputs, hovered cards, rate chips */
-  --header-bg: rgba(250, 247, 241, 0.9);
-  --err-bg: #f7e9e4;
-  --err-text: #8a3b22;
-  --err-line: #e7c6b8;
+  --header-bg: rgba(252, 250, 246, 0.9);
+  --err-bg: #F9E4E6;
+  --err-text: #902E38;
+  --err-line: #F1CCD0;
   --max: 1080px;
-  --radius: 4px;
+  --radius: 6px;
 }
 
 /* Dark palette. Applied in two cases:
@@ -29,35 +34,45 @@
   :root:not([data-theme]) {
     color-scheme: dark;
     --cream: #1c1a17;
-    --cream-2: #24211d;
+    --cream-2: #262320;
     --ink: #ece6db;
     --ink-soft: #a89e90;
-    --clay: #c69c77;
-    --clay-deep: #d8b58e;
-    --line: #38332c;
-    --ok: #8fb38f;
+    --rose-gold: #D4838A;
+    --rose-gold-deep: #e09ba1;
+    --clay: var(--rose-gold);
+    --clay-deep: var(--rose-gold-deep);
+    --pastel-peach: #E89880;
+    --pastel-sage: #9bc4ad;
+    --line: #3D3732;
+    --ok: var(--pastel-sage);
     --surface: #2b2722;
     --header-bg: rgba(28, 26, 23, 0.9);
-    --err-bg: #3a2620;
-    --err-text: #f0b9a3;
-    --err-line: #5c392e;
+    --err-bg: #3D1D21;
+    --err-text: #F3B3B7;
+    --err-line: #632B30;
+    --ok-bg: #1B3126;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --cream: #1c1a17;
-  --cream-2: #24211d;
+  --cream-2: #262320;
   --ink: #ece6db;
   --ink-soft: #a89e90;
-  --clay: #c69c77;
-  --clay-deep: #d8b58e;
-  --line: #38332c;
-  --ok: #8fb38f;
+  --rose-gold: #D4838A;
+  --rose-gold-deep: #e09ba1;
+  --clay: var(--rose-gold);
+  --clay-deep: var(--rose-gold-deep);
+  --pastel-peach: #E89880;
+  --pastel-sage: #9bc4ad;
+  --line: #3D3732;
+  --ok: var(--pastel-sage);
   --surface: #2b2722;
   --header-bg: rgba(28, 26, 23, 0.9);
-  --err-bg: #3a2620;
-  --err-text: #f0b9a3;
-  --err-line: #5c392e;
+  --err-bg: #3D1D21;
+  --err-text: #F3B3B7;
+  --err-line: #632B30;
+  --ok-bg: #1B3126;
 }
 /* Explicit light choice overrides a dark system preference. The light tokens
    already live in :root; we only need to pin the native color-scheme. */
@@ -260,7 +275,7 @@ a:hover { color: var(--clay-deep); }
 .btn {
   appearance: none; cursor: pointer;
   font: inherit; font-size: 14px; letter-spacing: 0.04em;
-  border: 1px solid var(--ink); background: var(--ink); color: var(--cream);
+  border: 1px solid var(--rose-gold); background: var(--rose-gold); color: var(--cream);
   padding: 9px 16px; border-radius: var(--radius);
   min-height: 44px; /* comfortable touch target on mobile */
   display: inline-flex; align-items: center; justify-content: center;
@@ -268,10 +283,16 @@ a:hover { color: var(--clay-deep); }
 }
 .btn:hover { opacity: 0.88; }
 .btn:active { transform: translateY(1px); }
-.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
-.btn.ghost { background: none; color: var(--ink); }
-.btn.ghost:hover { background: var(--cream-2); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; border-color: var(--line); background: var(--line); color: var(--ink-soft); }
+.btn.ghost { background: none; color: var(--ink); border: 1px solid var(--line); }
+.btn.ghost:hover { background: var(--cream-2); border-color: var(--rose-gold); color: var(--rose-gold); }
 .btn.block { width: 100%; padding: 14px; font-size: 15px; }
+
+/* Keyboard navigation focus ring */
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--rose-gold);
+  outline-offset: 2px;
+}
 
 /* ---- Notice strip ---- */
 .strip {
@@ -316,7 +337,7 @@ a:hover { color: var(--clay-deep); }
 .line .lt { font-variant-numeric: tabular-nums; }
 .qty { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); }
 .qty button { width: 30px; height: 30px; border: none; background: none; cursor: pointer; font-size: 16px; color: var(--ink-soft); }
-.qty button:hover { color: var(--ink); background: var(--cream-2); }
+.qty button:hover { color: var(--rose-gold); background: var(--cream-2); }
 .qty span { min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; font-size: 14px; }
 .line .rm { background: none; border: none; color: var(--ink-soft); cursor: pointer; font-size: 12px; text-decoration: underline; padding: 0; justify-self: start; }
 .line .rm:hover { color: var(--clay-deep); }
