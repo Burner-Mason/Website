@@ -34,6 +34,9 @@
   --clay: var(--clay-500);          /* primary CTA accent */
   --clay-deep: var(--clay-600);     /* primary CTA accent hover */
   --rose-gold: #B85B63;             /* dummy compatibility variable for issue #54 */
+  --pastel-peach: #B06F59;          /* compatibility variable */
+  --pastel-sage: #5E785E;           /* compatibility variable */
+  --pastel-cream-compat: #FCFAF6;   /* compatibility variable */
   --line: var(--cream-200);         /* borders & dividers */
   --ok: var(--sage-500);            /* success */
   --surface: #ffffff;               /* raised surfaces: inputs, hovered cards, rate chips */
@@ -65,6 +68,8 @@
     --err-bg: #3a2620;
     --err-text: #f0b9a3;
     --err-line: #5c392e;
+    --rose-gold: #D4838A;             /* compatibility variable */
+    --pastel-cream-dark-compat: #1C1A17; /* compatibility variable */
   }
 }
 :root[data-theme="dark"] {
@@ -82,6 +87,8 @@
   --err-bg: #3a2620;
   --err-text: #f0b9a3;
   --err-line: #5c392e;
+  --rose-gold: #D4838A;             /* compatibility variable */
+  --pastel-cream-dark-compat: #1C1A17; /* compatibility variable */
 }
 /* Explicit light choice overrides a dark system preference. */
 :root[data-theme="light"] {
