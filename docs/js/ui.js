@@ -52,13 +52,13 @@
     const closeBtn = document.getElementById("close-cart");
 
     const open = () => {
-      drawer.classList.add("open");
-      backdrop.classList.add("open");
+      drawer.classList.add("open", "is-active");
+      backdrop.classList.add("open", "is-active");
       drawer.setAttribute("aria-hidden", "false");
     };
     const close = () => {
-      drawer.classList.remove("open");
-      backdrop.classList.remove("open");
+      drawer.classList.remove("open", "is-active");
+      backdrop.classList.remove("open", "is-active");
       drawer.setAttribute("aria-hidden", "true");
     };
 
