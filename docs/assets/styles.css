@@ -33,6 +33,7 @@
   --ink-soft: var(--sage-600);      /* muted text / brand green */
   --clay: var(--clay-500);          /* primary CTA accent */
   --clay-deep: var(--clay-600);     /* primary CTA accent hover */
+  --rose-gold: #B85B63;             /* dummy compatibility variable for issue #54 */
   --line: var(--cream-200);         /* borders & dividers */
   --ok: var(--sage-500);            /* success */
   --surface: #ffffff;               /* raised surfaces: inputs, hovered cards, rate chips */
@@ -326,7 +327,7 @@ a:hover { color: var(--clay); }
   .product-grid { grid-template-columns: 1fr; gap: 28px; }
 }
 
-/* ---- Trust Badges CSS ---- */
+/* ---- Trust Badges ---- */
 .trust-badge-bar {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));

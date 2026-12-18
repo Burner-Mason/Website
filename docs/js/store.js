@@ -3,6 +3,7 @@
 
 (function () {
   const grids = {
+    "Glow Sets": document.getElementById("grid-glow-sets"),
     Lips: document.getElementById("grid-lips"),
     Hands: document.getElementById("grid-hands"),
   };
@@ -77,8 +78,10 @@
 
   function renderEmptyState() {
     // Hide main grids/sections and show centered clean empty card
+    const glowSetsSec = document.getElementById("glow-sets");
     const lipsSec = document.getElementById("lips");
     const handsSec = document.getElementById("hands");
+    if (glowSetsSec) glowSetsSec.style.display = "none";
     if (lipsSec) lipsSec.style.display = "none";
     if (handsSec) handsSec.style.display = "none";
 
