@@ -100,21 +100,30 @@
   if (catalog.length === 0) {
     renderEmpty();
   } else {
-    // Standard path: show loaders, then populate
-    renderSkeletons();
-    
-    setTimeout(() => {
-      // Clear skeletons
-      Object.keys(grids).forEach(key => {
-        const g = grids[key];
-        if (g) g.innerHTML = "";
-      });
+    const urlParams = typeof window !== "undefined" && window.location ? new URLSearchParams(window.location.search) : null;
+    const stateParam = urlParams ? urlParams.get("state") : null;
 
-      // Populate actual cards
-      catalog.forEach((p) => {
-        const g = grids[p.group];
-        if (g) g.appendChild(productCard(p));
-      });
-    }, 400); // short delay for visual transition
+    if (stateParam === "empty") {
+      renderEmpty();
+    } else if (stateParam === "loading") {
+      renderSkeletons();
+    } else {
+      // Standard path: show loaders, then populate
+      renderSkeletons();
+      
+      setTimeout(() => {
+        // Clear skeletons
+        Object.keys(grids).forEach(key => {
+          const g = grids[key];
+          if (g) g.innerHTML = "";
+        });
+
+        // Populate actual cards
+        catalog.forEach((p) => {
+          const g = grids[p.group];
+          if (g) g.appendChild(productCard(p));
+        });
+      }, 400); // short delay for visual transition
+    }
   }
 })();
