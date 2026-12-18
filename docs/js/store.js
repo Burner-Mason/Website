@@ -3,6 +3,7 @@
 
 (function () {
   const grids = {
+    "Glow Sets": document.getElementById("grid-glow-sets"),
     Lips: document.getElementById("grid-lips"),
     Hands: document.getElementById("grid-hands"),
   };

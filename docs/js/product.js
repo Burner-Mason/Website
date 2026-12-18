@@ -37,7 +37,14 @@
   } else {
     set("p-mark", initials(product.name));
   }
-  set("p-group", product.group === "Lips" ? "For lips" : "For hands");
+  set(
+    "p-group",
+    product.group === "Lips"
+      ? "For lips"
+      : product.group === "Glow Sets"
+      ? "Glow Set Bundle"
+      : "For hands"
+  );
   set("p-name", product.name);
   set("p-price", bmMoney(product.price));
   set("p-desc", product.desc);
