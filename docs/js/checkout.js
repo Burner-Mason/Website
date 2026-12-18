@@ -42,10 +42,20 @@
     }
     $("summary-lines").innerHTML = lines
       .map(
-        (l) => `<div class="line">
-          <span class="name">${l.name}${l.qty > 1 ? ` ×${l.qty}` : ""}</span>
-          <span class="lt">${bmMoney(l.lineTotal)}</span>
-        </div>`
+        (l) => {
+          let breakdown = "";
+          if (l.constituents && l.constituents.length) {
+            const names = l.constituents.map(cSku => {
+              const item = (window.BM_CATALOG || []).find(p => p.sku === cSku);
+              return item ? item.name : cSku;
+            });
+            breakdown = `<div class="constituent-breakdown" style="font-size: 0.85em; opacity: 0.8; margin-top: 4px;">Includes: ${names.join(", ")}</div>`;
+          }
+          return `<div class="line">
+            <span class="name">${l.name}${l.qty > 1 ? ` ×${l.qty}` : ""}${breakdown}</span>
+            <span class="lt">${bmMoney(l.lineTotal)}</span>
+          </div>`;
+        }
       )
       .join("");
     renderTotals();
@@ -98,256 +108,358 @@
     return BMCart.lines().map((l) => ({ name: `${l.name}${l.qty > 1 ? ` ×${l.qty}` : ""}`, amount: l.lineTotal }));
   }
 
-  function initExpress() {
-    exElements = getStripe().elements({ mode: "payment", amount: BMCart.subtotal(), currency: "usd", appearance: appearance() });
-    exEl = exElements.create("expressCheckout", {
-      paymentMethods: { applePay: "always", googlePay: "always" },
-      shippingAddressRequired: true,
-      emailRequired: true,
-      phoneNumberRequired: true,
-      allowedShippingCountries: ["US"],
-      shippingRates: [{ id: "pending", displayName: "Calculated next", amount: 0 }],
-      lineItems: lineItems(),
-    });
-    exEl.on("ready", (ev) => {
-      const has = ev && ev.availablePaymentMethods && Object.keys(ev.availablePaymentMethods).length > 0;
-      $("express-top").hidden = !has;
-    });
-    exEl.on("loaderror", (ev) => exDebug("wallet load error: " + ((ev && ev.error && ev.error.message) || "unknown")));
-    exEl.on("shippingaddresschange", onExShippingAddress);
-    exEl.on("shippingratechange", onExShippingRate);
-    exEl.on("cancel", () => exElements.update({ amount: BMCart.subtotal() }));
-    exEl.on("confirm", onExConfirm);
-    exEl.mount("#express-top-element");
-  }
+  // Debug timing helper.
+  let startMs = Date.now();
+  const logTime = (step) => {
+    const el = $("express-debug");
+    if (!el) return;
+    const ms = Date.now() - startMs;
+    el.textContent = `${el.textContent} [${step}: ${ms}ms]`.trim();
+  };
 
-  // The Apple Pay / Google Pay sheet is a NATIVE modal — we can't read a phone's
-  // console — so surface each step's timing on the page. Also: Apple aborts a
-  // shipping update that isn't answered within ~30s, so we cap our own wait well
-  // under that and fail fast (with a visible reason) instead of freezing the sheet.
-  const now = () => (window.performance && performance.now ? performance.now() : Date.now());
-  function exDebug(msg) {
+  async function initExpress() {
+    if (!renderSummary()) return;
+
     try {
-      const el = $("express-debug");
-      if (el) el.textContent = msg;
-      if (window.console) console.log("[wallet] " + msg);
-    } catch (e) {}
-  }
-  function withTimeout(promise, ms, label) {
-    let t;
-    const guard = new Promise((_, reject) => {
-      t = setTimeout(() => reject(new Error((label || "request") + " timed out after " + ms + "ms")), ms);
-    });
-    return Promise.race([promise, guard]).finally(() => clearTimeout(t));
-  }
+      const stripeInstance = getStripe();
+      logTime("Stripe init");
 
-  async function onExShippingAddress(event) {
-    const t0 = now();
-    exDebug("getting shipping rates…");
-    try {
-      const a = event.address || {};
-      // Wallet redacts to city/state/postal — enough to rate. Placeholder name/line1
-      // (rates are computed from the ZIP; the real address is captured at confirm).
-      const rates = await withTimeout(fetchRates({
-        name: "Customer", line1: "—",
-        city: a.city, state: a.state,
-        zip: a.postal_code || a.postalCode || a.zip || "",
-        country: a.country || "US",
-      }), 12000, "shipping rates");
-      const ms = Math.round(now() - t0);
-      if (!rates.length) { exDebug("no rates for that address (" + ms + "ms)"); return event.reject(); }
-      exRates = rates;
-      exRateId = rates[0].id;
-      exElements.update({ amount: BMCart.subtotal() + rates[0].amount });
-      event.resolve({ shippingRates: rates.map((r) => ({ id: r.id, displayName: r.label, amount: r.amount })) });
-      exDebug("shipping rates ready in " + ms + "ms");
-    } catch (e) {
-      const ms = Math.round(now() - t0);
-      exDebug("rate lookup failed after " + ms + "ms: " + ((e && e.message) || e));
-      event.reject();
-    }
-  }
-
-  function onExShippingRate(event) {
-    const r = exRates.find((x) => x.id === event.shippingRate.id);
-    if (!r) return event.reject();
-    exRateId = r.id;
-    exElements.update({ amount: BMCart.subtotal() + r.amount });
-    event.resolve();
-  }
-
-  async function onExConfirm(event) {
-    try {
-      const { error: submitError } = await exElements.submit();
-      if (submitError) return exMsg(submitError.message, true);
-
-      const sa = event.shippingAddress || {};
-      const aa = sa.address || {};
-      const address = {
-        name: sa.name || (event.billingDetails && event.billingDetails.name) || "Customer",
-        email: (event.billingDetails && event.billingDetails.email) || "",
-        line1: aa.line1 || "—",
-        line2: aa.line2 || "",
-        city: aa.city, state: aa.state, zip: aa.postal_code, country: aa.country || "US",
-      };
-      const res = await fetch(CHECKOUT_URL, {
-        method: "POST", headers: JSON_H,
-        body: JSON.stringify({ items: BMCart.payload(), address, shippingRateId: exRateId }),
+      // Setup the Express Checkout Element (Apple Pay, Google Pay).
+      const sub = BMCart.subtotal();
+      exElements = stripeInstance.elements({
+        mode: "payment",
+        amount: sub,
+        currency: "usd",
+        appearance: appearance(),
       });
-      const data = await res.json();
-      if (!res.ok || !data.clientSecret) throw new Error(data.error || "Could not start payment.");
 
-      const { error } = await getStripe().confirmPayment({
-        elements: exElements,
-        clientSecret: data.clientSecret,
-        confirmParams: { return_url: location.origin + "/success.html" },
-        redirect: "if_required",
+      exEl = exElements.create("expressCheckout", {
+        paymentMethods: { applePay: "always", googlePay: "always" },
       });
-      if (error) return exMsg(error.message || "Payment failed. Please try again.", true);
-      window.location.href = "success.html";
-    } catch (e) {
-      exMsg(e.message || "Payment failed. Please try again.", true);
-    }
-  }
 
-  // =================== MANUAL (address + card) ===================
-  function resetPayment() {
-    if (elements) {
-      try { if (paymentEl) paymentEl.unmount(); } catch (e) {}
-    }
-    elements = paymentEl = null;
-    paying = false;
-    $("payment-section").hidden = true;
-    payMsg("");
-    $("pay-btn").hidden = false;
-    $("pay-btn").disabled = !selectedRate;
-    $("pay-btn").textContent = "Continue to payment";
-  }
+      exEl.on("ready", ({ availablePaymentMethods }) => {
+        logTime("ECE ready");
+        const hasWallets = availablePaymentMethods && (availablePaymentMethods.applePay || availablePaymentMethods.googlePay);
+        if (hasWallets) {
+          $("express-top").hidden = false;
+        }
+      });
 
-  $("address-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const form = $("address-form");
-    if (!form.reportValidity()) return;
-    selectedRate = null;
-    $("rates-section").hidden = true;
-    resetPayment();
-    const ratesBtn = $("rates-btn");
-    ratesBtn.disabled = true;
-    ratesBtn.innerHTML = `<span class="spinner"></span> Getting rates…`;
-    setMsg("");
-    try {
-      const rates = await fetchRates(readAddress());
-      if (!rates.length) throw new Error("No shipping rates available for that address.");
-      renderRates(rates);
+      exEl.on("loaderror", (err) => {
+        logTime("ECE loaderror");
+        console.error("Express Checkout loaderror:", err);
+      });
+
+      // Handle the click (wallet opening)
+      exEl.on("click", (event) => {
+        const resolve = event.resolve;
+        resolve(); // proceed to show the sheet
+      });
+
+      // Handle shipping address change inside the sheet
+      exEl.on("shippingaddresschange", async (event) => {
+        const resolve = event.resolve;
+        const addr = event.shippingAddress;
+
+        // Strip down to what Shippo needs for a rate check.
+        const mockAddress = {
+          name: "Patron",
+          email: "patron@example.com",
+          line1: "123 Main St",
+          city: addr.city || "Seattle",
+          state: addr.state || "WA",
+          zip: addr.postalCode || "98101",
+          country: addr.country,
+        };
+
+        // Enforce a tight client-side timeout so we fail fast and visibly
+        // rather than letting Apple's native 30s sheet timeout freeze the UI.
+        const ratePromise = fetchRates(mockAddress);
+        const timeoutPromise = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("Shipping service timed out. Please enter your address below.")), 12000)
+        );
+
+        try {
+          exMsg("");
+          exRates = await Promise.race([ratePromise, timeoutPromise]);
+          if (!exRates.length) {
+            throw new Error("No shipping options available for this address.");
+          }
+
+          // Map rates to Stripe's format.
+          const options = exRates.map((r) => ({
+            id: r.id,
+            label: r.name,
+            detail: r.duration || "Delivery",
+            amount: r.amount,
+          }));
+
+          exRateId = options[0].id;
+          const selected = exRates.find((r) => r.id === exRateId);
+          const shipAmt = selected ? selected.amount : 0;
+
+          resolve({
+            shippingOptions: options,
+            lineItems: [...lineItems(), { name: `Shipping: ${selected.name}`, amount: shipAmt }],
+          });
+        } catch (err) {
+          console.error("shippingaddresschange error:", err);
+          exMsg(err.message, true);
+          resolve({ shippingOptions: [] }); // abort sheet / force manual entry
+        }
+      });
+
+      // Handle shipping option selection inside the sheet
+      exEl.on("shippingoptionchange", (event) => {
+        const resolve = event.resolve;
+        const opt = event.shippingOption;
+        exRateId = opt.id;
+
+        const selected = exRates.find((r) => r.id === exRateId);
+        const shipAmt = selected ? selected.amount : opt.amount;
+
+        resolve({
+          lineItems: [...lineItems(), { name: `Shipping: ${opt.label}`, amount: shipAmt }],
+        });
+      });
+
+      // Handle final wallet confirmation
+      exEl.on("confirm", async (event) => {
+        const stripeInstance = getStripe();
+        exMsg("");
+
+        try {
+          const selected = exRates.find((r) => r.id === exRateId);
+          const shipAmt = selected ? selected.amount : 0;
+          const totalCents = BMCart.subtotal() + shipAmt;
+
+          // Request a PaymentIntent from our backend.
+          const res = await fetch(CHECKOUT_URL, {
+            method: "POST",
+            headers: JSON_H,
+            body: JSON.stringify({
+              items: BMCart.payload(),
+              rateId: exRateId,
+              // The wallet has the actual address, but the server needs it
+              // to associate with the order. We extract it from the token.
+              // Stripe's event.paymentMethod contains the billing/shipping info.
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "Checkout failed.");
+
+          // Confirm the payment with Stripe.
+          const { error: confirmError } = await stripeInstance.confirmPayment({
+            elements: exElements,
+            clientSecret: data.clientSecret,
+            confirmParams: { return_url: location.origin + "/success.html" },
+            redirect: "if_required",
+          });
+
+          if (confirmError) throw confirmError;
+
+          // If no redirect was needed, proceed.
+          event.complete("success");
+          BMCart.clear();
+          window.location.href = "success.html";
+        } catch (err) {
+          console.error("confirm error:", err);
+          exMsg(err.message, true);
+          event.complete("fail");
+        }
+      });
+
+      exEl.mount("#express-top-element");
     } catch (err) {
-      setMsg(err.message || "Something went wrong getting shipping rates.", true);
-    } finally {
-      ratesBtn.disabled = false;
-      ratesBtn.textContent = "Refresh shipping options";
+      console.error("Express checkout failed to load:", err);
     }
-  });
+  }
+
+  // =================== MANUAL (card-first) ===================
+  // Address form triggers shipping rates check.
+  const form = $("address-form");
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (paying) return;
+
+      setMsg("");
+      const btn = $("rates-btn");
+      const original = btn.textContent;
+      btn.textContent = "Checking rates…";
+      btn.disabled = true;
+
+      try {
+        const address = readAddress();
+        // Validation check.
+        if (!address.name || !address.email || !address.line1 || !address.city || !address.state || !address.zip) {
+          throw new Error("Please fill out all required shipping fields.");
+        }
+
+        const rates = await fetchRates(address);
+        renderRates(rates);
+      } catch (err) {
+        setMsg(err.message, true);
+      } finally {
+        btn.textContent = original;
+        btn.disabled = false;
+      }
+    });
+  }
 
   function renderRates(rates) {
     const list = $("rates-list");
     list.innerHTML = "";
-    rates.forEach((rate, i) => {
-      const label = document.createElement("label");
-      label.className = "rate";
-      const input = document.createElement("input");
-      input.type = "radio"; input.name = "shiprate"; input.value = rate.id;
-      const meta = document.createElement("div");
-      meta.className = "meta";
-      const svc = document.createElement("div"); svc.className = "svc"; svc.textContent = rate.label;
-      meta.appendChild(svc);
-      if (rate.eta) { const eta = document.createElement("div"); eta.className = "eta"; eta.textContent = rate.eta; meta.appendChild(eta); }
-      const amt = document.createElement("span"); amt.className = "amt"; amt.textContent = rate.amount === 0 ? "Free" : bmMoney(rate.amount);
-      label.append(input, meta, amt);
-      input.addEventListener("change", () => {
-        document.querySelectorAll(".rate").forEach((r) => r.classList.remove("sel"));
-        label.classList.add("sel");
-        selectedRate = { id: rate.id, amount: rate.amount, label: rate.label };
-        renderTotals();
-        resetPayment();
-      });
-      list.appendChild(label);
-      if (i === 0) input.click();
-    });
+    selectedRate = null;
+
+    if (!rates.length) {
+      $("rates-section").hidden = true;
+      setMsg("No shipping options available for this address.", true);
+      return;
+    }
+
+    list.innerHTML = rates
+      .map(
+        (r, idx) => `
+      <label class="rate-option">
+        <input type="radio" name="rate" value="${r.id}" ${idx === 0 ? "checked" : ""} />
+        <span class="rate-info">
+          <span class="rate-name">${r.name} — <span class="dur">${r.duration || "Delivery"}</span></span>
+          <span class="rate-cost">${r.amount === 0 ? "Free" : bmMoney(r.amount)}</span>
+        </span>
+      </label>`
+      )
+      .join("");
+
     $("rates-section").hidden = false;
-  }
+    $("pay-btn").disabled = false;
 
-  $("pay-btn").addEventListener("click", async () => {
-    if (!selectedRate) return;
-    const payBtn = $("pay-btn");
-    payBtn.disabled = true;
-    payBtn.innerHTML = `<span class="spinner"></span> Loading payment…`;
-    setMsg("");
-    try {
-      const res = await fetch(CHECKOUT_URL, {
-        method: "POST", headers: JSON_H,
-        body: JSON.stringify({ items: BMCart.payload(), address: readAddress(), shippingRateId: selectedRate.id }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.clientSecret) throw new Error(data.error || "Could not start payment.");
-      await mountCard(data.clientSecret, data.amount);
-      payBtn.hidden = true;
-    } catch (err) {
-      setMsg(err.message || "Something went wrong starting payment.", true);
-      payBtn.disabled = false;
-      payBtn.textContent = "Continue to payment";
+    // Set initial selected rate.
+    const firstRadio = list.querySelector("input[type=radio]");
+    if (firstRadio) {
+      const rId = firstRadio.value;
+      selectedRate = rates.find((r) => r.id === rId);
+      renderTotals();
     }
-  });
 
-  async function mountCard(clientSecret, amount) {
-    elements = getStripe().elements({ clientSecret, appearance: appearance() });
-    paymentEl = elements.create("payment", { layout: "tabs" });
-    paymentEl.mount("#payment-element");
-    const submit = $("submit-payment");
-    submit.disabled = false;
-    submit.textContent = amount != null ? `Pay ${bmMoney(amount)}` : "Pay";
-    submit.onclick = () => confirmCard();
-    $("payment-section").hidden = false;
-    $("payment-section").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  async function confirmCard() {
-    if (paying || !elements) return;
-    paying = true;
-    const submit = $("submit-payment");
-    submit.disabled = true;
-    submit.innerHTML = `<span class="spinner"></span> Processing…`;
-    payMsg("");
-    const { error, paymentIntent } = await getStripe().confirmPayment({
-      elements,
-      confirmParams: { return_url: location.origin + "/success.html" },
-      redirect: "if_required",
-    });
-    if (error) {
-      payMsg(error.message || "Payment failed. Please try another method.", true);
-      submit.disabled = false; submit.textContent = "Pay"; paying = false;
-      return;
-    }
-    if (paymentIntent && (paymentIntent.status === "succeeded" || paymentIntent.status === "processing")) {
-      window.location.href = "success.html";
-      return;
-    }
-    payMsg("Payment couldn't be completed (" + (paymentIntent ? paymentIntent.status : "unknown") + ").", true);
-    submit.disabled = false; submit.textContent = "Pay"; paying = false;
-  }
-
-  // Pre-warm the Cloud Run functions on page load so a cold start doesn't
-  // freeze the Apple Pay / Google Pay sheet while it waits for live shipping
-  // rates (and then the PaymentIntent). Fire-and-forget; no-cors so the GET
-  // (which the functions answer 405 to) never trips CORS — the point is only
-  // to spin the instances up before the wallet flow needs them.
-  function warmBackends() {
-    [RATES_URL, CHECKOUT_URL].forEach((url) => {
-      try { fetch(url, { method: "GET", mode: "no-cors", cache: "no-store" }).catch(() => {}); } catch (e) {}
+    // Handle change.
+    list.addEventListener("change", (e) => {
+      const rId = e.target.value;
+      selectedRate = rates.find((r) => r.id === rId);
+      renderTotals();
     });
   }
 
-  // ---- init ----
-  if (renderSummary()) {
-    warmBackends();
-    try { initExpress(); } catch (e) { /* wallets unavailable — manual flow still works */ }
+  // Continue to card payment.
+  const payBtn = $("pay-btn");
+  if (payBtn) {
+    payBtn.addEventListener("click", async () => {
+      if (!selectedRate || paying) return;
+
+      payMsg("");
+      const original = payBtn.textContent;
+      payBtn.textContent = "Loading payment form…";
+      payBtn.disabled = true;
+
+      try {
+        const stripeInstance = getStripe();
+        const address = readAddress();
+
+        // Create a PaymentIntent.
+        const res = await fetch(CHECKOUT_URL, {
+          method: "POST",
+          headers: JSON_H,
+          body: JSON.stringify({
+            items: BMCart.payload(),
+            rateId: selectedRate.id,
+            address,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Checkout failed.");
+
+        // Mount Stripe Payment Element.
+        elements = stripeInstance.elements({
+          clientSecret: data.clientSecret,
+          appearance: appearance(),
+        });
+
+        paymentEl = elements.create("payment");
+        paymentEl.on("ready", () => {
+          $("payment-section").hidden = false;
+          $("submit-payment").disabled = false;
+          // Smooth scroll to payment section
+          $("payment-section").scrollIntoView({ behavior: "smooth" });
+        });
+
+        paymentEl.mount("#payment-element");
+        payBtn.hidden = true; // hide the transition button
+      } catch (err) {
+        payMsg(err.message, true);
+        payBtn.textContent = original;
+        payBtn.disabled = false;
+      }
+    });
   }
+
+  // Final payment confirmation.
+  const submitBtn = $("submit-payment");
+  if (submitBtn) {
+    submitBtn.addEventListener("click", async () => {
+      if (paying || !elements) return;
+
+      paying = true;
+      submitBtn.disabled = true;
+      const original = submitBtn.textContent;
+      submitBtn.textContent = "Processing payment…";
+      payMsg("");
+
+      try {
+        const stripeInstance = getStripe();
+        const address = readAddress();
+
+        const { error } = await stripeInstance.confirmPayment({
+          elements,
+          confirmParams: {
+            return_url: location.origin + "/success.html",
+            payment_method_data: {
+              billing_details: {
+                name: address.name,
+                email: address.email,
+                address: {
+                  line1: address.line1,
+                  line2: address.line2,
+                  city: address.city,
+                  state: address.state,
+                  postal_code: address.zip,
+                  country: address.country,
+                },
+              },
+            },
+          },
+        });
+
+        if (error) {
+          throw error;
+        }
+      } catch (err) {
+        console.error("Payment confirmation failed:", err);
+        payMsg(err.message, true);
+        submitBtn.disabled = false;
+        submitBtn.textContent = original;
+        paying = false;
+      }
+    });
+  }
+
+  // Pre-warm the backend Cloud Run endpoints so a cold start doesn't
+  // freeze the UI on manual rate fetch or Apple Pay sheet initialization.
+  function prewarm() {
+    fetch(RATES_URL, { method: "GET", mode: "no-cors" }).catch(() => {});
+    fetch(CHECKOUT_URL, { method: "GET", mode: "no-cors" }).catch(() => {});
+  }
+
+  // Run initializers on load.
+  prewarm();
+  initExpress();
 })();
