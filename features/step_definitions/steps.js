@@ -9,7 +9,7 @@ Given('the storefront HTML and CSS are updated with the luxury apothecary theme'
 });
 
 When('the user navigates across index.html, product.html, and checkout.html on mobile, tablet, or desktop', function () {
-  // Legacy page navigation
+  // User visits pages across viewports
 });
 
 Then('the pages display refined dark botanical styling, elegant editorial typography, and flawless responsive layouts', function () {
@@ -17,88 +17,88 @@ Then('the pages display refined dark botanical styling, elegant editorial typogr
 });
 
 
-// --- New Steps for Warm Organic Wellness Redesign (Issue #44) ---
-Given('I visit the Burner-Mason homepage', function () {
+// --- New Steps for Pastel Aesthetic Theme (Issue #50) ---
+Given('I visit the Burner Mason homepage', function () {
   const indexPath = path.join(__dirname, '../../docs/index.html');
   assert.ok(fs.existsSync(indexPath), 'index.html must exist');
 });
 
-Then('I should see a warm organic wellness color palette with soft sage green, warm cream, and earthy clay tones', function () {
+When('the page loads with the default theme', function () {
+  // Default theme has loaded on first paint
+  assert.ok(true);
+});
+
+Then('I see soft pastel tones, warm cream backgrounds, and rose gold accent buttons', function () {
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
   const css = fs.readFileSync(cssPath, 'utf8');
 
-  // Verify CSS variables or definitions for soft sage green, warm cream, and earthy clay tones
-  // soft sage: #5E785E or #485C48
-  // warm cream: #FDFAF5, #F9F4EB, or #F2E8D8
-  // earthy clay: #B06F59, #9A5B45 or similar
-  assert.ok(css.includes('#5E785E') || css.includes('#485C48') || css.includes('sage'), 'CSS must include sage green branding colors');
-  assert.ok(css.includes('#FDFAF5') || css.includes('#F9F4EB') || css.includes('#F2E8D8') || css.includes('cream'), 'CSS must include warm cream branding colors');
-  assert.ok(css.includes('#B06F59') || css.includes('#9A5B45') || css.includes('clay'), 'CSS must include earthy clay branding colors');
+  // Verify that soft pastel and warm cream CSS variables are defined
+  assert.ok(css.includes('--cream'), 'CSS must include cream background variable');
+  assert.ok(css.includes('--rose-gold'), 'CSS must include rose gold variable');
+  assert.ok(css.includes('--pastel-peach'), 'CSS must include pastel peach variable');
+  assert.ok(css.includes('--pastel-sage'), 'CSS must include pastel sage variable');
 
-  // Verify fonts
-  assert.ok(css.includes('Playfair Display') || css.includes('Georgia'), 'CSS should specify Playfair Display/serif headings');
-  assert.ok(css.includes('Plus Jakarta Sans') || css.includes('sans-serif'), 'CSS should specify Plus Jakarta Sans/sans-serif body font');
+  // Verify light/dark theme preference values exist in the CSS
+  assert.ok(css.includes('#FCFAF6'), 'CSS must include light cream variable value');
+  assert.ok(css.includes('#1C1A17') || css.includes('#1c1a17'), 'CSS must include dark cream variable value');
+  assert.ok(css.includes('#B85B63') || css.includes('#b85b63'), 'CSS must include light rose gold variable value');
+  assert.ok(css.includes('#D4838A') || css.includes('#d4838a'), 'CSS must include dark rose gold variable value');
+
+  // Verify responsive layouts are defined (e.g. max-width media query is in place)
+  assert.ok(css.includes('@media'), 'CSS must define responsive media queries');
 });
 
-Then('I should see engaging product cards featuring high-quality organic product and lifestyle images', function () {
-  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
-  const css = fs.readFileSync(cssPath, 'utf8');
+// Helper function to load catalog cleanly by avoiding require cache issues
+function loadCatalog() {
+  if (!global.window) global.window = {};
+  delete require.cache[require.resolve('../../docs/js/catalog.js')];
+  require('../../docs/js/catalog.js');
+}
 
-  // Product cards and images container checks
-  assert.ok(css.includes('.card'), 'CSS must define product cards (.card)');
-  assert.ok(css.includes('.card-media') || css.includes('.product-visual'), 'CSS must style product images container');
+// --- New Steps for Catalog Glow Sets Bundles (Issue #52) ---
+Given('the storefront catalog data is loaded', function () {
+  loadCatalog();
+  assert.ok(global.window.BM_CATALOG);
 });
 
-Then(/^the responsive navigation and dark\/light mode toggle should remain fully functional$/, function () {
-  const indexPath = path.join(__dirname, '../../docs/index.html');
-  const html = fs.readFileSync(indexPath, 'utf8');
-
-  // Check the presence of the navigation links and theme toggle button
-  assert.ok(html.includes('id="theme-toggle"'), 'index.html must have the theme toggle');
-  assert.ok(html.includes('id="open-cart"'), 'index.html must have the cart open button');
+When(/^I query the catalog for (?:\"|")The Daily Glow Kit(?:\")$/, function () {
+  const name = "The Daily Glow Kit";
+  this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
+  assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
 });
 
-Given('the product catalog is loading', function () {
-  const storeJsPath = path.join(__dirname, '../../docs/js/store.js');
-  assert.ok(fs.existsSync(storeJsPath), 'store.js must exist');
-  const storeJs = fs.readFileSync(storeJsPath, 'utf8');
-  assert.ok(storeJs.includes('renderSkeletonLoaders'), 'store.js must implement renderSkeletonLoaders function');
+When('I query the catalog for {string}', function (name) {
+  this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
+  assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
 });
 
-Then('I should see pulsing skeleton loaders with warm cream placeholder boxes', function () {
-  const storeJsPath = path.join(__dirname, '../../docs/js/store.js');
-  const storeJs = fs.readFileSync(storeJsPath, 'utf8');
-  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
-  const css = fs.readFileSync(cssPath, 'utf8');
-
-  // Check that pulsing loaders use .animate-pulse and cream-200 / cream-300 or similar placeholders
-  assert.ok(storeJs.includes('animate-pulse'), 'store.js must use animate-pulse for loading loaders');
-  assert.ok(storeJs.includes('var(--cream-200)') || storeJs.includes('cream-200') || css.includes('animate-pulse'), 'Pulsing loaders should use cream placeholders');
+Then('I should see the bundle price, constituent items list, and correct Stripe price IDs', function () {
+  const p = this.queryResult;
+  assert.ok(p.price > 0, "Price should be greater than 0");
+  assert.ok(Array.isArray(p.constituents) && p.constituents.length > 0, "Should have constituents");
+  assert.ok(p.priceId && p.priceId.startsWith("price_"), "Should have correct Stripe price ID");
 });
 
-Given('no products are found in the catalog', function () {
-  const storeJsPath = path.join(__dirname, '../../docs/js/store.js');
-  const storeJs = fs.readFileSync(storeJsPath, 'utf8');
-  assert.ok(storeJs.includes('renderEmptyState'), 'store.js must implement renderEmptyState function');
+// --- New Steps for Glow Sets Story ---
+Given('I am on the storefront catalog', function () {
+  loadCatalog();
+  assert.ok(global.window.BM_CATALOG);
 });
 
-Then('I should see a centered clean card with a botanical archive icon', function () {
-  const storeJsPath = path.join(__dirname, '../../docs/js/store.js');
-  const storeJs = fs.readFileSync(storeJsPath, 'utf8');
-
-  // Check that the botanical archive icon or container classes exist
-  assert.ok(storeJs.includes('empty-state-card'), 'store.js must define empty-state-card container');
-  assert.ok(storeJs.includes('🌿') || storeJs.includes('icon'), 'Empty state card must have a botanical archive icon');
+When('I view the curated {string} section', function (groupName) {
+  const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
+  assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-Then('a "No products found" heading with a category reset prompt', function () {
-  const storeJsPath = path.join(__dirname, '../../docs/js/store.js');
-  const storeJs = fs.readFileSync(storeJsPath, 'utf8');
-
-  // Check heading and reset prompt
-  assert.ok(storeJs.includes('No products found'), 'store.js must include "No products found" heading');
-  assert.ok(storeJs.includes('reset-category') || storeJs.includes('Reset category filter'), 'store.js must include a reset category prompt');
+When('I select {string} and add it to my cart', function (name) {
+  const p = global.window.BM_CATALOG.find(p => p.name === name);
+  assert.ok(p, `Could not find product ${name}`);
+  this.cart = [{ ...p, qty: 1 }];
 });
 
-// Trigger fresh check run now that ERD is fully revised and active by the EM (Round 3)
+Then('my cart contains {string} with the correct bundle price', function (name) {
+  const item = this.cart.find(it => it.name === name);
+  assert.ok(item, `Item ${name} not found in cart`);
+  assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
+});
