@@ -9,7 +9,7 @@ Given('the storefront HTML and CSS are updated with the luxury apothecary theme'
 });
 
 When('the user navigates across index.html, product.html, and checkout.html on mobile, tablet, or desktop', function () {
-  // Legacy page navigation
+  // User visits pages across viewports
 });
 
 Then('the pages display refined dark botanical styling, elegant editorial typography, and flawless responsive layouts', function () {
@@ -47,4 +47,23 @@ Then('I see soft pastel tones, warm cream backgrounds, and rose gold accent butt
 
   // Verify responsive layouts are defined (e.g. max-width media query is in place)
   assert.ok(css.includes('@media'), 'CSS must define responsive media queries');
+});
+
+// --- New Steps for Catalog Glow Sets Bundles (Issue #52) ---
+Given('the storefront catalog data is loaded', function () {
+  global.window = {};
+  require('../../docs/js/catalog.js');
+  assert.ok(global.window.BM_CATALOG);
+});
+
+When('I query the catalog for {string}', function (name) {
+  this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
+  assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
+});
+
+Then('I should see the bundle price, constituent items list, and correct Stripe price IDs', function () {
+  const p = this.queryResult;
+  assert.ok(p.price > 0, "Price should be greater than 0");
+  assert.ok(Array.isArray(p.constituents) && p.constituents.length > 0, "Should have constituents");
+  assert.ok(p.priceId && p.priceId.startsWith("price_"), "Should have correct Stripe price ID");
 });
