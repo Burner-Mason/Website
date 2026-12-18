@@ -40,10 +40,10 @@ Then('I see soft pastel tones, warm cream backgrounds, and rose gold accent butt
   assert.ok(css.includes('--pastel-sage'), 'CSS must include pastel sage variable');
 
   // Verify light/dark theme preference values exist in the CSS
-  assert.ok(css.includes('#FCFAF6') || css.includes('#fffbf7') || css.includes('#FFFBF7'), 'CSS must include light cream variable value');
-  assert.ok(css.includes('#1C1A17') || css.includes('#1c1a17') || css.includes('#1A1816') || css.includes('#1a1816'), 'CSS must include dark cream variable value');
-  assert.ok(css.includes('#B85B63') || css.includes('#b85b63') || css.includes('--terracotta'), 'CSS must include light rose gold variable value');
-  assert.ok(css.includes('#D4838A') || css.includes('#d4838a') || css.includes('--terracotta'), 'CSS must include dark rose gold variable value');
+  assert.ok(css.includes('#FCFAF6'), 'CSS must include light cream variable value');
+  assert.ok(css.includes('#1C1A17') || css.includes('#1c1a17'), 'CSS must include dark cream variable value');
+  assert.ok(css.includes('#B85B63') || css.includes('#b85b63'), 'CSS must include light rose gold variable value');
+  assert.ok(css.includes('#D4838A') || css.includes('#d4838a'), 'CSS must include dark rose gold variable value');
 
   // Verify responsive layouts are defined (e.g. max-width media query is in place)
   assert.ok(css.includes('@media'), 'CSS must define responsive media queries');
@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \*"([^\\*\\\"]+)"\* section$/, function (groupName) {
+When(/^I view the curated \*"([^\*\"]+)"\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \*"([^\\*\\\"]+)"\* and add it to my cart$/, function (name) {
+When(/^I select \*"([^\*\"]+)"\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \*"([^\\*\\\"]+)"\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \*"([^\*\"]+)"\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -217,12 +217,12 @@ Then('I see a warm, clean editorial design with soft cream and rose-beige neutra
   assert.ok(css.includes('--terracotta'), 'CSS must include terracotta variable');
 
   const lowerCss = css.toLowerCase();
-  assert.ok(lowerCss.includes('#fffbf7'), 'CSS must include light cream variable value');
-  assert.ok(lowerCss.includes('#1a1816'), 'CSS must include dark cream variable value');
-  assert.ok(lowerCss.includes('#f1e6da'), 'CSS must include light rose-beige variable value');
-  assert.ok(lowerCss.includes('#2e2721'), 'CSS must include dark rose-beige variable value');
-  assert.ok(lowerCss.includes('#c85a3f'), 'CSS must include light terracotta variable value');
-  assert.ok(lowerCss.includes('#df8066'), 'CSS must include dark terracotta variable value');
+  assert.ok(lowerCss.includes('#fcfaf6'), 'CSS must include light cream variable value');
+  assert.ok(lowerCss.includes('#1c1a17'), 'CSS must include dark cream variable value');
+  assert.ok(lowerCss.includes('#e6d5c3'), 'CSS must include light rose-beige variable value');
+  assert.ok(lowerCss.includes('#3d3732'), 'CSS must include dark rose-beige variable value');
+  assert.ok(lowerCss.includes('#c86d51'), 'CSS must include light terracotta variable value');
+  assert.ok(lowerCss.includes('#d4838a'), 'CSS must include dark terracotta variable value');
 });
 
 Then('the typography and layout feel modern and aesthetic', function () {
