@@ -1,7 +1,7 @@
 // Burner Mason — product catalog (display data).
 // Prices and price IDs are public and safe to ship to the browser.
 // The BACKEND keeps its own authoritative copy (server/catalog.js) and never
-// trusts prices sent from here — this list is purely for rendering rollups.
+// trusts prices sent from here — this list is purely for rendering.
 //
 // Copy approach (informed by DTC practitioners with real track records):
 //   - `blurb`  : 2-4 word hook for the card (the fast scan).
