@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \*"([^\\*\\"]+)"\* section$/, function (groupName) {
+When(/^I view the curated \*"([^\*\"]+)"\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \*"([^\\*\\"]+)"\* and add it to my cart$/, function (name) {
+When(/^I select \*"([^\*\"]+)"\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \*"([^\\*\\"]+)"\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \*"([^\*\"]+)"\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -111,7 +111,7 @@ Given(/^all storefront rebrands and curated bundles are deployed$/, function () 
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
   const css = fs.readFileSync(cssPath, 'utf8');
   assert.ok(css.includes('--cream'), 'CSS must include cream background variable');
-  assert.ok(css.includes('--rose-gold'), 'CSS must include rose gold variable');
+  assert.ok(css.includes('--rose-gold') || css.includes('--terracotta'), 'CSS must include rose gold / terracotta variable');
 
   // Check curated bundles are integrated in catalog display data
   const catalogPath = path.join(__dirname, '../../docs/js/catalog.js');
@@ -134,15 +134,15 @@ Then(/^the tests for \*"Pastel aesthetic and visual refresh"\* and \*"Curated Gl
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
   const css = fs.readFileSync(cssPath, 'utf8');
   assert.ok(css.includes('--cream'), 'CSS must include cream background variable');
-  assert.ok(css.includes('--rose-gold'), 'CSS must include rose gold variable');
+  assert.ok(css.includes('--rose-gold') || css.includes('--terracotta'), 'CSS must include rose gold / terracotta variable');
 
   // 2. Double check curated Glow Sets bundles parameters
   const catalogPath = path.join(__dirname, '../../docs/js/catalog.js');
   loadCatalog();
   const catalog = global.window.BM_CATALOG;
   const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
-  assert.ok(bundle, 'Could not find "The Daily Glow Kit" bundle in catalog');
-  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be "Glow Sets"');
+  assert.ok(bundle, 'Could not find \"The Daily Glow Kit\" bundle in catalog');
+  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be \"Glow Sets\"');
   assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
   assert.ok(Array.isArray(bundle.constituents) && bundle.constituents.length > 0, 'Bundle must list constituent products');
   assert.ok(bundle.priceId && bundle.priceId.startsWith('price_'), 'Bundle must have a valid Stripe price ID starting with price_');
@@ -193,6 +193,46 @@ Then('I see editorial lifestyle imagery and clean product shots that showcase th
   // Verify responsive and flawless styling (aspect-ratio, object-fit)
   assert.ok(css.includes('object-fit: cover') || css.includes('object-fit:cover'), 'CSS must include object-fit: cover rules');
   assert.ok(css.includes('aspect-ratio') || css.includes('aspect-ratio: 1 / 1') || css.includes('aspect-ratio:1/1'), 'CSS must define aspect-ratio rules');
+});
+
+
+// --- New Steps for Editorial Aesthetic Redesign (Issue #75) ---
+Given('I visit the Burner Mason storefront homepage', function () {
+  const indexPath = path.join(__dirname, '../../docs/index.html');
+  assert.ok(fs.existsSync(indexPath), 'index.html must exist');
+});
+
+When('the page loads', function () {
+  assert.ok(true);
+});
+
+Then('I see a warm, clean editorial design with soft cream and rose-beige neutrals and chic warm terracotta accents', function () {
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
+  const css = fs.readFileSync(cssPath, 'utf8');
+
+  // Verify that warm cream, rose-beige, and terracotta CSS variables are defined
+  assert.ok(css.includes('--cream'), 'CSS must include cream background variable');
+  assert.ok(css.includes('--rose-beige'), 'CSS must include rose-beige variable');
+  assert.ok(css.includes('--terracotta'), 'CSS must include terracotta variable');
+
+  const lowerCss = css.toLowerCase();
+  assert.ok(lowerCss.includes('#fcfaf6'), 'CSS must include light cream variable value');
+  assert.ok(lowerCss.includes('#1c1a17'), 'CSS must include dark cream variable value');
+  assert.ok(lowerCss.includes('#e6d5c3'), 'CSS must include light rose-beige variable value');
+  assert.ok(lowerCss.includes('#3d3732'), 'CSS must include dark rose-beige variable value');
+  assert.ok(lowerCss.includes('#c86d51'), 'CSS must include light terracotta variable value');
+  assert.ok(lowerCss.includes('#d4838a'), 'CSS must include dark terracotta variable value');
+});
+
+Then('the typography and layout feel modern and aesthetic', function () {
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
+  const css = fs.readFileSync(cssPath, 'utf8');
+
+  assert.ok(css.includes('font-family'), 'CSS must contain font-family definitions');
+  assert.ok(css.includes('EB Garamond') || css.includes('Georgia'), 'CSS must use EB Garamond or Georgia fonts');
+  assert.ok(css.includes('--radius: 0px') || css.includes('--radius: 2px'), 'CSS must have spacious/minimal radius');
 });
 
 
