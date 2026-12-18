@@ -39,6 +39,12 @@ Then('I see soft pastel tones, warm cream backgrounds, and rose gold accent butt
   assert.ok(css.includes('--pastel-peach') || css.includes('--clay'), 'CSS must include secondary accent variable');
   assert.ok(css.includes('--pastel-sage') || css.includes('--sage'), 'CSS must include natural highlight/sage variable');
 
+  // Verify light/dark theme preference values exist in the CSS
+  assert.ok(css.includes('#FCFAF6') || css.includes('#FDFAF5'), 'CSS must include light cream variable value');
+  assert.ok(css.includes('#1C1A17') || css.includes('#1c1a17') || css.includes('#141a13'), 'CSS must include dark cream variable value');
+  assert.ok(css.includes('#B85B63') || css.includes('#b85b63') || css.includes('#B06F59'), 'CSS must include light rose gold variable value');
+  assert.ok(css.includes('#D4838A') || css.includes('#d4838a') || css.includes('#d19e76'), 'CSS must include dark rose gold variable value');
+
   // Verify responsive layouts are defined (e.g. max-width media query is in place)
   assert.ok(css.includes('@media'), 'CSS must define responsive media queries');
 });
@@ -80,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \\\\*\\\"([^\\\\*\\\\\\\"]+)\\\\*\\\" section$/, function (groupName) {
+When(/^I view the curated \\\\*\\\"([^\\\\*\\\\\"]+)\\\\*\\\" section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \\\\*\\\"([^\\\\*\\\\\\\"]+)\\\\*\\\" and add it to my cart$/, function (name) {
+When(/^I select \\\\*\\\"([^\\\\*\\\\\"]+)\\\\*\\\" and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \\\\*\\\"([^\\\\*\\\\\\\"]+)\\\\*\\\" with the correct bundle price$/, function (name) {
+Then(/^my cart contains \\\\*\\\"([^\\\\*\\\\\"]+)\\\\*\\\" with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -160,8 +166,8 @@ Then('I should see a warm organic wellness color palette with soft sage green, w
   assert.ok(css.includes('#B06F59'), 'CSS must include earthy clay hex code (#B06F59)');
 
   // Verify exact font stacks
-  assert.ok(css.includes("'Playfair Display'") || css.includes('"Playfair Display"'), "CSS must include 'Playfair Display' font stack");
-  assert.ok(css.includes("'Plus Jakarta Sans'") || css.includes('"Plus Jakarta Sans"'), "CSS must include 'Plus Jakarta Sans' font stack");
+  assert.ok(css.includes(\"'Playfair Display'\") || css.includes('\"Playfair Display\"'), "CSS must include 'Playfair Display' font stack\");
+  assert.ok(css.includes(\"'Plus Jakarta Sans'\") || css.includes('\"Plus Jakarta Sans\"'), "CSS must include 'Plus Jakarta Sans' font stack\");
 });
 
 Then('I should see engaging product cards featuring high-quality organic product and lifestyle images', function () {
@@ -178,8 +184,8 @@ Then(/^the responsive navigation and dark\\/light mode toggle should remain full
   const html = fs.readFileSync(indexPath, 'utf8');
 
   // Check the presence of the navigation links and theme toggle button
-  assert.ok(html.includes('id="theme-toggle"'), 'index.html must have the theme toggle');
-  assert.ok(html.includes('id="open-cart"'), 'index.html must have the cart open button');
+  assert.ok(html.includes('id=\"theme-toggle\"'), 'index.html must have the theme toggle');
+  assert.ok(html.includes('id=\"open-cart\"'), 'index.html must have the cart open button');
 });
 
 Given('the product catalog is loading', function () {
@@ -216,11 +222,11 @@ Then('I should see a centered clean card with a botanical archive icon', functio
   assert.ok(storeJs.includes('🌿') || storeJs.includes('icon'), 'Empty state card must have a botanical archive icon');
 });
 
-Then('a "No products found" heading with a category reset prompt', function () {
+Then('a \"No products found\" heading with a category reset prompt', function () {
   const storeJsPath = path.join(__dirname, '../../docs/js/store.js');
   const storeJs = fs.readFileSync(storeJsPath, 'utf8');
 
   // Check heading and reset prompt
-  assert.ok(storeJs.includes('No products found'), 'store.js must include "No products found" heading');
+  assert.ok(storeJs.includes('No products found'), 'store.js must include \"No products found\" heading');
   assert.ok(storeJs.includes('reset-category') || storeJs.includes('Reset category filter'), 'store.js must include a reset category prompt');
 });
