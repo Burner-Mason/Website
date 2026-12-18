@@ -228,4 +228,85 @@ Then('I see a warm, clean editorial design with soft cream and rose-beige neutra
 Then('the typography and layout feel modern and aesthetic', function () {
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
-  const css = f.readFileSync(cssPath, 'utf8'); // Wait! Let's check this line! Line 231 has `f.readFileSync` instead of `fs.readFileSync`! Oh wow! Good thing we looked! Let's check line 231!
+  const css = fs.readFileSync(cssPath, 'utf8');
+
+  assert.ok(css.includes('font-family'), 'CSS must contain font-family definitions');
+  assert.ok(css.includes('EB Garamond') || css.includes('Georgia'), 'CSS must use EB Garamond or Georgia fonts');
+  assert.ok(css.includes('--radius: 0px') || css.includes('--radius: 2px'), 'CSS must have spacious/minimal radius');
+});
+
+
+// --- New Steps for Gen-Z Authentic and Casual Copywriting (Issue #76) ---
+Given('I browse the product catalog and About page', function () {
+  const catalogPath = path.join(__dirname, '../../docs/js/catalog.js');
+  const indexPath = path.join(__dirname, '../../docs/index.html');
+  const aboutPath = path.join(__dirname, '../../docs/about.html');
+  assert.ok(fs.existsSync(catalogPath), 'catalog.js must exist');
+  assert.ok(fs.existsSync(indexPath), 'index.html must exist');
+  assert.ok(fs.existsSync(aboutPath), 'about.html must exist');
+});
+
+When('I read the product blurbs and brand narrative', function () {
+  this.catalogContent = fs.readFileSync(path.join(__dirname, '../../docs/js/catalog.js'), 'utf8');
+  this.indexContent = fs.readFileSync(path.join(__dirname, '../../docs/index.html'), 'utf8');
+  this.aboutContent = fs.readFileSync(path.join(__dirname, '../../docs/about.html'), 'utf8');
+});
+
+Then('the tone is relatable, friendly, direct, and transparent about ingredients and benefits', function () {
+  // Check that the copy in catalog.js mentions ingredients and uses a relatable tone.
+  assert.ok(
+    this.catalogContent.includes('candelilla wax') || 
+    this.catalogContent.includes('shea butter') || 
+    this.catalogContent.includes('cocoa butter') || 
+    this.catalogContent.includes('avocado oil') || 
+    this.catalogContent.includes('rosehip') || 
+    this.catalogContent.includes('jojoba'),
+    'Catalog should mention natural ingredients'
+  );
+  assert.ok(
+    this.catalogContent.includes('juicy') || 
+    this.catalogContent.includes('bff') || 
+    this.catalogContent.includes('soup') || 
+    this.catalogContent.includes('not crusty') || 
+    this.catalogContent.includes('hug'),
+    'Catalog should use casual, relatable tone'
+  );
+
+  // Check that index.html contains the bedroom-origin backstory and ingredients/benefits.
+  assert.ok(
+    this.indexContent.includes('bedroom') || 
+    this.indexContent.includes('bedroom-born') || 
+    this.indexContent.includes('college bedroom'),
+    'index.html should mention bedroom-born/origin backstory'
+  );
+  assert.ok(
+    this.indexContent.includes('ingredients') || 
+    this.indexContent.includes('plant-derived') || 
+    this.indexContent.includes('shea butters'),
+    'index.html should mention ingredients or benefits'
+  );
+
+  // Check that about.html contains the bedroom backstory, natural ingredients, and benefits.
+  assert.ok(
+    this.aboutContent.includes('bedroom') || 
+    this.aboutContent.includes('bedroom-born') || 
+    this.aboutContent.includes('bedroom workspace'),
+    'about.html should mention bedroom backstory'
+  );
+  assert.ok(
+    this.aboutContent.includes('ingredients') || 
+    this.aboutContent.includes('plant-derived') || 
+    this.aboutContent.includes('waxes') || 
+    this.aboutContent.includes('butters'),
+    'about.html should explain ingredients and benefits'
+  );
+});
+
+Then('the copy avoids overly stiff or formal language', function () {
+  const formalPhrases = ['clinical-strength', 'dermatological', 'efficacy', 'formulation methodology', 'dermatologist tested', 'pharmacological'];
+  for (const phrase of formalPhrases) {
+    assert.ok(!this.catalogContent.toLowerCase().includes(phrase), `catalog.js should not contain clinical/formal phrase: ${phrase}`);
+    assert.ok(!this.indexContent.toLowerCase().includes(phrase), `index.html should not contain clinical/formal phrase: ${phrase}`);
+    assert.ok(!this.aboutContent.toLowerCase().includes(phrase), `about.html should not contain clinical/formal phrase: ${phrase}`);
+  }
+});
