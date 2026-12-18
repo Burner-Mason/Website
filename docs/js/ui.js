@@ -79,9 +79,18 @@
 
       itemsEl.innerHTML = lines
         .map(
-          (l) => `
+          (l) => {
+            let breakdown = "";
+            if (l.constituents && l.constituents.length) {
+              const names = l.constituents.map(cSku => {
+                const item = (window.BM_CATALOG || []).find(p => p.sku === cSku);
+                return item ? item.name : cSku;
+              });
+              breakdown = `<div class="constituent-breakdown" style="font-size: 0.85em; opacity: 0.8; margin-top: 4px;">Includes: ${names.join(", ")}</div>`;
+            }
+            return `
         <div class="line">
-          <span class="name">${l.name}</span>
+          <span class="name">${l.name}${breakdown}</span>
           <span class="lt">${bmMoney(l.lineTotal)}</span>
           <div class="qty">
             <button data-dec="${l.sku}" aria-label="Decrease">−</button>
@@ -89,7 +98,8 @@
             <button data-inc="${l.sku}" aria-label="Increase">+</button>
           </div>
           <button class="rm" data-rm="${l.sku}">Remove</button>
-        </div>`
+        </div>`;
+          }
         )
         .join("");
 

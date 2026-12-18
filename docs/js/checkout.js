@@ -42,10 +42,20 @@
     }
     $("summary-lines").innerHTML = lines
       .map(
-        (l) => `<div class="line">
-          <span class="name">${l.name}${l.qty > 1 ? ` ×${l.qty}` : ""}</span>
-          <span class="lt">${bmMoney(l.lineTotal)}</span>
-        </div>`
+        (l) => {
+          let breakdown = "";
+          if (l.constituents && l.constituents.length) {
+            const names = l.constituents.map(cSku => {
+              const item = (window.BM_CATALOG || []).find(p => p.sku === cSku);
+              return item ? item.name : cSku;
+            });
+            breakdown = `<div class="constituent-breakdown" style="font-size: 0.85em; opacity: 0.8; margin-top: 4px;">Includes: ${names.join(", ")}</div>`;
+          }
+          return `<div class="line">
+            <span class="name">${l.name}${l.qty > 1 ? ` ×${l.qty}` : ""}${breakdown}</span>
+            <span class="lt">${bmMoney(l.lineTotal)}</span>
+          </div>`;
+        }
       )
       .join("");
     renderTotals();
