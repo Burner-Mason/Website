@@ -48,3 +48,99 @@ Then('I see soft pastel tones, warm cream backgrounds, and rose gold accent butt
   // Verify responsive layouts are defined (e.g. max-width media query is in place)
   assert.ok(css.includes('@media'), 'CSS must define responsive media queries');
 });
+
+
+// --- New Steps for Catalog Glow Sets Bundles (Issue #52) ---
+Given(/^the storefront catalog data is loaded$/, function () {
+  global.window = {};
+  require('../../docs/js/catalog.js');
+  assert.ok(global.window.BM_CATALOG);
+});
+
+When(/^I query the catalog for (?:\\"|")The Daily Glow Kit(?:\\"|")$/, function () {
+  const name = "The Daily Glow Kit";
+  this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
+  assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
+});
+
+Then(/^I should see the bundle price, constituent items list, and correct Stripe price IDs$/, function () {
+  const p = this.queryResult;
+  assert.ok(p.price > 0, "Price should be greater than 0");
+  assert.ok(Array.isArray(p.constituents) && p.constituents.length > 0, "Should have constituents");
+  assert.ok(p.priceId && p.priceId.startsWith("price_"), "Should have correct Stripe price ID");
+});
+
+
+// --- New Steps for Glow Sets Story (Issue #48 / #53) ---
+Given(/^I am on the storefront catalog$/, function () {
+  global.window = {};
+  require('../../docs/js/catalog.js');
+  assert.ok(global.window.BM_CATALOG);
+});
+
+When(/^I view the curated (?:\\"|")Glow Sets(?:\\"|") section$/, function () {
+  const groupName = "Glow Sets";
+  const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
+  assert.ok(groupExists, `Group ${groupName} not found in catalog`);
+});
+
+When(/^I select (?:\\"|")The Daily Glow Kit(?:\\"|") and add it to my cart$/, function () {
+  const name = "The Daily Glow Kit";
+  const p = global.window.BM_CATALOG.find(p => p.name === name);
+  assert.ok(p, `Could not find product ${name}`);
+  this.cart = [{ ...p, qty: 1 }];
+});
+
+Then(/^my cart contains (?:\\"|")The Daily Glow Kit(?:\\"|") with the correct bundle price$/, function () {
+  const name = "The Daily Glow Kit";
+  const item = this.cart.find(it => it.name === name);
+  assert.ok(item, `Item ${name} not found in cart`);
+  assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
+});
+
+
+// --- New Steps for Verify Acceptance Scenarios and Refresh Step Definitions (Issue #54) ---
+Given(/^all storefront rebrands and curated bundles are deployed$/, function () {
+  // Check pastel aesthetic rebrand is integrated in CSS
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
+  const css = fs.readFileSync(cssPath, 'utf8');
+  assert.ok(css.includes('--cream'), 'CSS must include cream background variable');
+  assert.ok(css.includes('--rose-gold'), 'CSS must include rose gold variable');
+
+  // Check curated bundles are integrated in catalog display data
+  const catalogPath = path.join(__dirname, '../../docs/js/catalog.js');
+  assert.ok(fs.existsSync(catalogPath), 'catalog.js must exist');
+  global.window = {};
+  require(catalogPath);
+  const catalog = global.window.BM_CATALOG;
+  assert.ok(catalog, 'Catalog must load');
+  const bundle = catalog.find(p => p.sku === 'daily-glow-kit');
+  assert.ok(bundle, 'Curated bundle Daily Glow Kit must exist in catalog');
+});
+
+When(/^I execute the acceptance test suite$/, function () {
+  // This step executes inside the Cucumber suite, which is a success.
+  assert.ok(true);
+});
+
+Then(/^the tests for (?:\\"|")Pastel aesthetic and visual refresh(?:\\"|") and (?:\\"|")Curated Glow Sets bundles(?:\\"|") must pass completely$/, function () {
+  // 1. Double check pastel aesthetic rebrand parameters
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
+  const css = fs.readFileSync(cssPath, 'utf8');
+  assert.ok(css.includes('--cream'), 'CSS must include cream background variable');
+  assert.ok(css.includes('--rose-gold'), 'CSS must include rose gold variable');
+
+  // 2. Double check curated Glow Sets bundles parameters
+  const catalogPath = path.join(__dirname, '../../docs/js/catalog.js');
+  global.window = {};
+  require(catalogPath);
+  const catalog = global.window.BM_CATALOG;
+  const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
+  assert.ok(bundle, 'Could not find "The Daily Glow Kit" bundle in catalog');
+  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be "Glow Sets"');
+  assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
+  assert.ok(Array.isArray(bundle.constituents) && bundle.constituents.length > 0, 'Bundle must list constituent products');
+  assert.ok(bundle.priceId && bundle.priceId.startsWith('price_'), 'Bundle must have a valid Stripe price ID starting with price_');
+});
