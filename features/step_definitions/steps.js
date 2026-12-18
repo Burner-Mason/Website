@@ -115,14 +115,14 @@ Then('I should see a warm organic wellness color palette with soft sage green, w
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
   const css = fs.readFileSync(cssPath, 'utf8');
 
-  // Verify CSS variables or definitions for soft sage green, warm cream, and earthy clay tones
-  assert.ok(css.includes('#5E785E') || css.includes('#485C48') || css.includes('sage'), 'CSS must include sage green branding colors');
-  assert.ok(css.includes('#FDFAF5') || css.includes('#F9F4EB') || css.includes('#F2E8D8') || css.includes('cream'), 'CSS must include warm cream branding colors');
-  assert.ok(css.includes('#B06F59') || css.includes('#9A5B45') || css.includes('clay'), 'CSS must include earthy clay branding colors');
+  // Verify exact hex codes for soft sage green, warm cream, and earthy clay tones
+  assert.ok(css.includes('#5E785E') || css.includes('#485C48'), 'CSS must include soft sage green hex codes (#5E785E or #485C48)');
+  assert.ok(css.includes('#FDFAF5'), 'CSS must include warm cream hex code (#FDFAF5)');
+  assert.ok(css.includes('#B06F59'), 'CSS must include earthy clay hex code (#B06F59)');
 
-  // Verify fonts
-  assert.ok(css.includes('Playfair Display') || css.includes('Georgia'), 'CSS should specify Playfair Display/serif headings');
-  assert.ok(css.includes('Plus Jakarta Sans') || css.includes('sans-serif'), 'CSS should specify Plus Jakarta Sans/sans-serif body font');
+  // Verify exact font stacks
+  assert.ok(css.includes("'Playfair Display'") || css.includes('"Playfair Display"'), "CSS must include 'Playfair Display' font stack");
+  assert.ok(css.includes("'Plus Jakarta Sans'") || css.includes('"Plus Jakarta Sans"'), "CSS must include 'Plus Jakarta Sans' font stack");
 });
 
 Then('I should see engaging product cards featuring high-quality organic product and lifestyle images', function () {
