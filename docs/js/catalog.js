@@ -30,10 +30,10 @@ window.BM_CATALOG = [
     group: "Lips",
     price: 600,
     priceId: "price_1TkZ0mRVq1nddwvLzNZU3PXN",
-    blurb: "Won't melt in your bag.",
-    desc: "A higher-melt lip balm that holds its shape in the heat — so a hot car or a back pocket doesn't turn it to soup.",
+    blurb: "Melt-proof pocket buddy.",
+    desc: "A higher-melt lip balm that uses candelilla wax to survive hot cars and back pockets without turning to absolute soup.",
     detail:
-      "Built and tested through summer for people who keep a balm where things get warm. Same clean, soft feel as our other balms — just engineered to stay put.",
+      "Made with organic coconut oil, candelilla wax, and shea butter. We tested it in real summer heat to keep your lips juicy, protected, and super soft, even when the sun is blazing.",
   },
   {
     sku: "balm-original",
@@ -42,10 +42,10 @@ window.BM_CATALOG = [
     group: "Lips",
     price: 600,
     priceId: "price_1TkZ0IRVq1nddwvLF7XLva0e",
-    blurb: "Your everyday ride-or-die.",
-    desc: "The simple, all-season lip balm you reach for without thinking — balanced, unscented, and quietly good.",
+    blurb: "Your daily lip bff.",
+    desc: "A simple, unscented everyday balm packed with avocado oil and cocoa butter that feels like a hug for your lips.",
     detail:
-      "The one to start with. The middle of our range: soft in the cold, steady in the heat, and nothing you have to think about.",
+      "Crafted from beeswax, jojoba oil, and Vitamin E. Perfect for daily hydration, leaving your lips soft and protected from dry air without any weird, heavy waxy vibes.",
   },
   {
     sku: "balm-winter",
@@ -54,10 +54,10 @@ window.BM_CATALOG = [
     group: "Lips",
     price: 600,
     priceId: "price_1TkZ0aRVq1nddwvLiILFkCL2",
-    blurb: "Won't quit in the cold.",
-    desc: "A lip balm that stays soft and spreadable in the cold — so it actually works when your lips are chapped and the thermometer isn't cooperating.",
+    blurb: "Cold-proof lip shield.",
+    desc: "A softer, ultra-moisturizing blend of sweet almond oil and shea butter that glides on easily, even when the cold starts biting.",
     detail:
-      "We reformulated this through real Washington winters until the wax-and-oil blend stopped turning to stone at the bottom of a coat pocket. It glides on at temperatures where ordinary balm just drags.",
+      "We loaded this up with extra almond oil and hydrating mango butter so it stays silky and spreadable in freezing weather. No tugging or dragging — just instant relief for chapped, windswept lips.",
   },
   {
     sku: "lip-oil",
@@ -66,10 +66,10 @@ window.BM_CATALOG = [
     group: "Lips",
     price: 1200,
     priceId: "price_1TkZ0wRVq1nddwvLt5vTL4jx",
-    blurb: "Glossy, never sticky.",
-    desc: "A lightweight lip oil that leaves a soft, glassy shine while it conditions — glossy, never sticky.",
+    blurb: "Juicy shine, zero stick.",
+    desc: "A super lightweight oil infused with nourishing rosehip and jojoba oils that gives you that glassy, high-shine finish without the annoying, sticky glue feel.",
     detail:
-      "Sheer and clear, so it layers over a balm or wears on its own. The shine people notice, without the tack that makes your hair stick to your lips.",
+      "Made with rosehip, jojoba, and Vitamin E to naturally plump and lock in moisture. Wear it solo or over your favorite balm for a glossy, reflective look that actually treats your lips.",
   },
   {
     sku: "sanitizer",
@@ -78,10 +78,10 @@ window.BM_CATALOG = [
     group: "Hands",
     price: 800,
     priceId: "price_1TkZ1ARVq1nddwvLR96BoZdW",
-    blurb: "Clean hands, zero crackle.",
-    desc: "A hand sanitizer with enough alcohol to do the job and enough oils to undo the damage — so clean hands don't end up dry and cracked.",
+    blurb: "Germ-free, soft hands.",
+    desc: "Packed with 70% ethyl alcohol to banish germs, plus soothing aloe and glycerin to make sure your hands stay soft, hydrated, and absolutely not crusty.",
     detail:
-      "Most sanitizer leaves skin tight and stripped. We put the moisturizers back in, so you can use it all day and still have soft hands at the end of it.",
+      "Most sanitizers dry you out, but this one uses pure aloe vera juice and light vegetable glycerin to replenish moisture. It kills germs instantly while keeping your skin barrier happy, healthy, and soft.",
   },
   {
     sku: "salve-day",
@@ -90,10 +90,10 @@ window.BM_CATALOG = [
     group: "Hands",
     price: 1400,
     priceId: "price_1TkZ1LRVq1nddwvLYTyXxJsY",
-    blurb: "Soaks in, no grease.",
-    desc: "A fast-absorbing daytime hand salve that protects working hands and sinks in clean — no slick, no residue on everything you touch.",
+    blurb: "Fast-absorbing hand hug.",
+    desc: "A lightweight day salve made with grapeseed oil and aloe that sinks in seconds, leaving your working hands totally protected but never greasy.",
     detail:
-      "For hands that work. It soaks in quickly so you can get right back to it — without leaving a greasy print on your phone, your tools, or your keyboard.",
+      "Formulated with grapeseed oil and chamomile extract to soothe dry skin fast. It creates a breathable, non-slick moisture barrier, so you can type, scroll, or work without smudging your screens.",
   },
   {
     sku: "salve-night",
@@ -102,10 +102,10 @@ window.BM_CATALOG = [
     group: "Hands",
     price: 1600,
     priceId: "price_1TkZ1URVq1nddwvLLogvNBGL",
-    blurb: "Wake up to softer hands.",
-    desc: "A rich overnight hand salve that works while you sleep — so you wake up to hands that feel genuinely repaired.",
+    blurb: "Overnight skin therapy.",
+    desc: "An ultra-rich overnight salve packed with heavy-lifting cocoa butter and lavender oil to deeply repair dry, tired hands while you sleep.",
     detail:
-      "The heavy one, on purpose. Layer it on before bed; it's richer than the day salve because it has all night to absorb and rebuild dry, worn skin.",
+      "A deeply moisturizing blend of thick shea butter, avocado oil, and lavender. This rich salve works its magic overnight to restore chapped, calloused skin, so you wake up to baby-soft hands.",
   },
   {
     sku: "daily-glow-kit",
@@ -114,9 +114,10 @@ window.BM_CATALOG = [
     group: "Glow Sets",
     price: 2800,
     priceId: "price_1TkZ20RVq1nddwvLglowkit1",
-    blurb: "The ultimate daily routine.",
-    desc: "A curated set of our daily essentials to keep your lips and hands glowing throughout the day.",
-    detail: "Includes our Balm, Lip Oil, and Hand Salve — Day. Cleanse, protect, and glow with this simple daily ritual.",
+    blurb: "Your daily glow-up.",
+    desc: "Your daily trio of Balm, Lip Oil, and Hand Salve — Day to keep your lips juicy, hands soft, and skin glowing.",
+    detail:
+      "A curated set featuring our essential Balm, glossy Lip Oil, and fast-absorbing Hand Salve — Day. Infused with plant-based ingredients like jojoba oil and aloe to keep you hydrated and glowing from sunrise to sunset.",
     constituents: ["balm-original", "lip-oil", "salve-day"],
   },
 ];
