@@ -180,7 +180,7 @@ Then('I should see engaging product cards featuring high-quality organic product
   assert.ok(css.includes('.card-media') || css.includes('.product-visual'), 'CSS must style product images container');
 });
 
-Then(/^the responsive navigation and dark\/light mode toggle should remain fully functional$/, function () {
+Then(/^the responsive navigation and dark(?:\\\\*\\/|\\/)light mode toggle should remain fully functional$/, function () {
   const indexPath = path.join(__dirname, '../../docs/index.html');
   const html = fs.readFileSync(indexPath, 'utf8');
 
@@ -258,7 +258,7 @@ Then(/^prominent trust badges for (?:\\\\|\\*|")*100% Natural Ingredients(?:\\\\
   assert.ok(html.includes('Cruelty-Free') || html.includes('Sustainable'), 'product.html must include Cruelty-Free & Sustainable trust badge');
 });
 
-Then(/^an easy (?:\\\\|\\*|")*Add to Cart(?:\\\\|\\*|")* action that updates the drawer\\/cart counter$/, function () {
+Then(/^an easy (?:\\\\|\\*|")*Add to Cart(?:\\\\|\\*|")* action that updates the drawer(?:\\\\*\\/|\\/)cart counter$/, function () {
   const productPath = path.join(__dirname, '../../docs/product.html');
   const html = fs.readFileSync(productPath, 'utf8');
   
