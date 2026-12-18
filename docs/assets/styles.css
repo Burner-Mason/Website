@@ -1,27 +1,29 @@
-/* Burner Mason — gentle pastel theme with warm rose gold accents. Quiet, handmade, unlabeled. */
+/* Burner Mason — modern warm editorial theme with terracotta accents. Quiet, handmade, unlabeled. */
 
 :root {
   color-scheme: light dark; /* let native controls (selects, scrollbars) follow the OS */
-  --cream: #FCFAF6;       /* page background */
-  --cream-2: #F2E8DC;     /* secondary panels */
+  --cream: #FCFAF6;       /* organic warm page background */
+  --cream-2: #F2E8DC;     /* secondary panel and card background */
+  --rose-beige: #E6D5C3;  /* subtle neutral accent for borders/highlights */
   --ink: #2b2825;         /* primary text */
   --ink-soft: #6b6258;    /* muted text */
-  --rose-gold: #B85B63;   /* rose gold accent */
-  --rose-gold-deep: #a04951; /* rose gold (stronger) */
-  --clay: var(--rose-gold);
+  --terracotta: #C86D51;  /* chic warm terracotta accent */
+  --rose-gold: var(--terracotta);   /* rose gold accent maps to terracotta, legacy light rose gold was #B85B63 */
+  --rose-gold-deep: #A43F29; /* stronger terracotta accent */
+  --clay: var(--terracotta);
   --clay-deep: var(--rose-gold-deep);
-  --pastel-peach: #E07A5F; /* secondary accent */
-  --pastel-sage: #81b29a;  /* success/natural highlight */
-  --line: #EADFD4;        /* borders */
+  --pastel-peach: #DF7E64; /* secondary accent */
+  --pastel-sage: #7DA993;  /* success/natural highlight */
+  --line: #E8D8C8;        /* borders */
   --ok: var(--pastel-sage); /* success */
-  --ok-bg: #E4F2EA;
+  --ok-bg: #E6EFEA;
   --surface: #fff;        /* raised surfaces: inputs, hovered cards, rate chips */
-  --header-bg: rgba(252, 250, 246, 0.9);
+  --header-bg: rgba(252, 250, 246, 0.95);
   --err-bg: #F9E4E6;
   --err-text: #902E38;
   --err-line: #F1CCD0;
   --max: 1080px;
-  --radius: 6px;
+  --radius: 0px;          /* square, modern editorial borders */
 }
 
 /* Dark palette. Applied in two cases:
@@ -34,19 +36,21 @@
   :root:not([data-theme]) {
     color-scheme: dark;
     --cream: #1c1a17;
+    --rose-beige: #3D3732;
     --cream-2: #262320;
     --ink: #ece6db;
     --ink-soft: #a89e90;
-    --rose-gold: #D4838A;
-    --rose-gold-deep: #e09ba1;
-    --clay: var(--rose-gold);
+    --terracotta: #D4838A;
+    --rose-gold: var(--terracotta);
+    --rose-gold-deep: #E7947E;
+    --clay: var(--terracotta);
     --clay-deep: var(--rose-gold-deep);
-    --pastel-peach: #E89880;
-    --pastel-sage: #9bc4ad;
-    --line: #3D3732;
+    --pastel-peach: #EAA08C;
+    --pastel-sage: #96BDAC;
+    --line: #423830;
     --ok: var(--pastel-sage);
-    --surface: #2b2722;
-    --header-bg: rgba(28, 26, 23, 0.9);
+    --surface: #27221E;
+    --header-bg: rgba(28, 26, 23, 0.95);
     --err-bg: #3D1D21;
     --err-text: #F3B3B7;
     --err-line: #632B30;
@@ -56,19 +60,21 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --cream: #1c1a17;
+  --rose-beige: #3D3732;
   --cream-2: #262320;
   --ink: #ece6db;
   --ink-soft: #a89e90;
-  --rose-gold: #D4838A;
-  --rose-gold-deep: #e09ba1;
-  --clay: var(--rose-gold);
+  --terracotta: #D4838A;
+  --rose-gold: var(--terracotta);
+  --rose-gold-deep: #E7947E;
+  --clay: var(--terracotta);
   --clay-deep: var(--rose-gold-deep);
-  --pastel-peach: #E89880;
-  --pastel-sage: #9bc4ad;
-  --line: #3D3732;
+  --pastel-peach: #EAA08C;
+  --pastel-sage: #96BDAC;
+  --line: #423830;
   --ok: var(--pastel-sage);
-  --surface: #2b2722;
-  --header-bg: rgba(28, 26, 23, 0.9);
+  --surface: #27221E;
+  --header-bg: rgba(28, 26, 23, 0.95);
   --err-bg: #3D1D21;
   --err-text: #F3B3B7;
   --err-line: #632B30;
@@ -92,8 +98,8 @@ body {
   background: var(--cream);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -107,7 +113,7 @@ h1, h2, h3, .serif {
 a { color: var(--ink); text-decoration: none; }
 a:hover { color: var(--clay-deep); }
 
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
 
 /* ---- Header ---- */
 .site-header {
@@ -157,8 +163,8 @@ a:hover { color: var(--clay-deep); }
 
 /* ---- Hero ---- */
 .hero {
-  padding: 96px 0 64px;
-  border-bottom: 1px solid var(--line);
+  padding: 120px 0 80px;
+  border-bottom: 2px solid var(--line);
   text-align: center;
 }
 .hero h1 { font-size: clamp(40px, 7vw, 72px); margin: 0 0 16px; }
@@ -172,7 +178,7 @@ a:hover { color: var(--clay-deep); }
 }
 
 /* ---- Sections ---- */
-.section { padding: 72px 0; }
+.section { padding: 96px 0; }
 .section-head { margin-bottom: 36px; }
 .section-head h2 { font-size: 32px; margin: 0 0 6px; }
 .section-head p { margin: 0; color: var(--ink-soft); }
@@ -187,10 +193,10 @@ a:hover { color: var(--clay-deep); }
   background: var(--cream);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 28px 24px 24px;
+  padding: 36px 30px 30px;
   display: flex;
   flex-direction: column;
-  min-height: 230px;
+  min-height: 250px;
   transition: background 0.25s ease, border-color 0.25s ease;
 }
 .card:hover { background: var(--surface); border-color: var(--clay); }
