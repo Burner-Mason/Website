@@ -1,7 +1,7 @@
 // Burner Mason — product catalog (display data).
 // Prices and price IDs are public and safe to ship to the browser.
 // The BACKEND keeps its own authoritative copy (server/catalog.js) and never
-// trusts prices sent from here — this list is purely for rendering.
+// trusts prices sent from here — this list is purely for rendering rollups.
 //
 // Copy approach (informed by DTC practitioners with real track records):
 //   - `blurb`  : 2-4 word hook for the card (the fast scan).
@@ -109,7 +109,6 @@ window.BM_CATALOG = [
   },
   {
     sku: "daily-glow-kit",
-    comingSoon: true,
     name: "The Daily Glow Kit",
     group: "Glow Sets",
     price: 2800,
@@ -117,8 +116,8 @@ window.BM_CATALOG = [
     blurb: "The ultimate daily routine.",
     desc: "A curated set of our daily essentials to keep your lips and hands glowing throughout the day.",
     detail: "Includes our Balm, Lip Oil, and Hand Salve — Day. Cleanse, protect, and glow with this simple daily ritual.",
-    constituents: ["balm-original", "lip-oil", "salve-day"]
-  }
+    constituents: ["balm-original", "lip-oil", "salve-day"],
+  },
 ];
 
 // Build a <picture> for a product photo. `size` is "card" or "hero".

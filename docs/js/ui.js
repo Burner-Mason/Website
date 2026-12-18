@@ -113,7 +113,7 @@
           <span>Subtotal</span>
           <span class="amt">${bmMoney(subtotal)}</span>
         </div>
-        <p class="ship-hint ${met ? "met" : ""}">
+        <p class="ship-hint ${met ? "met" : ""}"></p>
           ${met ? "You've got free shipping." : `Add ${bmMoney(remaining)} more for free shipping.`}
         </p>
         <a class="btn block" href="checkout.html">Checkout</a>`;
