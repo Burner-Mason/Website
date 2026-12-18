@@ -166,8 +166,8 @@ Then('I should see a warm organic wellness color palette with soft sage green, w
   assert.ok(css.includes('#B06F59'), 'CSS must include earthy clay hex code (#B06F59)');
 
   // Verify exact font stacks
-  assert.ok(css.includes(\"'Playfair Display'\") || css.includes('\"Playfair Display\"'), "CSS must include 'Playfair Display' font stack");
-  assert.ok(css.includes(\"'Plus Jakarta Sans'\") || css.includes('\"Plus Jakarta Sans\"'), "CSS must include 'Plus Jakarta Sans' font stack");
+  assert.ok(css.includes("'Playfair Display'") || css.includes('"Playfair Display"'), "CSS must include 'Playfair Display' font stack");
+  assert.ok(css.includes("'Plus Jakarta Sans'") || css.includes('"Plus Jakarta Sans"'), "CSS must include 'Plus Jakarta Sans' font stack");
 });
 
 Then('I should see engaging product cards featuring high-quality organic product and lifestyle images', function () {
@@ -184,8 +184,8 @@ Then(/^the responsive navigation and dark\/light mode toggle should remain fully
   const html = fs.readFileSync(indexPath, 'utf8');
 
   // Check the presence of the navigation links and theme toggle button
-  assert.ok(html.includes('id=\"theme-toggle\"'), 'index.html must have the theme toggle');
-  assert.ok(html.includes('id=\"open-cart\"'), 'index.html must have the cart open button');
+  assert.ok(html.includes('id="theme-toggle"'), 'index.html must have the theme toggle');
+  assert.ok(html.includes('id="open-cart"'), 'index.html must have the cart open button');
 });
 
 Given('the product catalog is loading', function () {
@@ -222,11 +222,11 @@ Then('I should see a centered clean card with a botanical archive icon', functio
   assert.ok(storeJs.includes('🌿') || storeJs.includes('icon'), 'Empty state card must have a botanical archive icon');
 });
 
-Then('a \"No products found\" heading with a category reset prompt', function () {
+Then(/^a [^a-zA-Z0-9]*No products found[^a-zA-Z0-9]* heading with a category reset prompt$/, function () {
   const storeJsPath = path.join(__dirname, '../../docs/js/store.js');
   const storeJs = fs.readFileSync(storeJsPath, 'utf8');
 
   // Check heading and reset prompt
-  assert.ok(storeJs.includes('No products found'), 'store.js must include \"No products found\" heading');
+  assert.ok(storeJs.includes('No products found'), 'store.js must include "No products found" heading');
   assert.ok(storeJs.includes('reset-category') || storeJs.includes('Reset category filter'), 'store.js must include a reset category prompt');
 });
