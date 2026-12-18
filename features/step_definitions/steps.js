@@ -187,3 +187,50 @@ Then('the typography and layout feel modern and aesthetic', function () {
   assert.ok(css.includes('EB Garamond') || css.includes('Georgia'), 'CSS must use EB Garamond or Georgia fonts');
   assert.ok(css.includes('--radius: 0px') || css.includes('--radius: 2px'), 'CSS must have spacious/minimal radius');
 });
+
+
+// --- New Steps for Lifestyle and Editorial Product Imagery (Issue #77) ---
+Given('I view the homepage and product detail pages', function () {
+  const indexPath = path.join(__dirname, '../../docs/index.html');
+  const productPath = path.join(__dirname, '../../docs/product.html');
+  assert.ok(fs.existsSync(indexPath), 'index.html must exist');
+  assert.ok(fs.existsSync(productPath), 'product.html must exist');
+});
+
+When('the visual media loads', function () {
+  loadCatalog();
+  assert.ok(global.window.BM_CATALOG, 'Catalog must load');
+  assert.ok(typeof global.window.bmProductImage === 'function', 'bmProductImage function must exist');
+});
+
+Then('I see editorial lifestyle imagery and clean product shots that showcase the lip and hand care items in daily use', function () {
+  loadCatalog();
+  const catalog = global.window.BM_CATALOG;
+
+  // Check that every buyable product has a valid image mapped
+  catalog.forEach(p => {
+    if (!p.comingSoon) {
+      assert.ok(p.image, `Product ${p.name} must have a mapped image asset`);
+    }
+  });
+
+  // Verify that the mapped images are valid image IDs
+  const validImages = [
+    "img-9847", "img-9856", "img-9857", "img-9852",
+    "img-9842", "img-9845", "img-9864", "img-9865"
+  ];
+  catalog.forEach(p => {
+    if (p.image) {
+      assert.ok(validImages.includes(p.image), `Product ${p.name} has an invalid or unrecognized image ID: ${p.image}`);
+    }
+  });
+
+  // Verify styles.css exists and contains proper layout/object-fit rules for presenting assets flawlessly
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
+  const css = fs.readFileSync(cssPath, 'utf8');
+
+  // Verify responsive and flawless styling (aspect-ratio, object-fit)
+  assert.ok(css.includes('object-fit: cover') || css.includes('object-fit:cover'), 'CSS must include object-fit: cover rules');
+  assert.ok(css.includes('aspect-ratio') || css.includes('aspect-ratio: 1 / 1') || css.includes('aspect-ratio:1/1'), 'CSS must define aspect-ratio rules');
+});

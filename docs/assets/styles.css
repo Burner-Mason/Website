@@ -485,3 +485,16 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .grid { grid-template-columns: 1fr; gap: 12px; }
   .field-row { grid-template-columns: 1fr; gap: 0; } /* stack name/email, city/state, etc. */
 }
+
+/* Lifestyle and Editorial Product Imagery Enhancements */
+.card-media, .product-visual {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card:hover .card-media {
+  box-shadow: 0 6px 16px rgba(200, 109, 81, 0.08);
+}
+.product-visual img, .card-media img {
+  object-fit: cover;
+  object-position: center;
+}
