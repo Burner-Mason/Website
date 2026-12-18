@@ -52,7 +52,10 @@
 
   // ui.js handles the clicks (add-to-cart and buy-now) via these data attributes.
   const addBtn = document.getElementById("p-add");
-  if (addBtn) addBtn.setAttribute("data-add", product.sku);
+  if (addBtn) {
+    addBtn.setAttribute("data-add", product.sku);
+    addBtn.textContent = `Add to Cart — ${bmMoney(product.price)}`;
+  }
   const buyBtn = document.getElementById("p-buy");
   if (buyBtn) buyBtn.setAttribute("data-buy", product.sku);
 })();
