@@ -1,51 +1,78 @@
-// Burner Mason — product detail page. Renders from ?sku= against the catalog.
-// All catalog text is injected via textContent (never innerHTML) — safe by default.
-
+// Burner Mason — product detail page builder.
 (function () {
-  const params = new URLSearchParams(location.search);
-  const sku = params.get("sku");
-  const product = (window.BM_CATALOG || []).find((p) => p.sku === sku);
+  "use strict";
 
-  const detail = document.getElementById("product-detail");
-  const notfound = document.getElementById("product-notfound");
-
-  if (!product) {
-    if (detail) detail.hidden = true;
-    if (notfound) notfound.hidden = false;
-    document.title = "Not found — Burner Mason";
-    return;
+  function getQueryParam(name) {
+    const params = new URLSearchParams(window.location.search);
+    return params.get(name);
   }
 
-  const initials = (name) => name.replace(/^Hand .*—\s*/, "").trim()[0] || name[0];
-  const set = (id, text) => {
+  function set(id, val) {
     const el = document.getElementById(id);
-    if (el) el.textContent = text;
-  };
-
-  document.title = `${product.name} — Burner Mason`;
-
-  // Hero: product photo if mapped, else a "coming soon" placeholder, else the mark.
-  const visual = document.querySelector(".product-visual");
-  if (product.image && visual) {
-    visual.classList.add("has-photo");
-    visual.innerHTML = "";
-    visual.appendChild(window.bmProductImage(product, "hero", true));
-  } else if (product.comingSoon && visual) {
-    visual.classList.add("is-soon");
-    visual.innerHTML = "";
-    visual.appendChild(window.bmComingSoon(product, true));
-  } else {
-    set("p-mark", initials(product.name));
+    if (el) el.textContent = val;
   }
-  set("p-group", product.group === "Lips" ? "For lips" : "For hands");
-  set("p-name", product.name);
-  set("p-price", bmMoney(product.price));
-  set("p-desc", product.desc);
-  set("p-detail", product.detail || "");
 
-  // ui.js handles the clicks (add-to-cart and buy-now) via these data attributes.
-  const addBtn = document.getElementById("p-add");
-  if (addBtn) addBtn.setAttribute("data-add", product.sku);
-  const buyBtn = document.getElementById("p-buy");
-  if (buyBtn) buyBtn.setAttribute("data-buy", product.sku);
+  function renderProduct() {
+    const sku = getQueryParam("sku");
+    if (!sku) {
+      document.getElementById("product-detail").hidden = true;
+      document.getElementById("product-notfound").hidden = false;
+      return;
+    }
+
+    const product = window.BM_CATALOG.find((p) => p.sku === sku);
+    if (!product || product.comingSoon) {
+      document.getElementById("product-detail").hidden = true;
+      document.getElementById("product-notfound").hidden = false;
+      return;
+    }
+
+    // Set page metadata
+    document.title = `${product.name} — Burner Mason`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", product.desc);
+
+    // Populate visual (photo or coming-soon block)
+    const visual = document.querySelector(".product-visual");
+    if (visual) {
+      visual.innerHTML = "";
+      if (product.image) {
+        visual.appendChild(window.bmProductImage(product, "hero", true));
+      } else {
+        visual.appendChild(window.bmComingSoon(product, true));
+      }
+    }
+
+    // Populate copy
+    let groupLabel = "For hands";
+    if (product.group === "Lips") {
+      groupLabel = "For lips";
+    } else if (product.group === "Glow Sets") {
+      groupLabel = "Glow Set Bundle";
+    }
+    set("p-group", groupLabel);
+    set("p-name", product.name);
+    set(
+      "p-price",
+      (product.price / 100).toLocaleString("en-US", {
+        style: "currency",
+        currency: "USD",
+      }),
+    );
+    set("p-desc", product.desc);
+    set("p-detail", product.detail);
+
+    // Setup action buttons
+    const buyBtn = document.getElementById("p-buy");
+    if (buyBtn) buyBtn.setAttribute("data-buy", product.sku);
+
+    const addBtn = document.getElementById("p-add");
+    if (addBtn) addBtn.setAttribute("data-add", product.sku);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderProduct);
+  } else {
+    renderProduct();
+  }
 })();

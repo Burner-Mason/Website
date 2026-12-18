@@ -116,8 +116,8 @@ window.BM_CATALOG = [
     blurb: "The ultimate daily routine.",
     desc: "A curated set of our daily essentials to keep your lips and hands glowing throughout the day.",
     detail: "Includes our Balm, Lip Oil, and Hand Salve — Day. Cleanse, protect, and glow with this simple daily ritual.",
-    constituents: ["balm-original", "lip-oil", "salve-day"],
-  },
+    constituents: ["balm-original", "lip-oil", "salve-day"]
+  }
 ];
 
 // Build a <picture> for a product photo. `size` is "card" or "hero".
