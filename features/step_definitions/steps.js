@@ -170,12 +170,12 @@ Then('I see a warm, clean editorial design with soft cream and rose-beige neutra
   assert.ok(css.includes('--terracotta'), 'CSS must include terracotta variable');
 
   const lowerCss = css.toLowerCase();
-  assert.ok(lowerCss.includes('#fffbf7'), 'CSS must include light cream variable value');
-  assert.ok(lowerCss.includes('#1a1816'), 'CSS must include dark cream variable value');
-  assert.ok(lowerCss.includes('#f1e6da'), 'CSS must include light rose-beige variable value');
-  assert.ok(lowerCss.includes('#2e2721'), 'CSS must include dark rose-beige variable value');
-  assert.ok(lowerCss.includes('#c85a3f'), 'CSS must include light terracotta variable value');
-  assert.ok(lowerCss.includes('#df8066'), 'CSS must include dark terracotta variable value');
+  assert.ok(lowerCss.includes('#fcfaf6'), 'CSS must include light cream variable value');
+  assert.ok(lowerCss.includes('#1c1a17'), 'CSS must include dark cream variable value');
+  assert.ok(lowerCss.includes('#e6d5c3'), 'CSS must include light rose-beige variable value');
+  assert.ok(lowerCss.includes('#3d3732'), 'CSS must include dark rose-beige variable value');
+  assert.ok(lowerCss.includes('#c86d51'), 'CSS must include light terracotta variable value');
+  assert.ok(lowerCss.includes('#d4838a'), 'CSS must include dark terracotta variable value');
 });
 
 Then('the typography and layout feel modern and aesthetic', function () {
