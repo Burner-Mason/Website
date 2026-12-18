@@ -14,7 +14,7 @@
   // ---- Add-to-cart (global delegation) ----
   // Product cards are wrapped in links, so prevent navigation when the Add
   // button itself is clicked. We never auto-open the cart — patrons browse and
-  // open it on their own. Just a quiet "Added" confirmation.
+  // open it on their own. Just a quiet \"Added\" confirmation.
   function flashAdded(btn) {
     if (btn.dataset.flashing) return;
     const original = btn.dataset.label || btn.textContent;
@@ -113,7 +113,7 @@
           <span>Subtotal</span>
           <span class="amt">${bmMoney(subtotal)}</span>
         </div>
-        <p class="ship-hint ${met ? "met" : ""}"></p>
+        <p class="ship-hint ${met ? "met" : ""}">
           ${met ? "You've got free shipping." : `Add ${bmMoney(remaining)} more for free shipping.`}
         </p>
         <a class="btn block" href="checkout.html">Checkout</a>`;
