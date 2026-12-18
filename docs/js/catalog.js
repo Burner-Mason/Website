@@ -109,6 +109,7 @@ window.BM_CATALOG = [
   },
   {
     sku: "daily-glow-kit",
+    image: "img-9852",
     name: "The Daily Glow Kit",
     group: "Glow Sets",
     price: 2800,
