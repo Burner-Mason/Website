@@ -132,7 +132,7 @@ window.bmProductImage = function (product, size, eager) {
   const img = document.createElement("img");
   img.src = `${base}.jpg`;
   img.alt = product.name;
-  img.loading = eager ? "eager" : "lazy\";
+  img.loading = eager ? "eager" : "lazy";
   img.decoding = "async";
   pic.append(src, img);
   return pic;
