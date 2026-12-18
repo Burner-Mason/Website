@@ -1,230 +1,185 @@
-// Burner Mason — shopping cart drawer UI.
-(function () {
-  "use strict";
+// Burner Mason — Global UI controller (Theme toggle + Cart Drawer).
+// Coordinates state sync between local storage and DOM.
 
-  const elements = {
-    cartCount: document.getElementById("cart-count"),
-    cartItems: document.getElementById("cart-items"),
-    cartFooter: document.getElementById("cart-footer"),
-    drawer: document.getElementById("drawer"),
-    backdrop: document.getElementById("drawer-backdrop"),
-    openBtn: document.getElementById("open-cart"),
-    closeBtn: document.getElementById("close-cart"),
+(function () {
+  // --- 1. Money Formatter ---
+  window.bmMoney = function (cents) {
+    return "$" + (cents / 100).toFixed(2);
   };
 
-  // State helper: lookup display details from local catalog
-  function lookupProduct(sku) {
-    return window.BM_CATALOG.find((p) => p.sku === sku);
-  }
-
-  function getFormattedConstituents(product) {
-    if (!product || !product.constituents || !product.constituents.length) return "";
-    const names = product.constituents.map(sku => {
-      const subProd = lookupProduct(sku);
-      return subProd ? subProd.name : sku;
+  // --- 2. Theme Toggle ---
+  const themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("bm_theme", next);
     });
-    return "Includes: " + names.join(", ");
   }
 
-  function renderCart() {
-    const state = window.BM_CART.getState();
-    const skus = Object.keys(state);
+  // --- 3. Product Visual Helpers (No images as of launch) ---
+  window.bmProductImage = function (p, context, isBig) {
+    const img = document.createElement("img");
+    img.src = p.image;
+    img.alt = p.name;
+    return img;
+  };
 
-    // 1. Update global header badge.
-    // Sum total items in cart.
-    const count = skus.reduce((sum, k) => sum + state[k], 0);
-    if (elements.cartCount) elements.cartCount.textContent = count;
+  window.bmComingSoon = function (p, isBig) {
+    const el = document.createElement("span");
+    el.className = "soon-badge";
+    el.textContent = "Soon";
+    return el;
+  };
 
-    if (!elements.cartItems || !elements.cartFooter) return;
+  // --- 4. Cart Drawer Rendering ---
+  const drawer = document.getElementById("drawer");
+  const backdrop = document.getElementById("drawer-backdrop");
+  const openBtn = document.getElementById("open-cart");
+  const closeBtn = document.getElementById("close-cart");
 
-    // Empty state
-    if (skus.length === 0) {
-      elements.cartItems.innerHTML = `<div class="empty"><h3>Your cart is empty</h3><p>Balms, oils, and salves waiting for a good home.</p></div>`;
-      elements.cartFooter.innerHTML = "";
+  window.bmCartOpen = function () {
+    drawer.setAttribute("aria-hidden", "false");
+    backdrop.classList.add("is-visible");
+    document.body.style.overflow = "hidden"; // Prevent background scroll
+    bmCartRender();
+  };
+
+  window.bmCartClose = function () {
+    drawer.setAttribute("aria-hidden", "true");
+    backdrop.classList.remove("is-visible");
+    document.body.style.overflow = "";
+  };
+
+  if (openBtn) openBtn.addEventListener("click", window.bmCartOpen);
+  if (closeBtn) closeBtn.addEventListener("click", window.bmCartClose);
+  if (backdrop) backdrop.addEventListener("click", window.bmCartClose);
+
+  // Sync cart counter badge on header
+  function syncBadge() {
+    const count = window.bmCartCount();
+    const badges = document.querySelectorAll(".cart-count");
+    badges.forEach((b) => (b.textContent = count));
+  }
+
+  function bmCartRender() {
+    const list = document.getElementById("cart-items");
+    const footer = document.getElementById("cart-footer");
+    if (!list || !footer) return;
+
+    const cart = window.bmCartLoad();
+    syncBadge();
+
+    if (!cart.length) {
+      list.innerHTML = `<div class="empty">Your cart is empty.</div>`;
+      footer.innerHTML = "";
       return;
     }
 
-    // 2. Render items list
-    elements.cartItems.innerHTML = "";
+    list.innerHTML = "";
     let subtotal = 0;
 
-    skus.forEach(function (sku) {
-      const qty = state[sku];
-      const product = lookupProduct(sku);
-      if (!product) return; // skip missing catalog entries
+    cart.forEach((item) => {
+      const el = document.createElement("div");
+      el.className = "item";
 
-      subtotal += product.price * qty;
+      const meta = document.createElement("div");
+      meta.className = "item-meta";
+      const name = document.createElement("span");
+      name.className = "name";
+      name.textContent = item.name;
+      meta.appendChild(name);
 
-      const item = document.createElement("div");
-      item.className = "item";
-
-      // Item image
-      const thumb = document.createElement("div");
-      thumb.className = "item-thumb";
-      if (product.image) {
-        thumb.appendChild(window.bmProductImage(product, "card"));
-      } else {
-        thumb.appendChild(window.bmComingSoon(product));
+      // If item has constituents, render them as a sub-list
+      if (item.constituents && item.constituents.length) {
+        const sub = document.createElement("span");
+        sub.className = "constituents-list";
+        // Map SKUs back to names
+        const names = item.constituents
+          .map((sku) => {
+            const p = window.BM_CATALOG.find((x) => x.sku === sku);
+            return p ? p.name.replace(/\s*\(Original\)/, "").replace(/\s*\(Day\)/, "") : sku;
+          })
+          .filter(Boolean);
+        sub.textContent = `Includes: ${names.join(", ")}`;
+        meta.appendChild(sub);
       }
-      item.appendChild(thumb);
 
-      // Item details
-      const details = document.createElement("div");
-      details.className = "item-details";
-
-      const titleLine = document.createElement("div");
-      titleLine.className = "item-title-line";
-      const title = document.createElement("span");
-      title.className = "item-title";
-      title.textContent = product.name;
       const price = document.createElement("span");
       price.className = "price";
-      price.textContent = ((product.price * qty) / 100).toLocaleString("en-US", {
-        style: "currency",
-        currency: "USD",
-      });
-      titleLine.append(title, price);
-      details.appendChild(titleLine);
+      price.textContent = bmMoney(item.price);
+      meta.appendChild(price);
 
-      // Add constituents list if it's a bundle
-      const constituentText = getFormattedConstituents(product);
-      if (constituentText) {
-        const desc = document.createElement("p");
-        desc.className = "item-desc";
-        desc.textContent = constituentText;
-        details.appendChild(desc);
-      }
+      const row = document.createElement("div");
+      row.className = "qty-row";
 
-      // Quantity controls
-      const qtyLine = document.createElement("div");
-      qtyLine.className = "item-qty-line";
-      const label = document.createElement("span");
-      label.className = "qty-label";
-      label.textContent = "Quantity";
+      const left = document.createElement("div");
+      left.className = "qty";
+      left.innerHTML = `
+        <button class="qty-btn dec" data-sku="${item.sku}">–</button>
+        <span class="qty-val">${item.qty}</span>
+        <button class="qty-btn inc" data-sku="${item.sku}">+</button>
+      `;
 
-      const picker = document.createElement("div");
-      picker.className = "qty-picker";
+      const right = document.createElement("div");
+      right.className = "row-total";
+      right.textContent = bmMoney(item.price * item.qty);
 
-      const decBtn = document.createElement("button");
-      decBtn.type = "button";
-      decBtn.className = "dec";
-      decBtn.textContent = "−";
-      decBtn.setAttribute("data-dec", sku);
-      decBtn.ariaLabel = `Decrease quantity of ${product.name}`;
+      row.append(left, right);
+      el.append(meta, row);
+      list.appendChild(el);
 
-      const num = document.createElement("span");
-      num.className = "num";
-      num.textContent = qty;
-
-      const incBtn = document.createElement("button");
-      incBtn.type = "button";
-      incBtn.className = "inc";
-      incBtn.textContent = "+";
-      incBtn.setAttribute("data-inc", sku);
-      incBtn.ariaLabel = `Increase quantity of ${product.name}`;
-
-      picker.append(decBtn, num, incBtn);
-      qtyLine.append(label, picker);
-      details.appendChild(qtyLine);
-
-      item.appendChild(details);
-      elements.cartItems.appendChild(item);
+      subtotal += item.price * item.qty;
     });
 
-    // 3. Render Footer (Subtotal, Shipping message, Checkout buttons)
-    elements.cartFooter.innerHTML = "";
+    const shipping = subtotal >= 3500 ? 0 : 500;
+    const shippingText = shipping === 0 ? "Free" : bmMoney(shipping);
 
-    const subLine = document.createElement("div");
-    subLine.className = "subtotal-line";
-    const subLabel = document.createElement("span");
-    subLabel.textContent = "Subtotal";
-    const subVal = document.createElement("span");
-    subVal.className = "price";
-    subVal.textContent = (subtotal / 100).toLocaleString("en-US", {
-      style: "currency",
-      currency: "USD",
+    footer.innerHTML = `
+      <div class="footer-row">
+        <span>Subtotal</span>
+        <span>${bmMoney(subtotal)}</span>
+      </div>
+      <div class="footer-row text-secondary">
+        <span>Shipping</span>
+        <span>${shippingText}</span>
+      </div>
+      <div class="footer-row total">
+        <span>Total</span>
+        <span>${bmMoney(subtotal + shipping)}</span>
+      </div>
+      <p class="shipping-disclaimer text-secondary">
+        ${shipping > 0 ? `Add <strong>${bmMoney(3500 - subtotal)}</strong> more for free shipping.` : "Your order ships free!"}
+      </p>
+      <button class="btn block checkout-btn" id="checkout-btn">Proceed to checkout</button>
+    `;
+
+    document.getElementById("checkout-btn").addEventListener("click", () => {
+      location.href = "checkout.html";
     });
-    subLine.append(subLabel, subVal);
+  }
 
-    const shipLine = document.createElement("p");
-    shipLine.className = "shipping-note";
-    const threshold = window.BM_CONFIG.FREE_SHIPPING_THRESHOLD;
-    if (subtotal >= threshold) {
-      shipLine.innerHTML = "🎉 <strong>You've earned free shipping!</strong>";
-    } else {
-      const remaining = (threshold - subtotal) / 100;
-      shipLine.innerHTML = `You're <strong>$${remaining.toFixed(2)}</strong> away from free shipping.`;
+  // --- 5. Global Cart Action Handler (delegation) ---
+  document.addEventListener("click", (ev) => {
+    const addSku = ev.target.getAttribute("data-add");
+    if (addSku) {
+      window.bmCartAdd(addSku);
+      window.bmCartOpen();
+      return;
     }
 
-    const checkoutBtn = document.createElement("a");
-    checkoutBtn.href = "checkout.html";
-    checkoutBtn.className = "btn block";
-    checkoutBtn.textContent = "Continue to checkout";
-
-    elements.cartFooter.append(subLine, shipLine, checkoutBtn);
-  }
-
-  // Drawer animation/visibility managers
-  function openCart() {
-    if (!elements.drawer || !elements.backdrop) return;
-    elements.drawer.setAttribute("aria-hidden", "false");
-    elements.drawer.classList.add("open");
-    elements.backdrop.classList.add("open");
-  }
-
-  function closeCart() {
-    if (!elements.drawer || !elements.backdrop) return;
-    elements.drawer.setAttribute("aria-hidden", "true");
-    elements.drawer.classList.remove("open");
-    elements.backdrop.classList.remove("open");
-  }
-
-  // Action listeners
-  function bindUI() {
-    if (elements.openBtn) elements.openBtn.addEventListener("click", openCart);
-    if (elements.closeBtn) elements.closeBtn.addEventListener("click", closeCart);
-    if (elements.backdrop) elements.backdrop.addEventListener("click", closeCart);
-
-    // Global intercept for dec/inc button clicks inside the drawer
-    if (elements.cartItems) {
-      elements.cartItems.addEventListener("click", function (e) {
-        const incSku = e.target.getAttribute("data-inc");
-        if (incSku) {
-          window.BM_CART.increment(incSku);
-          return;
-        }
-        const decSku = e.target.getAttribute("data-dec");
-        if (decSku) {
-          window.BM_CART.decrement(decSku);
-          return;
-        }
-      });
+    if (ev.target.classList.contains("qty-btn")) {
+      const sku = ev.target.getAttribute("data-sku");
+      if (ev.target.classList.contains("inc")) {
+        window.bmCartAdd(sku);
+      } else {
+        window.bmCartDec(sku);
+      }
+      bmCartRender();
     }
+  });
 
-    // Intercept "Add to cart" / "Buy it now" on store or detail pages
-    document.body.addEventListener("click", function (e) {
-      const addSku = e.target.getAttribute("data-add");
-      if (addSku) {
-        window.BM_CART.increment(addSku);
-        openCart();
-        return;
-      }
-      const buySku = e.target.getAttribute("data-buy");
-      if (buySku) {
-        window.BM_CART.increment(buySku);
-        window.location.href = "checkout.html";
-        return;
-      }
-    });
-
-    // Re-render drawer UI whenever cart state updates
-    window.BM_CART.subscribe(renderCart);
-    renderCart(); // first paint
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bindUI);
-  } else {
-    bindUI();
-  }
+  // Initial header sync
+  syncBadge();
 })();

@@ -1,70 +1,54 @@
-// Burner Mason — store landing page grids builder.
-(function () {
-  "use strict";
+// Burner Mason — homepage product grids.
+// Cart + drawer behavior lives in ui.js (shared across pages).
 
+(function () {
   const grids = {
     "Glow Sets": document.getElementById("grid-glow-sets"),
     Lips: document.getElementById("grid-lips"),
     Hands: document.getElementById("grid-hands"),
   };
 
-  function renderStore() {
-    // Clear all grids.
-    for (const key in grids) {
-      if (grids[key]) grids[key].innerHTML = "";
+  // Typographic "mark" used as a fallback when a product has no photo.
+  const initials = (name) => name.replace(/^Hand .*—\s*/, "").trim()[0] || name[0];
+
+  function productCard(p) {
+    const el = document.createElement("article");
+    el.className = "card";
+    const href = `product.html?sku=${encodeURIComponent(p.sku)}`;
+
+    // Media: a product photo when we have one, else the typographic mark.
+    const link = document.createElement("a");
+    link.className = "card-link";
+    link.href = href;
+    const media = document.createElement("span");
+    media.className = "card-media";
+    if (p.image) {
+      media.appendChild(window.bmProductImage(p, "card", false));
+    } else if (p.comingSoon) {
+      media.classList.add("is-soon");
+      media.appendChild(window.bmComingSoon(p, false));
+    } else {
+      media.classList.add("is-mark");
+      const mark = document.createElement("span");
+      mark.className = "mark";
+      mark.textContent = initials(p.name);
+      media.appendChild(mark);
     }
+    // Card data is from our own catalog (trusted), so templating is safe here.
+    link.innerHTML = `<h3>${p.name}</h3><p class="blurb">${p.blurb}</p>`;
+    link.prepend(media);
 
-    // Populate buyable products into their respective group grids.
-    window.BM_CATALOG.forEach(function (product) {
-      if (product.comingSoon) return; // skip unbuyable teasers
-      const container = grids[product.group];
-      if (!container) return; // skip unmapped groups
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `<span class="price">${bmMoney(p.price)}</span>
+      <button class="btn" data-add="${p.sku}">Add</button>`;
 
-      const card = document.createElement("div");
-      card.className = "card";
-
-      // Product Visual (uses photo if mapped, else theme-aware coming-soon block)
-      const visual = document.createElement("div");
-      visual.className = "product-visual";
-      if (product.image) {
-        visual.appendChild(window.bmProductImage(product, "card"));
-      } else {
-        visual.appendChild(window.bmComingSoon(product));
-      }
-      card.appendChild(visual);
-
-      // Card Body
-      const body = document.createElement("div");
-      body.className = "card-body";
-
-      const titleLine = document.createElement("div");
-      titleLine.className = "card-title-line";
-      const link = document.createElement("a");
-      link.href = `product.html?sku=${product.sku}`;
-      link.className = "card-title";
-      link.textContent = product.name;
-      const price = document.createElement("span");
-      price.className = "price";
-      price.textContent = (product.price / 100).toLocaleString("en-US", {
-        style: "currency",
-        currency: "USD",
-      });
-      titleLine.append(link, price);
-
-      const blurb = document.createElement("p");
-      blurb.className = "card-blurb";
-      blurb.textContent = product.blurb;
-
-      body.append(titleLine, blurb);
-      card.appendChild(body);
-      container.appendChild(card);
-    });
+    el.append(link, row);
+    return el;
   }
 
-  // Bind to DOM ready, or run immediately if already loaded.
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", renderStore);
-  } else {
-    renderStore();
-  }
+  (window.BM_CATALOG || []).forEach((p) => {
+    const g = grids[p.group];
+    if (g) g.appendChild(productCard(p));
+  });
 })();

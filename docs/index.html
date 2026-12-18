@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Burner Mason — handmade lip & hand care</title>
-  <meta name="description" content="Small-batch lip & hand care that actually works — soft lips, happy hands, no weird ingredients. Made by hand in Washington." />
+  <meta name="description" content="Burner Mason is handmade lip & hand care, made in Washington from natural materials and perfected over a year of testing." />
   <script>
     // Apply the saved theme before first paint to avoid a flash of the wrong mode.
     (function () {
@@ -27,9 +27,9 @@
     <div class="wrap">
       <a class="brand" href="index.html">Burner&nbsp;Mason</a>
       <nav class="nav">
-        <a href="#glow-sets">Glow Sets</a>
-        <a href="#lips">Lips</a>
-        <a href="#hands">Hands</a>
+        <a href="index.html#glow-sets">Glow Sets</a>
+        <a href="index.html#lips">Lips</a>
+        <a href="index.html#hands">Hands</a>
         <a href="about.html">About</a>
         <button class="theme-toggle" id="theme-toggle" type="button"></button>
         <button class="cart-btn" id="open-cart">Cart <span class="cart-count" id="cart-count">0</span></button>
@@ -37,66 +37,48 @@
     </div>
   </header>
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">small batches · big soft-lip energy</div>
-      <h1>Plain things,<br />made well.</h1>
-      <p>Translation: balms, oils, and salves that make your lips and hands stupidly happy — no weird ingredients, no labels, no fuss. Just the good stuff, made by hand in Washington. ✨</p>
-    </div>
-  </section>
-
   <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Handmade lip &amp; hand care.<br />Made by us in Washington.</h1>
+        <p class="kicker">Natural materials, short ingredient lists, and formulas we perfected over a year of testing. We make everything ourselves in small batches.</p>
+        <div class="actions">
+          <a class="btn" href="#glow-sets">Shop Glow Sets</a>
+          <a class="btn ghost" href="#lips">Shop Lips &amp; Hands</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Glow Sets -->
     <section class="section" id="glow-sets">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-header">
           <h2>Glow Sets</h2>
-          <p>Curated routine bundles of our favorite complementary lip and hand care essentials.</p>
+          <p class="section-kicker">Curated bundle collections for the complete Burner Mason ritual.</p>
         </div>
         <div class="grid" id="grid-glow-sets"></div>
       </div>
     </section>
 
-    <section class="section" id="lips" style="padding-top:0;">
+    <!-- Lips Grid -->
+    <section class="section" id="lips">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-header">
           <h2>For your lips</h2>
-          <p>Balms for every season, plus a lip oil that nails the glossy-not-sticky thing.</p>
+          <p class="section-kicker">Waxes, plant oils, and natural butters. Nothing in here to pretty up the label — just what works.</p>
         </div>
         <div class="grid" id="grid-lips"></div>
       </div>
     </section>
 
-    <section class="section" id="hands" style="padding-top:0;">
+    <!-- Hands Grid -->
+    <section class="section" id="hands">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-header">
           <h2>For your hands</h2>
-          <p>Clean, soft, and not even a little bit greasy.</p>
+          <p class="section-kicker">Heavy-duty salves that sink in, and a sanitizer that won't leave your hands tight or cracked.</p>
         </div>
         <div class="grid" id="grid-hands"></div>
-      </div>
-    </section>
-
-    <section class="section" id="about" style="background:var(--cream-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Just the two of us</h2>
-          <p>We're two friends who met in college and started making this in a bedroom in Washington — because we wanted lip and hand care that actually worked, and couldn't find it. Still tiny, still us, still a little obsessed.</p>
-        </div>
-        <div class="values">
-          <div class="value">
-            <h3>Made in tiny batches</h3>
-            <p>Mixed and poured by hand in small runs, so what shows up in your mailbox is fresh — not something that's been gathering dust on a shelf.</p>
-          </div>
-          <div class="value">
-            <h3>Nothing weird inside</h3>
-            <p>Ingredients you can actually pronounce. No filler, no fake fragrance, no fancy packaging to pay for and toss.</p>
-          </div>
-          <div class="value">
-            <h3>Tested on real life</h3>
-            <p>A winter balm that won't quit in the cold and a summer one that won't melt in your bag. We checked — a lot.</p>
-          </div>
-        </div>
-        <p style="margin-top:28px;"><a href="about.html">Read our story →</a></p>
       </div>
     </section>
   </main>
@@ -118,7 +100,7 @@
     </header>
     <div class="items" id="cart-items"></div>
     <footer id="cart-footer"></footer>
-  </aside>
+  </</aside>
 
   <script src="js/config.js"></script>
   <script src="js/catalog.js"></script>

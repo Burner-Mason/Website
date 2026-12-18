@@ -1,78 +1,52 @@
-// Burner Mason — product detail page builder.
+// Burner Mason — product details page controller.
+// Parses ?sku from query string and populates details template.
+
 (function () {
-  "use strict";
+  const params = new URLSearchParams(location.search);
+  const sku = params.get("sku") || "";
 
-  function getQueryParam(name) {
-    const params = new URLSearchParams(window.location.search);
-    return params.get(name);
+  const p = (window.BM_CATALOG || []).find((item) => item.sku === sku);
+
+  if (!p) {
+    document.getElementById("product-detail").hidden = true;
+    document.getElementById("product-notfound").hidden = false;
+    return;
   }
 
-  function set(id, val) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = val;
-  }
+  // Breadcrumb / metadata
+  document.title = `${p.name} — Burner Mason`;
+  const group = document.getElementById("p-group");
+  group.textContent = p.group;
 
-  function renderProduct() {
-    const sku = getQueryParam("sku");
-    if (!sku) {
-      document.getElementById("product-detail").hidden = true;
-      document.getElementById("product-notfound").hidden = false;
-      return;
-    }
-
-    const product = window.BM_CATALOG.find((p) => p.sku === sku);
-    if (!product || product.comingSoon) {
-      document.getElementById("product-detail").hidden = true;
-      document.getElementById("product-notfound").hidden = false;
-      return;
-    }
-
-    // Set page metadata
-    document.title = `${product.name} — Burner Mason`;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute("content", product.desc);
-
-    // Populate visual (photo or coming-soon block)
-    const visual = document.querySelector(".product-visual");
-    if (visual) {
-      visual.innerHTML = "";
-      if (product.image) {
-        visual.appendChild(window.bmProductImage(product, "hero", true));
-      } else {
-        visual.appendChild(window.bmComingSoon(product, true));
-      }
-    }
-
-    // Populate copy
-    let groupLabel = "For hands";
-    if (product.group === "Lips") {
-      groupLabel = "For lips";
-    } else if (product.group === "Glow Sets") {
-      groupLabel = "Glow Set Bundle";
-    }
-    set("p-group", groupLabel);
-    set("p-name", product.name);
-    set(
-      "p-price",
-      (product.price / 100).toLocaleString("en-US", {
-        style: "currency",
-        currency: "USD",
-      }),
-    );
-    set("p-desc", product.desc);
-    set("p-detail", product.detail);
-
-    // Setup action buttons
-    const buyBtn = document.getElementById("p-buy");
-    if (buyBtn) buyBtn.setAttribute("data-buy", product.sku);
-
-    const addBtn = document.getElementById("p-add");
-    if (addBtn) addBtn.setAttribute("data-add", product.sku);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", renderProduct);
+  // Visuals: product image or fallback initials
+  const visual = document.querySelector(".product-visual");
+  if (p.image) {
+    visual.appendChild(window.bmProductImage(p, "detail", true));
+    document.getElementById("p-mark").remove();
   } else {
-    renderProduct();
+    const initials = p.name.replace(/^Hand .*—\s*/, "").trim()[0] || p.name[0];
+    document.getElementById("p-mark").textContent = initials;
   }
+
+  // Copywriting & Pricing
+  document.getElementById("p-name").textContent = p.name;
+  document.getElementById("p-price").textContent = bmMoney(p.price);
+  document.getElementById("p-desc").textContent = p.desc;
+  document.getElementById("p-detail").textContent = p.detail;
+
+  // Checkout actions
+  const buyBtn = document.getElementById("p-buy");
+  buyBtn.setAttribute("data-buy", p.sku);
+  buyBtn.addEventListener("click", () => {
+    // Add 1 to cart, open cart, go straight to checkout.
+    window.bmCartAdd(p.sku);
+    location.href = "checkout.html";
+  });
+
+  const addBtn = document.getElementById("p-add");
+  addBtn.setAttribute("data-add", p.sku);
+  addBtn.addEventListener("click", () => {
+    window.bmCartAdd(p.sku);
+    window.bmCartOpen();
+  });
 })();

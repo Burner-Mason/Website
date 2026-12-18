@@ -66,7 +66,7 @@
             row("applePayCapabilities()", (s || JSON.stringify(cap)) + hint, s === "paymentCredentialsAvailable");
           }).catch(function (e) { row("applePayCapabilities()", "ERROR: " + e.message, false); });
         } else {
-          row("applePayCapabilities()");
+          row("applePayCapabilities()", "API not available in this Safari");
         }
       } catch (e) { row("applePayCapabilities()", "ERROR: " + e.message, false); }
     }

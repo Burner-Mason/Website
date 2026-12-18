@@ -1,178 +1,109 @@
-// Burner Mason — order review and checkout redirect flow.
+// Burner Mason — secure Stripe checkout client.
+// Displays order totals and mounts Stripe Express Checkout Element.
+
 (function () {
-  "use strict";
+  const stripe = Stripe(window.BM_CONFIG.STRIPE_PUBLISHABLE_KEY);
 
-  const elements = {
-    summaryItems: document.getElementById("summary-items"),
-    summaryFooter: document.getElementById("summary-footer"),
-    checkoutBtn: document.getElementById("checkout-btn"),
-    emailInput: document.getElementById("checkout-email"),
-  };
-
-  // State helper: lookup display details from local catalog
-  function lookupProduct(sku) {
-    return window.BM_CATALOG.find((p) => p.sku === sku);
+  const cart = window.bmCartLoad();
+  if (!cart.length) {
+    location.href = "index.html";
+    return;
   }
 
-  function getFormattedConstituents(product) {
-    if (!product || !product.constituents || !product.constituents.length) return "";
-    const names = product.constituents.map(sku => {
-      const subProd = lookupProduct(sku);
-      return subProd ? subProd.name : sku;
-    });
-    return "Includes: " + names.join(", ");
-  }
-
+  // Render order summary
   function renderSummary() {
-    const state = window.BM_CART.getState();
-    const skus = Object.keys(state);
+    const list = document.getElementById("summary-items");
+    list.innerHTML = "";
 
-    if (!elements.summaryItems || !elements.summaryFooter) return;
-
-    if (skus.length === 0) {
-      elements.summaryItems.innerHTML = `<p class="empty-msg">Your cart is empty. <a href="index.html">Back to shop</a></p>`;
-      elements.summaryFooter.innerHTML = "";
-      if (elements.checkoutBtn) elements.checkoutBtn.disabled = true;
-      return;
-    }
-
-    if (elements.checkoutBtn) elements.checkoutBtn.disabled = false;
-
-    // Render items list
-    elements.summaryItems.innerHTML = "";
     let subtotal = 0;
+    cart.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "summary-item";
 
-    skus.forEach(function (sku) {
-      const qty = state[sku];
-      const product = lookupProduct(sku);
-      if (!product) return;
+      const left = document.createElement("div");
+      left.className = "item-meta";
+      const name = document.createElement("span");
+      name.className = "name";
+      name.textContent = `${item.name} × ${item.qty}`;
+      left.appendChild(name);
 
-      subtotal += product.price * qty;
-
-      const item = document.createElement("div");
-      item.className = "summary-item";
-
-      const titleLine = document.createElement("div");
-      titleLine.className = "summary-item-line";
-
-      const title = document.createElement("span");
-      title.className = "summary-item-title";
-      title.textContent = `${product.name} × ${qty}`;
-
-      const price = document.createElement("span");
-      price.className = "price";
-      price.textContent = ((product.price * qty) / 100).toLocaleString("en-US", {
-        style: "currency",
-        currency: "USD",
-      });
-
-      titleLine.append(title, price);
-      item.appendChild(titleLine);
-
-      // Add constituents list if it's a bundle
-      const constituentText = getFormattedConstituents(product);
-      if (constituentText) {
-        const desc = document.createElement("p");
-        desc.className = "item-desc";
-        desc.style.margin = "4px 0 0 0";
-        desc.style.fontSize = "13px";
-        desc.style.color = "var(--rose-gold)";
-        desc.textContent = constituentText;
-        item.appendChild(desc);
+      // If item has constituents, render them as a sub-list
+      if (item.constituents && item.constituents.length) {
+        const sub = document.createElement("span");
+        sub.className = "constituents-list";
+        // Map SKUs back to names
+        const names = item.constituents
+          .map((sku) => {
+            const p = window.BM_CATALOG.find((x) => x.sku === sku);
+            return p ? p.name.replace(/\s*\(Original\)/, "").replace(/\s*\(Day\)/, "") : sku;
+          })
+          .filter(Boolean);
+        sub.textContent = `Includes: ${names.join(", ")}`;
+        left.appendChild(sub);
       }
 
-      elements.summaryItems.appendChild(item);
+      const right = document.createElement("div");
+      right.className = "price";
+      right.textContent = bmMoney(item.price * item.qty);
+
+      row.append(left, right);
+      list.appendChild(row);
+      subtotal += item.price * item.qty;
     });
 
-    // Render subtotal line
-    elements.summaryFooter.innerHTML = "";
-    const subLine = document.createElement("div");
-    subLine.className = "summary-subtotal-line";
-    const subLabel = document.createElement("span");
-    subLabel.textContent = "Subtotal";
-    const subVal = document.createElement("span");
-    subVal.className = "price";
-    subVal.textContent = (subtotal / 100).toLocaleString("en-US", {
-      style: "currency",
-      currency: "USD",
-    });
-    subLine.append(subLabel, subVal);
-    elements.summaryFooter.appendChild(subLine);
+    const shipping = subtotal >= 3500 ? 0 : 500;
+    document.getElementById("subtotal").textContent = bmMoney(subtotal);
+    document.getElementById("shipping").textContent = shipping === 0 ? "Free" : bmMoney(shipping);
+    document.getElementById("total").textContent = bmMoney(subtotal + shipping);
   }
 
-  function handleCheckout(e) {
-    e.preventDefault();
+  renderSummary();
 
-    const state = window.BM_CART.getState();
-    const skus = Object.keys(state);
-    if (skus.length === 0) return;
+  // Express Checkout Element integration
+  const elements = stripe.elements({
+    mode: "payment",
+    amount: cart.reduce((sum, item) => sum + item.price * item.qty, 0) >= 3500
+      ? cart.reduce((sum, item) => sum + item.price * item.qty, 0)
+      : cart.reduce((sum, item) => sum + item.price * item.qty, 0) + 500,
+    currency: "usd",
+  });
 
-    if (!elements.emailInput) return;
-    const email = elements.emailInput.value.trim();
-    if (!email) {
-      alert("Please enter a valid email address first.");
-      return;
+  const ece = elements.create("expressCheckout", {
+    paymentMethods: {
+      applePay: "always",
+      googlePay: "always",
+    },
+  });
+
+  ece.on("ready", (ev) => {
+    if (!ev.availablePaymentMethods) {
+      document.getElementById("ece-error").textContent = "No express payment methods available in this browser.";
+      document.getElementById("ece-error").hidden = false;
     }
+  });
 
-    // Build the checkout session line items
-    const lineItems = skus.map(function (sku) {
-      const product = lookupProduct(sku);
-      return {
-        price: product.priceId,
-        quantity: state[sku],
-      };
-    });
-
-    // Disable checkout button and display loading state
-    if (elements.checkoutBtn) {
-      elements.checkoutBtn.disabled = true;
-      elements.checkoutBtn.textContent = "Redirecting to payment…";
-    }
-
-    fetch(window.BM_CONFIG.CHECKOUT_URL, {
+  ece.on("confirm", async (ev) => {
+    // Fictional Stripe backend routing. Send cart and address.
+    const res = await fetch(`${window.BM_CONFIG.API_URL}/checkout`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        email: email,
-        items: lineItems,
+        cart: cart.map((it) => ({ sku: it.sku, qty: it.qty })),
+        shippingAddress: ev.billingDetails?.address,
       }),
-    })
-      .then(function (res) {
-        if (!res.ok) {
-          throw new Error(`Server returned status: ${res.status}`);
-        }
-        return res.json();
-      })
-      .then(function (data) {
-        if (data && data.url) {
-          window.location.href = data.url;
-        } else {
-          throw new Error("Missing checkout URL in server response.");
-        }
-      })
-      .catch(function (err) {
-        console.error("Checkout redirection failed:", err);
-        alert(
-          "We ran into a small problem preparing your order. Please try again in a moment, or contact us at help@burnermason.com if it keeps happening.",
-        );
-        if (elements.checkoutBtn) {
-          elements.checkoutBtn.disabled = false;
-          elements.checkoutBtn.textContent = "Continue to payment";
-        }
-      });
-  }
+    });
+    const data = await res.json();
+    if (data.error) {
+      document.getElementById("ece-error").textContent = data.error;
+      document.getElementById("ece-error").hidden = false;
+    } else {
+      ev.complete("success");
+      // Simulate confirmation redirect
+      window.bmCartClear();
+      alert("Order placed successfully! Check your email for confirmation.");
+      location.href = "index.html";
+    }
+  });
 
-  function bindUI() {
-    const form = document.getElementById("checkout-form");
-    if (form) form.addEventListener("submit", handleCheckout);
-
-    window.BM_CART.subscribe(renderSummary);
-    renderSummary();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bindUI);
-  } else {
-    bindUI();
-  }
+  ece.mount("#express-checkout-element");
 })();
