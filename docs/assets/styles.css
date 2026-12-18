@@ -353,4 +353,129 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .checkout-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: start; }
 .field { margin-bottom: 16px; }
 .field label { display: block; font-size: 13px; letter-spacing: 0.04em; color: var(--ink-soft); margin-bottom: 6px; }
-.field input, .field select {\n  width: 100%; font: inherit; padding: 11px 12px;\n  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink);\n}\n.field input:focus, .field select:focus { outline: none; border-color: var(--clay); }\n.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }\n.summary { background: var(--cream-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; position: sticky; top: 88px; }\n.summary h2 { margin: 0 0 16px; font-size: 24px; }\n.summary .line { padding: 12px 0; }\n\n.rate { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; cursor: pointer; background: var(--surface); }\n.rate:hover { border-color: var(--clay); }\n.rate.sel { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }\n.rate input { margin: 0; }\n.rate .meta { flex: 1; }\n.rate .meta .svc { font-size: 15px; }\n.rate .meta .eta { font-size: 13px; color: var(--ink-soft); }\n.rate .amt { font-variant-numeric: tabular-nums; }\n\n.totals { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }\n.totals .row { display: flex; justify-content: space-between; padding: 4px 0; color: var(--ink-soft); font-size: 15px; }\n.totals .row.grand { color: var(--ink); font-family: \"EB Garamond\", Georgia, serif; font-size: 22px; padding-top: 10px; }\n\n.note { font-size: 13px; color: var(--ink-soft); }\n.ece-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--ink-soft); font-size: 13px; letter-spacing: 0.04em; }\n.ece-divider::before, .ece-divider::after { content: \"\"; flex: 1; height: 1px; background: var(--line); }\n.msg { padding: 12px 14px; border-radius: var(--radius); font-size: 14px; margin: 12px 0; }\n.msg.err { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-line); }\n.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: -2px; }\n@keyframes spin { to { transform: rotate(360deg); } }\n\n/* ---- Prose (About) ---- */\n.prose { max-width: 660px; }\n.prose .lead { font-size: 21px; line-height: 1.55; margin: 0 0 36px; }\n.prose h2 { font-size: 28px; margin: 44px 0 12px; }\n.prose p { margin: 0 0 18px; }\n.prose .signoff { margin-top: 40px; font-style: italic; color: var(--ink-soft); }\n\n/* ---- About page (editorial) ---- */\n.about-hero { padding: 104px 0 60px; border-bottom: 1px solid var(--line); }\n.about-hero .eyebrow {\n  text-transform: uppercase; letter-spacing: 0.24em;\n  font-size: 12px; color: var(--clay-deep); margin-bottom: 22px;\n}\n.about-hero h1 {\n  font-size: clamp(46px, 8.5vw, 92px); line-height: 1.04; margin: 0;\n  max-width: 14ch; letter-spacing: 0;\n}\n.about-hero h1 em { font-style: italic; color: var(--clay-deep); }\n.about-hero .kicker {\n  margin: 26px 0 0; max-width: 50ch; color: var(--ink-soft);\n  font-size: clamp(18px, 2.4vw, 21px); line-height: 1.55;\n}\n\n.story { padding: 64px 0 8px; }\n.story-body { max-width: 680px; }\n.story-lead {\n  font-family: \"EB Garamond\", Georgia, serif;\n  font-size: clamp(23px, 3.4vw, 30px); line-height: 1.42;\n  margin: 0 0 16px; color: var(--ink);\n}\n.story-body > p { margin: 0 0 20px; font-size: 18px; }\n.story-body strong { font-weight: 600; color: var(--ink); }\n.story h2 {\n  font-size: clamp(25px, 3.2vw, 32px); margin: 52px 0 14px;\n}\n\n.pullquote {\n  margin: 56px 0; padding: 4px 0 4px 28px;\n  border-left: 2px solid var(--clay);\n  font-family: \"EB Garamond\", Georgia, serif; font-style: italic;\n  font-size: clamp(26px, 4.4vw, 40px); line-height: 1.22; color: var(--ink);\n}\n\n.manifesto { list-style: none; padding: 0; margin: 32px 0 8px; border-top: 1px solid var(--line); }\n.manifesto li {\n  padding: 20px 0; border-bottom: 1px solid var(--line);\n  display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: baseline;\n}\n.manifesto .term {\n  font-family: \"EB Garamond\", Georgia, serif; font-size: 20px;\n  color: var(--clay-deep); white-space: nowrap;\n}\n.manifesto .def { margin: 0; color: var(--ink-soft); font-size: 16px; }\n\n.signature { margin-top: 48px; }\n.signature .by { font-family: \"EB Garamond\", Georgia, serif; font-size: 22px; font-style: italic; }\n.signature .loc { color: var(--ink-soft); font-size: 14px; letter-spacing: 0.04em; margin-top: 4px; }\n\n@media (max-width: 560px) {\n  .about-hero { padding: 64px 0 40px; }\n  .manifesto li { grid-template-columns: 1fr; gap: 4px; }\n}\n\n/* ---- Result pages ---- */\n.result { min-height: 70vh; display: grid; place-items: center; text-align: center; }\n.result .inner { max-width: 480px; }\n.result h1 { font-size: 48px; margin: 0 0 12px; }\n.result p { color: var(--ink-soft); }\n\n/* ---- Footer ---- */\n.site-footer { border-top: 1px solid var(--line); padding: 40px 0; margin-top: 40px; color: var(--ink-soft); font-size: 14px; }\n.site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }\n.site-footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }\n.site-footer a:hover { color: var(--ink); }\n\n@media (max-width: 760px) {\n  .checkout-grid { grid-template-columns: 1fr; gap: 32px; }\n  .summary { position: static; }\n  .nav { gap: 18px; }\n  .hero { padding: 64px 0 48px; }\n  .section { padding: 48px 0; }\n}\n\n/* Phone refinements — keep the header from crowding and cards compact. */\n@media (max-width: 560px) {\n  .wrap { padding: 0 18px; }\n  .site-header .wrap { height: 58px; }\n  .brand { font-size: 18px; letter-spacing: 0.1em; }\n  .nav { gap: 14px; }\n  .nav a { font-size: 13px; }\n  .theme-toggle { width: 40px; height: 40px; } /* bigger touch target */\n  .card { min-height: auto; }                  /* no empty space in single column */\n  .grid { grid-template-columns: 1fr; gap: 12px; }\n  .field-row { grid-template-columns: 1fr; gap: 0; } /* stack name/email, city/state, etc. */\n}
+.field input, .field select {
+  width: 100%; font: inherit; padding: 11px 12px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink);
+}
+.field input:focus, .field select:focus { outline: none; border-color: var(--clay); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.summary { background: var(--cream-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; position: sticky; top: 88px; }
+.summary h2 { margin: 0 0 16px; font-size: 24px; }
+.summary .line { padding: 12px 0; }
+
+.rate { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; cursor: pointer; background: var(--surface); }
+.rate:hover { border-color: var(--clay); }
+.rate.sel { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.rate input { margin: 0; }
+.rate .meta { flex: 1; }
+.rate .meta .svc { font-size: 15px; }
+.rate .meta .eta { font-size: 13px; color: var(--ink-soft); }
+.rate .amt { font-variant-numeric: tabular-nums; }
+
+.totals { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+.totals .row { display: flex; justify-content: space-between; padding: 4px 0; color: var(--ink-soft); font-size: 15px; }
+.totals .row.grand { color: var(--ink); font-family: "EB Garamond", Georgia, serif; font-size: 22px; padding-top: 10px; }
+
+.note { font-size: 13px; color: var(--ink-soft); }
+.ece-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--ink-soft); font-size: 13px; letter-spacing: 0.04em; }
+.ece-divider::before, .ece-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.msg { padding: 12px 14px; border-radius: var(--radius); font-size: 14px; margin: 12px 0; }
+.msg.err { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-line); }
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: -2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- Prose (About) ---- */
+.prose { max-width: 660px; }
+.prose .lead { font-size: 21px; line-height: 1.55; margin: 0 0 36px; }
+.prose h2 { font-size: 28px; margin: 44px 0 12px; }
+.prose p { margin: 0 0 18px; }
+.prose .signoff { margin-top: 40px; font-style: italic; color: var(--ink-soft); }
+
+/* ---- About page (editorial) ---- */
+.about-hero { padding: 104px 0 60px; border-bottom: 1px solid var(--line); }
+.about-hero .eyebrow {
+  text-transform: uppercase; letter-spacing: 0.24em;
+  font-size: 12px; color: var(--clay-deep); margin-bottom: 22px;
+}
+.about-hero h1 {
+  font-size: clamp(46px, 8.5vw, 92px); line-height: 1.04; margin: 0;
+  max-width: 14ch; letter-spacing: 0;
+}
+.about-hero h1 em { font-style: italic; color: var(--clay-deep); }
+.about-hero .kicker {
+  margin: 26px 0 0; max-width: 50ch; color: var(--ink-soft);
+  font-size: clamp(18px, 2.4vw, 21px); line-height: 1.55;
+}
+
+.story { padding: 64px 0 8px; }
+.story-body { max-width: 680px; }
+.story-lead {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: clamp(23px, 3.4vw, 30px); line-height: 1.42;
+  margin: 0 0 16px; color: var(--ink);
+}
+.story-body > p { margin: 0 0 20px; font-size: 18px; }
+.story-body strong { font-weight: 600; color: var(--ink); }
+.story h2 {
+  font-size: clamp(25px, 3.2vw, 32px); margin: 52px 0 14px;
+}
+
+.pullquote {
+  margin: 56px 0; padding: 4px 0 4px 28px;
+  border-left: 2px solid var(--clay);
+  font-family: "EB Garamond", Georgia, serif; font-style: italic;
+  font-size: clamp(26px, 4.4vw, 40px); line-height: 1.22; color: var(--ink);
+}
+
+.manifesto { list-style: none; padding: 0; margin: 32px 0 8px; border-top: 1px solid var(--line); }
+.manifesto li {
+  padding: 20px 0; border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: baseline;
+}
+.manifesto .term {
+  font-family: "EB Garamond", Georgia, serif; font-size: 20px;
+  color: var(--clay-deep); white-space: nowrap;
+}
+.manifesto .def { margin: 0; color: var(--ink-soft); font-size: 16px; }
+
+.signature { margin-top: 48px; }
+.signature .by { font-family: "EB Garamond", Georgia, serif; font-size: 22px; font-style: italic; }
+.signature .loc { color: var(--ink-soft); font-size: 14px; letter-spacing: 0.04em; margin-top: 4px; }
+
+@media (max-width: 560px) {
+  .about-hero { padding: 64px 0 40px; }
+  .manifesto li { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* ---- Result pages ---- */
+.result { min-height: 70vh; display: grid; place-items: center; text-align: center; }
+.result .inner { max-width: 480px; }
+.result h1 { font-size: 48px; margin: 0 0 12px; }
+.result p { color: var(--ink-soft); }
+
+/* ---- Footer ---- */
+.site-footer { border-top: 1px solid var(--line); padding: 40px 0; margin-top: 40px; color: var(--ink-soft); font-size: 14px; }
+.site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.site-footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+.site-footer a:hover { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .checkout-grid { grid-template-columns: 1fr; gap: 32px; }
+  .summary { position: static; }
+  .nav { gap: 18px; }
+  .hero { padding: 64px 0 48px; }
+  .section { padding: 48px 0; }
+}
+
+/* Phone refinements — keep the header from crowding and cards compact. */
+@media (max-width: 560px) {
+  .wrap { padding: 0 18px; }
+  .site-header .wrap { height: 58px; }
+  .brand { font-size: 18px; letter-spacing: 0.1em; }
+  .nav { gap: 14px; }
+  .nav a { font-size: 13px; }
+  .theme-toggle { width: 40px; height: 40px; } /* bigger touch target */
+  .card { min-height: auto; }                  /* no empty space in single column */
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .field-row { grid-template-columns: 1fr; gap: 0; } /* stack name/email, city/state, etc. */
+}
