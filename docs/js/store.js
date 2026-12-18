@@ -5,6 +5,7 @@
   const grids = {
     Lips: document.getElementById("grid-lips"),
     Hands: document.getElementById("grid-hands"),
+    "Glow Sets": document.getElementById("grid-glow-sets"),
   };
 
   // Typographic "mark" used as a fallback when a product has no photo.
