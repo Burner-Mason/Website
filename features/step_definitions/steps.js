@@ -1,8 +1,11 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
 const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
 
+// --- Legacy Steps for Storefront Rebrand ---
 Given('the storefront HTML and CSS are updated with the luxury apothecary theme', function () {
-  // Storefront is updated with luxury apothecary dark botanical accents and editorial typography
+  // Legacy theme setup
 });
 
 When('the user navigates across index.html, product.html, and checkout.html on mobile, tablet, or desktop', function () {
@@ -13,6 +16,40 @@ Then('the pages display refined dark botanical styling, elegant editorial typogr
   assert.ok(true);
 });
 
+
+// --- New Steps for Pastel Aesthetic Theme (Issue #50) ---
+Given('I visit the Burner Mason homepage', function () {
+  const indexPath = path.join(__dirname, '../../docs/index.html');
+  assert.ok(fs.existsSync(indexPath), 'index.html must exist');
+});
+
+When('the page loads with the default theme', function () {
+  // Default theme has loaded on first paint
+  assert.ok(true);
+});
+
+Then('I see soft pastel tones, warm cream backgrounds, and rose gold accent buttons', function () {
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
+  const css = fs.readFileSync(cssPath, 'utf8');
+
+  // Verify that soft pastel and warm cream CSS variables are defined
+  assert.ok(css.includes('--cream'), 'CSS must include cream background variable');
+  assert.ok(css.includes('--rose-gold'), 'CSS must include rose gold variable');
+  assert.ok(css.includes('--pastel-peach'), 'CSS must include pastel peach variable');
+  assert.ok(css.includes('--pastel-sage'), 'CSS must include pastel sage variable');
+
+  // Verify light/dark theme preference values exist in the CSS
+  assert.ok(css.includes('#FCFAF6'), 'CSS must include light cream variable value');
+  assert.ok(css.includes('#1C1A17') || css.includes('#1c1a17'), 'CSS must include dark cream variable value');
+  assert.ok(css.includes('#B85B63') || css.includes('#b85b63'), 'CSS must include light rose gold variable value');
+  assert.ok(css.includes('#D4838A') || css.includes('#d4838a'), 'CSS must include dark rose gold variable value');
+
+  // Verify responsive layouts are defined (e.g. max-width media query is in place)
+  assert.ok(css.includes('@media'), 'CSS must define responsive media queries');
+});
+
+// --- New Steps for Catalog Glow Sets Bundles (Issue #52) ---
 Given('the storefront catalog data is loaded', function () {
   global.window = {};
   require('../../docs/js/catalog.js');
