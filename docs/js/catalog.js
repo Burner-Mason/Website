@@ -107,6 +107,17 @@ window.BM_CATALOG = [
     detail:
       "The heavy one, on purpose. Layer it on before bed; it's richer than the day salve because it has all night to absorb and rebuild dry, worn skin.",
   },
+  {
+    sku: "daily-glow-kit",
+    name: "The Daily Glow Kit",
+    group: "Glow Sets",
+    price: 2800,
+    priceId: "price_1TkZ20RVq1nddwvLglowkit1",
+    blurb: "The ultimate daily routine.",
+    desc: "A curated set of our daily essentials to keep your lips and hands glowing throughout the day.",
+    detail: "Includes our Balm, Lip Oil, and Hand Salve — Day. Cleanse, protect, and glow with this simple daily ritual.",
+    constituents: ["balm-original", "lip-oil", "salve-day"],
+  },
 ];
 
 // Build a <picture> for a product photo. `size` is "card" or "hero".

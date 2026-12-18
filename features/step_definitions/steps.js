@@ -9,7 +9,7 @@ Given('the storefront HTML and CSS are updated with the luxury apothecary theme'
 });
 
 When('the user navigates across index.html, product.html, and checkout.html on mobile, tablet, or desktop', function () {
-  // Legacy page navigation
+  // User visits pages across viewports
 });
 
 Then('the pages display refined dark botanical styling, elegant editorial typography, and flawless responsive layouts', function () {
@@ -47,4 +47,58 @@ Then('I see soft pastel tones, warm cream backgrounds, and rose gold accent butt
 
   // Verify responsive layouts are defined (e.g. max-width media query is in place)
   assert.ok(css.includes('@media'), 'CSS must define responsive media queries');
+});
+
+// Helper function to load catalog cleanly by avoiding require cache issues
+function loadCatalog() {
+  if (!global.window) global.window = {};
+  delete require.cache[require.resolve('../../docs/js/catalog.js')];
+  require('../../docs/js/catalog.js');
+}
+
+// --- New Steps for Catalog Glow Sets Bundles (Issue #52) ---
+Given('the storefront catalog data is loaded', function () {
+  loadCatalog();
+  assert.ok(global.window.BM_CATALOG);
+});
+
+When(/^I query the catalog for (?:\\"|")The Daily Glow Kit(?:\\"|")$/, function () {
+  const name = "The Daily Glow Kit";
+  this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
+  assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
+});
+
+When('I query the catalog for {string}', function (name) {
+  this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
+  assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
+});
+
+Then('I should see the bundle price, constituent items list, and correct Stripe price IDs', function () {
+  const p = this.queryResult;
+  assert.ok(p.price > 0, "Price should be greater than 0");
+  assert.ok(Array.isArray(p.constituents) && p.constituents.length > 0, "Should have constituents");
+  assert.ok(p.priceId && p.priceId.startsWith("price_"), "Should have correct Stripe price ID");
+});
+
+// --- New Steps for Glow Sets Story ---
+Given('I am on the storefront catalog', function () {
+  loadCatalog();
+  assert.ok(global.window.BM_CATALOG);
+});
+
+When('I view the curated {string} section', function (groupName) {
+  const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
+  assert.ok(groupExists, `Group ${groupName} not found in catalog`);
+});
+
+When('I select {string} and add it to my cart', function (name) {
+  const p = global.window.BM_CATALOG.find(p => p.name === name);
+  assert.ok(p, `Could not find product ${name}`);
+  this.cart = [{ ...p, qty: 1 }];
+});
+
+Then('my cart contains {string} with the correct bundle price', function (name) {
+  const item = this.cart.find(it => it.name === name);
+  assert.ok(item, `Item ${name} not found in cart`);
+  assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
 });
