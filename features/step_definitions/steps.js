@@ -128,7 +128,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \*\"Pastel aesthetic and visual refresh\*\" and \*\"Curated Glow Sets bundles\*\" must pass completely$/, function () {
+Then(/^the tests for \\*\"Pastel aesthetic and visual refresh\\*\" and \\*\"Curated Glow Sets bundles\\*\" must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
