@@ -49,20 +49,20 @@ Then('I see soft pastel tones, warm cream backgrounds, and rose gold accent butt
   assert.ok(css.includes('@media'), 'CSS must define responsive media queries');
 });
 
+// Helper function to load catalog cleanly by avoiding require cache issues
+function loadCatalog() {
+  if (!global.window) global.window = {};
+  delete require.cache[require.resolve('../../docs/js/catalog.js')];
+  require('../../docs/js/catalog.js');
+}
+
 // --- New Steps for Catalog Glow Sets Bundles (Issue #52) ---
 Given('the storefront catalog data is loaded', function () {
-  global.window = {};
-  require('../../docs/js/catalog.js');
+  loadCatalog();
   assert.ok(global.window.BM_CATALOG);
 });
 
-When('I query the catalog for \\"The Daily Glow Kit\\"', function () {
-  const name = "The Daily Glow Kit";
-  this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
-  assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
-});
-
-When('I query the catalog for "The Daily Glow Kit"', function () {
+When(/^I query the catalog for (?:\\"|")The Daily Glow Kit(?:\\"|")$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -82,8 +82,7 @@ Then('I should see the bundle price, constituent items list, and correct Stripe 
 
 // --- New Steps for Glow Sets Story ---
 Given('I am on the storefront catalog', function () {
-  global.window = {};
-  require('../../docs/js/catalog.js');
+  loadCatalog();
   assert.ok(global.window.BM_CATALOG);
 });
 
