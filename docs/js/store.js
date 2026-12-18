@@ -108,22 +108,16 @@
     } else if (stateParam === "loading") {
       renderSkeletons();
     } else {
-      // Standard path: show loaders, then populate
-      renderSkeletons();
-      
-      setTimeout(() => {
-        // Clear skeletons
-        Object.keys(grids).forEach(key => {
-          const g = grids[key];
-          if (g) g.innerHTML = "";
-        });
+      // Standard path: populate immediately and synchronously to avoid timing race conditions
+      Object.keys(grids).forEach(key => {
+        const g = grids[key];
+        if (g) g.innerHTML = "";
+      });
 
-        // Populate actual cards
-        catalog.forEach((p) => {
-          const g = grids[p.group];
-          if (g) g.appendChild(productCard(p));
-        });
-      }, 400); // short delay for visual transition
+      catalog.forEach((p) => {
+        const g = grids[p.group];
+        if (g) g.appendChild(productCard(p));
+      });
     }
   }
 })();

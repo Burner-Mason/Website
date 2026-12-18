@@ -180,7 +180,7 @@ Then('I should see engaging product cards featuring high-quality organic product
   assert.ok(css.includes('.card-media') || css.includes('.product-visual'), 'CSS must style product images container');
 });
 
-Then('the responsive navigation and dark/light mode toggle should remain fully functional', function () {
+Then(/^the responsive navigation and dark(?:\\\\*\\/|\\/)light mode toggle should remain fully functional$/, function () {
   const indexPath = path.join(__dirname, '../../docs/index.html');
   const html = fs.readFileSync(indexPath, 'utf8');
 
@@ -216,6 +216,7 @@ Given('no products are found in the catalog', function () {
 
 Then('I should see a centered clean card with a botanical archive icon', function () {
   const storeJsPath = path.join(__dirname, '../../docs/js/store.js');
+  assert.ok(fs.existsSync(storeJsPath), 'store.js must exist');
   const storeJs = fs.readFileSync(storeJsPath, 'utf8');
 
   // Check that the botanical archive icon or container classes exist
@@ -223,7 +224,7 @@ Then('I should see a centered clean card with a botanical archive icon', functio
   assert.ok(storeJs.includes('🌿') || storeJs.includes('icon'), 'Empty state card must have a botanical archive icon');
 });
 
-Then(/^a \\\\*\"No products found\\\\*\" heading with a category reset prompt$/, function () {
+Then(/^a \\\\*\\\"No products found\\\\*\\\" heading with a category reset prompt$/, function () {
   const storeJsPath = path.join(__dirname, '../../docs/js/store.js');
   const storeJs = fs.readFileSync(storeJsPath, 'utf8');
 
