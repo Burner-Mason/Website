@@ -402,7 +402,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 .note { font-size: 13px; color: var(--ink-soft); }
 .ece-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--ink-soft); font-size: 13px; letter-spacing: 0.04em; }
-.ece-divider::before, .ece-divider::after { content: \"\"; flex: 1; height: 1px; background: var(--line); }
+.ece-divider::before, .ece-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .msg { padding: 12px 14px; border-radius: var(--radius); font-size: 14px; margin: 12px 0; }
 .msg.err { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-line); }
 .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: -2px; }
@@ -552,7 +552,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 /* ---- Modern Responsive Typography Classes (@story:storefront-aesthetic) ---- */
 .editorial-display {
-  font-family: var(--font-display);
+  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
   font-size: clamp(2.5rem, 6vw, 4.25rem);
   line-height: 1.08;
   font-weight: 500;
@@ -584,7 +584,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 }
 
 .editorial-lead {
-  font-family: var(--font-body);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
   line-height: 1.62;
   color: var(--ink-soft);
