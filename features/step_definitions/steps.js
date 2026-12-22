@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \*\\\"The Daily Glow Kit\\\"\\*$/, function () {
+When(/^I query the catalog for \*\s*The Daily Glow Kit\s*\*$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \*\\\"([^\\\*\\\"]+)\\\"\* section$/, function (groupName) {
+When(/^I view the curated \*\s*([^*\*"]+)\s*\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \*\\\"([^\\\*\\\"]+)\\\"\* and add it to my cart$/, function (name) {
+When(/^I select \*\s*([^*\*"]+)\s*\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \*\\\"([^\\\*\\\"]+)\\\"\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \*\s*([^*\*"]+)\s*\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -128,7 +128,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \*\\\"Pastel aesthetic and visual refresh\\\"\* and \*\\\"Curated Glow Sets bundles\\\"\* must pass completely$/, function () {
+Then(/^the tests for \*\s*Pastel aesthetic and visual refresh\s*\* and \*\s*Curated Glow Sets bundles\s*\* must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -141,8 +141,8 @@ Then(/^the tests for \*\\\"Pastel aesthetic and visual refresh\\\"\* and \*\\\"C
   loadCatalog();
   const catalog = global.window.BM_CATALOG;
   const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
-  assert.ok(bundle, 'Could not find \"The Daily Glow Kit\" bundle in catalog');
-  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be \"Glow Sets\"');
+  assert.ok(bundle, 'Could not find "The Daily Glow Kit" bundle in catalog');
+  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be "Glow Sets"');
   assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
   assert.ok(Array.isArray(bundle.constituents) && bundle.constituents.length > 0, 'Bundle must list constituent products');
   assert.ok(bundle.priceId && bundle.priceId.startsWith('price_'), 'Bundle must have a valid Stripe price ID starting with price_');
@@ -359,4 +359,31 @@ Then('the stylesheet defines display and lead typography classes with Eb Garamon
     leadStyleBlock.includes('sans-serif') || leadStyleBlock.includes('system-ui') || leadStyleBlock.includes('-apple-system'),
     'Lead font family must specify modern sans fallback'
   );
+});
+
+
+// --- Steps for Add high-resolution photography assets (Issue #106) ---
+Given('the Website asset folders in the repository', function () {
+  const assetsPath = path.join(__dirname, '../../docs/assets');
+  assert.ok(fs.existsSync(assetsPath), 'Website assets folder must exist');
+});
+
+When('I check for product photography SVG files', function () {
+  // Store the assets directory path to use in the Then step
+  this.assetsDir = path.join(__dirname, '../../docs/assets');
+});
+
+Then('files for studio balm, in-hand balm, texture balm, and pocket balm are present in the assets folder.', function () {
+  const assetsDir = this.assetsDir || path.join(__dirname, '../../docs/assets');
+  
+  // We accept either naming convention
+  const hasStudio = fs.existsSync(path.join(assetsDir, 'product-balm-studio.svg')) || fs.existsSync(path.join(assetsDir, 'studio-balm.svg'));
+  const hasInHand = fs.existsSync(path.join(assetsDir, 'product-balm-in-hand.svg')) || fs.existsSync(path.join(assetsDir, 'in-hand-balm.svg'));
+  const hasTexture = fs.existsSync(path.join(assetsDir, 'product-balm-texture.svg')) || fs.existsSync(path.join(assetsDir, 'texture-balm.svg'));
+  const hasPocket = fs.existsSync(path.join(assetsDir, 'product-balm-pocket.svg')) || fs.existsSync(path.join(assetsDir, 'pocket-balm.svg'));
+
+  assert.ok(hasStudio, 'Studio balm SVG must be present in the assets folder');
+  assert.ok(hasInHand, 'In-hand balm SVG must be present in the assets folder');
+  assert.ok(hasTexture, 'Texture balm SVG must be present in the assets folder');
+  assert.ok(hasPocket, 'Pocket balm SVG must be present in the assets folder');
 });
