@@ -63,21 +63,21 @@ Given('the storefront catalog data is loaded', function () {
 });
 
 When(/^I query the catalog for \\*\\\\\\\"The Daily Glow Kit\\\\\\\"\\\\*$/, function () {
-  const name = "The Daily Glow Kit";
+  const name = 'The Daily Glow Kit';
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
-  assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
+  assert.ok(this.queryResult, 'Could not find product The Daily Glow Kit in catalog');
 });
 
 When('I query the catalog for {string}', function (name) {
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
-  assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
+  assert.ok(this.queryResult, 'Could not find product ' + name + ' in catalog');
 });
 
 Then('I should see the bundle price, constituent items list, and correct Stripe price IDs', function () {
   const p = this.queryResult;
-  assert.ok(p.price > 0, "Price should be greater than 0\");
-  assert.ok(Array.isArray(p.constituents) && p.constituents.length > 0, "Should have constituents\");
-  assert.ok(p.priceId && p.priceId.startsWith("price_\"), "Should have correct Stripe price ID\");
+  assert.ok(p.price > 0, 'Price should be greater than 0');
+  assert.ok(Array.isArray(p.constituents) && p.constituents.length > 0, 'Should have constituents');
+  assert.ok(p.priceId && p.priceId.startsWith('price_'), 'Should have correct Stripe price ID');
 });
 
 // --- New Steps for Glow Sets Story ---
@@ -88,19 +88,19 @@ Given('I am on the storefront catalog', function () {
 
 When(/^I view the curated \\\\*\\\\\\\"([^\\\\*\\\\\\\"]+)\\\\\\\"\\\\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
-  assert.ok(groupExists, `Group ${groupName} not found in catalog`);
+  assert.ok(groupExists, 'Group ' + groupName + ' not found in catalog');
 });
 
 When(/^I select \\\\*\\\\\\\"([^\\\\*\\\\\\\"]+)\\\\\\\"\\\\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
-  assert.ok(p, `Could not find product ${name}`);
+  assert.ok(p, 'Could not find product ' + name);
   this.cart = [{ ...p, qty: 1 }];
 });
 
 Then(/^my cart contains \\\\*\\\\\\\"([^\\\\*\\\\\\\"]+)\\\\\\\"\\\\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
-  assert.ok(item, `Item ${name} not found in cart`);
-  assert.strictEqual(item.price, 2800, "Bundle price should be 2800\");
+  assert.ok(item, 'Item ' + name + ' not found in cart');
+  assert.strictEqual(item.price, 2800, 'Bundle price should be 2800');
 });
 
 
@@ -140,7 +140,7 @@ Then(/^the tests for \\\\*\\\\\\\"Pastel aesthetic and visual refresh\\\\\\\"\\\
   const catalogPath = path.join(__dirname, '../../docs/js/catalog.js');
   loadCatalog();
   const catalog = global.window.BM_CATALOG;
-  const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
+  const bundle = catalog.find(p => p.name === 'The Daily Glow Kit');
   assert.ok(bundle, 'Could not find "The Daily Glow Kit" bundle in catalog');
   assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be "Glow Sets"');
   assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
@@ -170,18 +170,18 @@ Then('I see editorial lifestyle imagery and clean product shots that showcase th
   // Check that every buyable product has a valid image mapped
   catalog.forEach(p => {
     if (!p.comingSoon) {
-      assert.ok(p.image, `Product ${p.name} must have a mapped image asset`);
+      assert.ok(p.image, 'Product ' + p.name + ' must have a mapped image asset');
     }
   });
 
   // Verify that the mapped images are valid image IDs
   const validImages = [
-    "img-9847", "img-9856", "img-9857", "img-9852",
-    "img-9842", "img-9845", "img-9864", "img-9865"
+    'img-9847', 'img-9856', 'img-9857', 'img-9852',
+    'img-9842', 'img-9845', 'img-9864', 'img-9865'
   ];
   catalog.forEach(p => {
     if (p.image) {
-      assert.ok(validImages.includes(p.image), `Product ${p.name} has an invalid or unrecognized image ID: ${p.image}`);
+      assert.ok(validImages.includes(p.image), 'Product ' + p.name + ' has an invalid or unrecognized image ID: ' + p.image);
     }
   });
 
@@ -305,9 +305,9 @@ Then('the tone is relatable, friendly, direct, and transparent about ingredients
 Then('the copy avoids overly stiff or formal language', function () {
   const formalPhrases = ['clinical-strength', 'dermatological', 'efficacy', 'formulation methodology', 'dermatologist tested', 'pharmacological'];
   for (const phrase of formalPhrases) {
-    assert.ok(!this.catalogContent.toLowerCase().includes(phrase), `catalog.js should not contain clinical/formal phrase: ${phrase}`);
-    assert.ok(!this.indexContent.toLowerCase().includes(phrase), `index.html should not contain clinical/formal phrase: ${phrase}`);
-    assert.ok(!this.aboutContent.toLowerCase().includes(phrase), `about.html should not contain clinical/formal phrase: ${phrase}`);
+    assert.ok(!this.catalogContent.toLowerCase().includes(phrase), 'catalog.js should not contain clinical/formal phrase: ' + phrase);
+    assert.ok(!this.indexContent.toLowerCase().includes(phrase), 'index.html should not contain clinical/formal phrase: ' + phrase);
+    assert.ok(!this.aboutContent.toLowerCase().includes(phrase), 'about.html should not contain clinical/formal phrase: ' + phrase);
   }
 });
 
