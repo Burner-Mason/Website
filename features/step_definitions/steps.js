@@ -417,7 +417,7 @@ Then('the stylesheet defines display and lead typography classes with Eb Garamon
   assert.ok(css.includes('.editorial-lead'), 'CSS must define .editorial-lead class');
 
   // Verify display uses "EB Garamond" (or "Eb Garamond") or fallback serif
-  const displayStyleMatch = css.match(/\\.editorial-display\\s*\\{([^}]+)\\}/);
+  const displayStyleMatch = css.match(/\.editorial-display\s*\{([^}]+)\}/);
   assert.ok(displayStyleMatch, 'Could not find .editorial-display style block');
   const displayStyleBlock = displayStyleMatch[1].toLowerCase();
   assert.ok(
@@ -426,7 +426,7 @@ Then('the stylesheet defines display and lead typography classes with Eb Garamon
   );
 
   // Verify lead uses modern sans fallback
-  const leadStyleMatch = css.match(/\\.editorial-lead\\s*\\{([^}]+)\\}/);
+  const leadStyleMatch = css.match(/\.editorial-lead\s*\{([^}]+)\}/);
   assert.ok(leadStyleMatch, 'Could not find .editorial-lead style block');
   const leadStyleBlock = leadStyleMatch[1].toLowerCase();
   assert.ok(
