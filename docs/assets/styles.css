@@ -342,7 +342,11 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 }
 .line .name { font-family: "EB Garamond", Georgia, serif; font-size: 18px; }
 .line .lt { font-variant-numeric: tabular-nums; }
-.qty { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); { padding: 0; justify-self: start; }
+.qty { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); }
+.qty button { width: 30px; height: 30px; border: none; background: none; cursor: pointer; font-size: 16px; color: var(--ink-soft); }
+.qty button:hover { color: var(--rose-gold); background: var(--cream-2); }
+.qty span { min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; font-size: 14px; }
+.line .rm { background: none; border: none; color: var(--ink-soft); cursor: pointer; font-size: 12px; text-decoration: underline; padding: 0; justify-self: start; }
 .line .rm:hover { color: var(--clay-deep); }
 
 .subtotal { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
