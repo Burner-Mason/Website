@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \*\\\"The Daily Glow Kit\\\"\*$/, function () {
+When(/^I query the catalog for \*\\\\"The Daily Glow Kit\\\\"$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \\*\\\"([^\\*\\\"]+)\\\"\\* section$/, function (groupName) {
+When(/^I view the curated \\\\*\\\\\\\"([^\\\\*\\\\\\\"]+)\\\\\\\"\\\\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \\*\\\"([^\\*\\\"]+)\\\"\\* and add it to my cart$/, function (name) {
+When(/^I select \\\\*\\\\\\\"([^\\\\*\\\\\\\"]+)\\\\\\\"\\\\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \\*\\\"([^\\*\\\"]+)\\\"\\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \\\\*\\\\\\\"([^\\\\*\\\\\\\"]+)\\\\\\\"\\\\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -128,7 +128,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \\*\\\"Pastel aesthetic and visual refresh\\\"\\* and \\*\\\"Curated Glow Sets bundles\\\"\\* must pass completely$/, function () {
+Then(/^the tests for \\\\*\\\\\\\"Pastel aesthetic and visual refresh\\\\\\\"\\\\* and \\\\*\\\\\\\"Curated Glow Sets bundles\\\\\\\"\\\\* must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -382,5 +382,55 @@ Then('headings and body text use modern typography classes with responsive font 
   assert.ok(
     css.includes('clamp'),
     'CSS must define responsive typography classes using clamp'
+  );
+});
+
+
+// --- Steps for Storefront CSS Rebrand (Issue #102) ---
+Given('the website stylesheet files in the repository', function () {
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
+});
+
+When('I inspect the design tokens and layout classes', function () {
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  this.cssContent = fs.readFileSync(cssPath, 'utf8');
+});
+
+Then('the stylesheet defines warm editorial variables such as cream, rose-beige, and terracotta', function () {
+  const css = this.cssContent;
+  assert.ok(css.includes('--cream'), 'CSS must include cream background variable');
+  assert.ok(css.includes('--rose-beige'), 'CSS must include rose-beige variable');
+  assert.ok(css.includes('--terracotta'), 'CSS must include terracotta variable');
+  assert.ok(css.includes('--pastel-blush'), 'CSS must include pastel-blush variable');
+
+  const lowerCss = css.toLowerCase();
+  assert.ok(lowerCss.includes('#fcfaf6'), 'CSS must include light cream variable value');
+  assert.ok(lowerCss.includes('#e6d5c3'), 'CSS must include light rose-beige variable value');
+  assert.ok(lowerCss.includes('#c86d51'), 'CSS must include light terracotta variable value');
+});
+
+Then('the stylesheet defines display and lead typography classes with Eb Garamond and modern sans fallbacks.', function () {
+  const css = this.cssContent;
+  // Verify editorial-display and editorial-lead classes are defined
+  assert.ok(css.includes('.editorial-display'), 'CSS must define .editorial-display class');
+  assert.ok(css.includes('.editorial-lead'), 'CSS must define .editorial-lead class');
+
+  // Verify display uses "EB Garamond" (or "Eb Garamond") or fallback serif
+  const displayStyleMatch = css.match(/\.editorial-display\s*\{([^}]+)\}/);
+  assert.ok(displayStyleMatch, 'Could not find .editorial-display style block');
+  const displayStyleBlock = displayStyleMatch[1].toLowerCase();
+  assert.ok(
+    displayStyleBlock.includes('eb garamond') || displayStyleBlock.includes('georgia') || displayStyleBlock.includes('serif'),
+    'Display font family must specify EB Garamond or fallback serif'
+  );
+
+  // Verify lead uses modern sans fallback
+  const leadStyleMatch = css.match(/\.editorial-lead\s*\{([^}]+)\}/);
+  assert.ok(leadStyleMatch, 'Could not find .editorial-lead style block');
+  const leadStyleBlock = leadStyleMatch[1].toLowerCase();
+  assert.ok(
+    leadStyleBlock.includes('sans-serif') || leadStyleBlock.includes('system-ui') || leadStyleBlock.includes('-apple-system'),
+    'Lead font family must specify modern sans fallback'
   );
 });
