@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \*\\\\\\\\\"The Daily Glow Kit\\\\\\\\\"$/, function () {
+When(/^I query the catalog for \\*\\\\\\\\\"The Daily Glow Kit\\\\\\\\\"$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -141,8 +141,8 @@ Then(/^the tests for \\\\\\\\*\\\\\\\\\\\\\\\"Pastel aesthetic and visual refres
   loadCatalog();
   const catalog = global.window.BM_CATALOG;
   const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
-  assert.ok(bundle, 'Could not find \\\"The Daily Glow Kit\\\" bundle in catalog');
-  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be \\\"Glow Sets\\\"');
+  assert.ok(bundle, 'Could not find \"The Daily Glow Kit\" bundle in catalog');
+  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be \"Glow Sets\"');
   assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
   assert.ok(Array.isArray(bundle.constituents) && bundle.constituents.length > 0, 'Bundle must list constituent products');
   assert.ok(bundle.priceId && bundle.priceId.startsWith('price_'), 'Bundle must have a valid Stripe price ID starting with price_');

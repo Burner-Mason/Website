@@ -8,6 +8,8 @@
 
   const detail = document.getElementById("product-detail");
   const notfound = document.getElementById("product-notfound");
+  const visual = document.querySelector(".product-visual");
+  const specBox = document.getElementById("p-spec-box");
 
   if (!product) {
     if (detail) detail.hidden = true;
@@ -25,9 +27,6 @@
   document.title = `${product.name} — Burner Mason`;
 
   // Hero: product photo if mapped, else a "coming soon" placeholder, else the mark.
-  const visual = document.querySelector(".product-visual");
-  const specBox = document.getElementById("p-spec-box");
-
   if (product.sku === "balm-summer" && visual) {
     visual.classList.add("has-gallery");
     visual.innerHTML = `
@@ -62,7 +61,7 @@
             <span>02 · In-Hand Scale</span>
           </button>
           <button type="button" class="thumb-btn" data-gallery-index="2" aria-pressed="false">
-            <img src="assets/product-balm-texture.svg" alt="Macro texture swatch showing silky candelilla wax, raw shea butter, and coconut oil" />
+            <img src="assets/product-balm-texture.svg" alt="Macro texture swatch showing silky candelilla wax, raw shea butter, and organic coconut oil" />
             <span>03 · Texture Swatch</span>
           </button>
           <button type="button" class="thumb-btn" data-gallery-index="3" aria-pressed="false">
