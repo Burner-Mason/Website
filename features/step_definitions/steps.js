@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \*\"([^\*\\\"]+)\"\* section$/, function (groupName) {
+When(/^I view the curated \*\"([^\\*\\\\\"]+)\"\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \*\"([^\*\\\"]+)\"\* and add it to my cart$/, function (name) {
+When(/^I select \*\"([^\\*\\\\\"]+)\"\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \*\"([^\*\\\"]+)\"\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \*\"([^\\*\\\\\"]+)\"\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
