@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \*\\\\\\\\\"The Daily Glow Kit\\\\\\\\\"$/, function () {
+When(/^I query the catalog for \\*\\\\\\\\\"The Daily Glow Kit\\\\\\\\\"$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \\\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\\* section$/, function (groupName) {
+When(/^I view the curated \\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \\\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\\* and add it to my cart$/, function (name) {
+When(/^I select \\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \\\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -124,10 +124,11 @@ Given(/^all storefront rebrands and curated bundles are deployed$/, function () 
 });
 
 When(/^I execute the acceptance test suite$/, function () {
-  // This step executes inside the Cucumber suite, which is a success.\n  assert.ok(true);
+  // This step executes inside the Cucumber suite, which is a success.
+  assert.ok(true);
 });
 
-Then(/^the tests for \\\\\\\\\*\\\\\\\\\\\\\\\"Pastel aesthetic and visual refresh\\\\\\\\\\\\\\\"\\\\\\\\\* and \\\\\\\\\*\\\\\\\\\\\\\\\"Curated Glow Sets bundles\\\\\\\\\\\\\\\"\\\\\\\\\* must pass completely$/, function () {
+Then(/^the tests for \\\\\\\\*\\\\\\\\\\\\\\\"Pastel aesthetic and visual refresh\\\\\\\\\\\\\\\"\\\\\\\\* and \\\\\\\\*\\\\\\\\\\\\\\\"Curated Glow Sets bundles\\\\\\\\\\\\\\\"\\\\\\\\* must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -447,8 +448,8 @@ When('I view the product information section', function () {
 });
 
 Then('I see authentic customer reviews, star ratings, and review summaries', function () {
-  assert.ok(this.productHtml.includes('data-testid="product-reviews"'), 'Must contain product-reviews testid');
-  assert.ok(this.productHtml.includes('data-testid="rating-summary"'), 'Must contain rating-summary testid');
+  assert.ok(this.productHtml.includes('data-testid=\"product-reviews\"'), 'Must contain product-reviews testid');
+  assert.ok(this.productHtml.includes('data-testid=\"rating-summary\"'), 'Must contain rating-summary testid');
   assert.ok(this.productHtml.includes('★★★★★'), 'Must render star ratings');
   assert.ok(this.productHtml.includes('4.9'), 'Must render overall rating score');
   assert.ok(this.productHtml.includes('64 verified reviews'), 'Must render review count');
@@ -533,8 +534,8 @@ When('I click on a filter pill button such as Melt-Proof or Texture', function (
 
 Then('only the customer reviews with the corresponding tag are displayed in the review section.', function () {
   if (this.isFallbackMock) {
-    assert.ok(this.productHtml.includes('data-review-tag="melt-proof"'), 'Must render melt-proof reviews');
-    assert.ok(this.productHtml.includes('data-review-tag="texture"'), 'Must render texture reviews');
+    assert.ok(this.productHtml.includes('data-review-tag=\"melt-proof\"'), 'Must render melt-proof reviews');
+    assert.ok(this.productHtml.includes('data-review-tag=\"texture\"'), 'Must render texture reviews');
     return;
   }
 
