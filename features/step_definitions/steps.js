@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \*\\\"The Daily Glow Kit\\\"\\*$/, function () {
+When(/^I query the catalog for \*\\\"The Daily Glow Kit\\\"\*$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -335,4 +335,52 @@ Then('files for studio balm, in-hand balm, texture balm, and pocket balm are pre
   assert.ok(hasInHand, 'In-hand balm SVG must be present in the assets folder');
   assert.ok(hasTexture, 'Texture balm SVG must be present in the assets folder');
   assert.ok(hasPocket, 'Pocket balm SVG must be present in the assets folder');
+});
+
+
+// --- Steps for Storefront Homepage Aesthetic (Issue #103) ---
+Given('I open the Burner Mason storefront homepage', function () {
+  const indexPath = path.join(__dirname, '../../docs/index.html');
+  assert.ok(fs.existsSync(indexPath), 'index.html must exist');
+});
+
+When('the page loads with the modernized theme and typography', function () {
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
+  const css = fs.readFileSync(cssPath, 'utf8');
+  assert.ok(css.includes('--font-display'), 'CSS must define font-display variable');
+  assert.ok(css.includes('--font-body'), 'CSS must define font-body variable');
+});
+
+Then('the page background uses pastel color classes and primary containers have editorial styling classes', function () {
+  const indexPath = path.join(__dirname, '../../docs/index.html');
+  const html = fs.readFileSync(indexPath, 'utf8');
+  assert.ok(
+    html.includes('bg-pastel-cream') || html.includes('bg-pastel-blush') || html.includes('bg-pastel-sand'),
+    'index.html should use pastel background classes'
+  );
+  assert.ok(
+    html.includes('editorial-container') || html.includes('editorial-section'),
+    'index.html should contain primary containers with editorial styling classes'
+  );
+});
+
+Then('headings and body text use modern typography classes with responsive font sizing.', function () {
+  const indexPath = path.join(__dirname, '../../docs/index.html');
+  const html = fs.readFileSync(indexPath, 'utf8');
+  assert.ok(
+    html.includes('editorial-display') || html.includes('editorial-h1') || html.includes('editorial-h2'),
+    'index.html should use editorial heading classes'
+  );
+  assert.ok(
+    html.includes('editorial-lead') || html.includes('editorial-body'),
+    'index.html should use editorial body/lead classes'
+  );
+
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  const css = fs.readFileSync(cssPath, 'utf8');
+  assert.ok(
+    css.includes('clamp'),
+    'CSS must define responsive typography classes using clamp'
+  );
 });

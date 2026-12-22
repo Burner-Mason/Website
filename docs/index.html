@@ -20,89 +20,91 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
-<body>
-  <div class="strip">Free shipping on orders over $35</div>
+<body class="bg-pastel-cream editorial-body font-modern-sans" data-od-id="storefront-body">
+  <div class="strip" data-od-id="announcement-strip">Free shipping on orders over $35</div>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">Burner&nbsp;Mason</a>
-      <nav class="nav">
+  <header class="site-header" data-od-id="site-header">
+    <div class="wrap editorial-container">
+      <a class="brand" href="index.html" data-od-id="brand-logo">Burner&nbsp;Mason</a>
+      <nav class="nav" aria-label="Primary Storefront Navigation" data-od-id="primary-nav">
         <a href="#glow-sets">Glow Sets</a>
         <a href="#lips">Lips</a>
         <a href="#hands">Hands</a>
-        <a href="about.html">About</a>
+        <a href="#about">About</a>
         <button class="theme-toggle" id="theme-toggle" type="button"></button>
-        <button class="cart-btn" id="open-cart">Cart <span class="cart-count" id="cart-count">0</span></button>
+        <button class="cart-btn" id="open-cart" type="button" aria-label="Open shopping cart">Cart <span class="cart-count" id="cart-count">0</span></button>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">small batches · big soft-lip energy</div>
-      <h1>Plain things,<br />made well.</h1>
-      <p>Translation: balms, oils, and salves that make your lips and hands stupidly happy — no weird ingredients, no labels, no fuss. Just the good stuff, made by hand in Washington. ✨</p>
+  <section class="hero editorial-section bg-pastel-blush" data-testid="hero-section" data-od-id="hero-section">
+    <div class="wrap editorial-container hero-split">
+      <div class="hero-copy">
+        <div class="editorial-eyebrow" data-od-id="hero-eyebrow">small batches · big soft-lip energy</div>
+        <h1 class="editorial-display font-editorial-serif" data-od-id="hero-heading">Plain things,<br />made well.</h1>
+        <p class="editorial-lead font-modern-sans" data-od-id="hero-lead">Translation: balms, oils, and salves that make your lips and hands stupidly happy — no weird ingredients, no labels, no fuss. Just the good stuff, made by hand in Washington. ✨</p>
+      </div>
     </div>
   </section>
 
   <main>
-    <section class="section" id="glow-sets">
-      <div class="wrap">
+    <section class="editorial-section bg-pastel-cream" id="glow-sets" data-od-id="section-glow-sets">
+      <div class="wrap editorial-container">
         <div class="section-head">
-          <h2>Glow Sets</h2>
-          <p>Curated routine bundles of our favorite complementary lip and hand care essentials.</p>
+          <h2 class="editorial-h2 font-editorial-serif">Glow Sets</h2>
+          <p class="editorial-lead">Curated routine bundles of our favorite complementary lip and hand care essentials.</p>
         </div>
-        <div class="grid" id="grid-glow-sets"></div>
+        <div class="grid" id="grid-glow-sets" data-od-id="catalog-grid"></div>
       </div>
     </section>
 
-    <section class="section" id="lips" style="padding-top:0;">
-      <div class="wrap">
+    <section class="editorial-section bg-pastel-cream" id="lips" style="padding-top:0;" data-od-id="section-lips">
+      <div class="wrap editorial-container">
         <div class="section-head">
-          <h2>For your lips</h2>
-          <p>Balms for every season, plus a lip oil that nails the glossy-not-sticky thing.</p>
+          <h2 class="editorial-h2 font-editorial-serif">For your lips</h2>
+          <p class="editorial-lead">Balms for every season, plus a lip oil that nails the glossy-not-sticky thing.</p>
         </div>
         <div class="grid" id="grid-lips"></div>
       </div>
     </section>
 
-    <section class="section" id="hands" style="padding-top:0;">
-      <div class="wrap">
+    <section class="editorial-section bg-pastel-cream" id="hands" style="padding-top:0;" data-od-id="section-hands">
+      <div class="wrap editorial-container">
         <div class="section-head">
-          <h2>For your hands</h2>
-          <p>Clean, soft, and not even a little bit greasy.</p>
+          <h2 class="editorial-h2 font-editorial-serif">For your hands</h2>
+          <p class="editorial-lead">Clean, soft, and not even a little bit greasy.</p>
         </div>
         <div class="grid" id="grid-hands"></div>
       </div>
     </section>
 
-    <section class="section" id="about" style="background:var(--cream-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
-      <div class="wrap">
+    <section class="editorial-section bg-pastel-sand" id="about" style="border-top:1px solid var(--line); border-bottom:1px solid var(--line);" data-od-id="brand-values-section">
+      <div class="wrap editorial-container">
         <div class="section-head">
-          <h2>Just the two of us</h2>
-          <p>We're two friends who met in college and started cooking up these formulas right in our college apartment bedroom in Washington. We were tired of dry lips and greasy hands and couldn't find anything clean and simple that actually worked. So we made it ourselves. Still small-batch, still bedroom-born, and still totally obsessed with quality.</p>
+          <h2 class="editorial-h2 font-editorial-serif">Just the two of us</h2>
+          <p class="editorial-lead">We're two friends who met in college and started cooking up these formulas right in our college apartment bedroom in Washington. We were tired of dry lips and greasy hands and couldn't find anything clean and simple that actually worked. So we made it ourselves. Still small-batch, still bedroom-born, and still totally obsessed with quality.</p>
         </div>
         <div class="values">
-          <div class="value">
-            <h3>Made in tiny batches</h3>
-            <p>Mixed and poured by hand in small runs right in our Washington workspace, so what shows up in your mailbox is always fresh.</p>
+          <div class="value editorial-card" data-od-id="value-tiny-batches">
+            <h3 class="editorial-h3">Made in tiny batches</h3>
+            <p class="editorial-body">Mixed and poured by hand in small runs right in our Washington workspace, so what shows up in your mailbox is always fresh.</p>
           </div>
-          <div class="value">
-            <h3>Nothing weird inside</h3>
-            <p>We use 100% real ingredients like plant-derived oils, rich shea butters, and organic waxes. Zero synthetic fillers, zero artificial fragrances, and absolutely no sketchy chemicals.</p>
+          <div class="value editorial-card" data-od-id="value-nothing-weird">
+            <h3 class="editorial-h3">Nothing weird inside</h3>
+            <p class="editorial-body">We use 100% real ingredients like plant-derived oils, rich shea butters, and organic waxes. Zero synthetic fillers, zero artificial fragrances, and absolutely no sketchy chemicals.</p>
           </div>
-          <div class="value">
-            <h3>Tested on real life</h3>
-            <p>A winter balm that won't quit in the cold and a summer one that won't melt in your pocket. Perfected through real Washington seasons on our friends, never on animals.</p>
+          <div class="value editorial-card" data-od-id="value-tested-real">
+            <h3 class="editorial-h3">Tested on real life</h3>
+            <p class="editorial-body">A winter balm that won't quit in the cold and a summer one that won't melt in your pocket. Perfected through real Washington seasons on our friends, never on animals.</p>
           </div>
         </div>
-        <p style="margin-top:28px;"><a href="about.html">Read our story →</a></p>
+        <p style="margin-top:28px;"><a href="about.html" class="font-modern-sans">Read our story →</a></p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
+  <footer class="site-footer" data-od-id="site-footer">
+    <div class="wrap editorial-container">
       <span>© Burner Mason Inc.</span>
       <span class="footer-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
       <span>Made with 🌲🌲🌲 in Cascadia</span>
