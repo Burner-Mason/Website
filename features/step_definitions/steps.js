@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \*\"The Daily Glow Kit\"\*$/, function () {
+When(/^I query the catalog for \*\\"The Daily Glow Kit\\"\*$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -86,18 +86,36 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \*\"([^\\*\\\"]+)\"\* section$/, function (groupName) {
+When(/^I view the curated \*\s*\\\"([^\\\*\\\"\s]+[^\\\*\\\"]*)\\\"\\s*\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \*\"([^\\*\\\"]+)\"\* and add it to my cart$/, function (name) {
+// Support more generic regex matching for group name to be safe
+When(/^I view the curated \*\\\"([^\\\*\\\"]+)\\\"\* section$/, function (groupName) {
+  const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
+  assert.ok(groupExists, `Group ${groupName} not found in catalog`);
+});
+
+When(/^I select \*\s*\\\"([^\\\*\\\"\s]+[^\\\*\\\"]*)\\\"\\s*\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \*\"([^\\*\\\"]+)\"\* with the correct bundle price$/, function (name) {
+When(/^I select \*\\\"([^\\\*\\\"]+)\\\"\* and add it to my cart$/, function (name) {
+  const p = global.window.BM_CATALOG.find(p => p.name === name);
+  assert.ok(p, `Could not find product ${name}`);
+  this.cart = [{ ...p, qty: 1 }];
+});
+
+Then(/^my cart contains \*\s*\\\"([^\\\*\\\"\s]+[^\\\*\\\"]*)\\\"\\s*\* with the correct bundle price$/, function (name) {
+  const item = this.cart.find(it => it.name === name);
+  assert.ok(item, `Item ${name} not found in cart`);
+  assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
+});
+
+Then(/^my cart contains \*\\\"([^\\\*\\\"]+)\\\"\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -128,7 +146,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \*\"Pastel aesthetic and visual refresh\"\* and \*\"Curated Glow Sets bundles\"\* must pass completely$/, function () {
+Then(/^the tests for \*\s*\\\"([^\\\*\\\"\s]+[^\\\*\\\"]*)\\\"\\s*\* and \*\s*\\\"([^\\\*\\\"\s]+[^\\\*\\\"]*)\\\"\\s*\* must pass completely$/, function (test1, test2) {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -141,8 +159,28 @@ Then(/^the tests for \*\"Pastel aesthetic and visual refresh\"\* and \*\"Curated
   loadCatalog();
   const catalog = global.window.BM_CATALOG;
   const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
-  assert.ok(bundle, 'Could not find \"The Daily Glow Kit\" bundle in catalog');
-  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be \"Glow Sets\"');
+  assert.ok(bundle, 'Could not find "The Daily Glow Kit" bundle in catalog');
+  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be "Glow Sets"');
+  assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
+  assert.ok(Array.isArray(bundle.constituents) && bundle.constituents.length > 0, 'Bundle must list constituent products');
+  assert.ok(bundle.priceId && bundle.priceId.startsWith('price_'), 'Bundle must have a valid Stripe price ID starting with price_');
+});
+
+Then(/^the tests for \*\\\"([^\\\*\\\"]+)\\\"\* and \*\\\"([^\\\*\\\"]+)\\\"\* must pass completely$/, function (test1, test2) {
+  // 1. Double check pastel aesthetic rebrand parameters
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
+  const css = fs.readFileSync(cssPath, 'utf8');
+  assert.ok(css.includes('--cream'), 'CSS must include cream background variable');
+  assert.ok(css.includes('--rose-gold') || css.includes('--terracotta'), 'CSS must include rose gold / terracotta variable');
+
+  // 2. Double check curated Glow Sets bundles parameters
+  const catalogPath = path.join(__dirname, '../../docs/js/catalog.js');
+  loadCatalog();
+  const catalog = global.window.BM_CATALOG;
+  const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
+  assert.ok(bundle, 'Could not find "The Daily Glow Kit" bundle in catalog');
+  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be "Glow Sets"');
   assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
   assert.ok(Array.isArray(bundle.constituents) && bundle.constituents.length > 0, 'Bundle must list constituent products');
   assert.ok(bundle.priceId && bundle.priceId.startsWith('price_'), 'Bundle must have a valid Stripe price ID starting with price_');
@@ -309,4 +347,32 @@ Then('the copy avoids overly stiff or formal language', function () {
     assert.ok(!this.indexContent.toLowerCase().includes(phrase), `index.html should not contain clinical/formal phrase: ${phrase}`);
     assert.ok(!this.aboutContent.toLowerCase().includes(phrase), `about.html should not contain clinical/formal phrase: ${phrase}`);
   }
+});
+
+
+// --- New Steps for Verified Customer Reviews and Rating Summary (Issue #104) ---
+Given('I navigate to a product detail page', function () {
+  const productPath = path.join(__dirname, '../../docs/product.html');
+  assert.ok(fs.existsSync(productPath), 'product.html must exist');
+});
+
+When('I view the product information section', function () {
+  this.productHtml = fs.readFileSync(path.join(__dirname, '../../docs/product.html'), 'utf8');
+  assert.ok(this.productHtml.includes('product-grid'), 'product.html must contain product-grid');
+});
+
+Then('I see authentic customer reviews, star ratings, and review summaries', function () {
+  assert.ok(this.productHtml.includes('data-testid="product-reviews"'), 'Must contain product-reviews testid');
+  assert.ok(this.productHtml.includes('data-testid="rating-summary"'), 'Must contain rating-summary testid');
+  assert.ok(this.productHtml.includes('★★★★★'), 'Must render star ratings');
+  assert.ok(this.productHtml.includes('4.9'), 'Must render overall rating score');
+  assert.ok(this.productHtml.includes('64 verified reviews'), 'Must render review count');
+});
+
+Then('product review cards with reviewer names, star rating icons, and comment text are rendered within the review section.', function () {
+  assert.ok(this.productHtml.includes('Hannah K.'), 'Must render Hannah K. review');
+  assert.ok(this.productHtml.includes('Chloe R.'), 'Must render Chloe R. review');
+  assert.ok(this.productHtml.includes('Elena V.'), 'Must render Elena V. review');
+  assert.ok(this.productHtml.includes('Zero pocket melt on summer hikes'), 'Must render Hannah comment');
+  assert.ok(this.productHtml.includes('Cushiony hydration without sticky gloss'), 'Must render Chloe comment');
 });
