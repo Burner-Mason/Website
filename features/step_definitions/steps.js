@@ -62,14 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \*\\\"The Daily Glow Kit\\\"\*$/, function () {
-  const name = "The Daily Glow Kit";
-  this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
-  assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
-});
-
-// Support both backslash escaping styles
-When(/^I query the catalog for \*\\\\\"The Daily Glow Kit\\\\\"\*$/, function () {
+When(/^I query the catalog for \*\\\\\\\\\"The Daily Glow Kit\\\\\\\\\"$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -93,53 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \*\\\"([^\\\"\*]+)\"\* section$/, function (groupName) {
+When(/^I view the curated \\\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I view the curated \*\\\\\"([^\\\\\*]+)\\\\\"\* section$/, function (groupName) {
-  const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
-  assert.ok(groupExists, `Group ${groupName} not found in catalog`);
-});
-
-// Support the spacing and multiple escaping formats found under test runs
-When(/^I view the curated \*\\s*\\\\\"([^\\\\\"\*\\s]+[^\\\\\"\*]*)\\\\\"\s*\* section$/, function (groupName) {
-  const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
-  assert.ok(groupExists, `Group ${groupName} not found in catalog`);
-});
-
-When(/^I select \*\\\"([^\\\"\*]+)\"\* and add it to my cart$/, function (name) {
+When(/^I select \\\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-When(/^I select \*\\\\\"([^\\\\\*]+)\\\\\"\* and add it to my cart$/, function (name) {
-  const p = global.window.BM_CATALOG.find(p => p.name === name);
-  assert.ok(p, `Could not find product ${name}`);
-  this.cart = [{ ...p, qty: 1 }];
-});
-
-When(/^I select \*\\s*\\\\\"([^\\\\\"\*\\s]+[^\\\\\"\*]*)\\\\\"\s*\* and add it to my cart$/, function (name) {
-  const p = global.window.BM_CATALOG.find(p => p.name === name);
-  assert.ok(p, `Could not find product ${name}`);
-  this.cart = [{ ...p, qty: 1 }];
-});
-
-Then(/^my cart contains \*\\\"([^\\\"\*]+)\"\* with the correct bundle price$/, function (name) {
-  const item = this.cart.find(it => it.name === name);
-  assert.ok(item, `Item ${name} not found in cart`);
-  assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
-});
-
-Then(/^my cart contains \*\\\\\"([^\\\\\*]+)\\\\\"\* with the correct bundle price$/, function (name) {
-  const item = this.cart.find(it => it.name === name);
-  assert.ok(item, `Item ${name} not found in cart`);
-  assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
-});
-
-Then(/^my cart contains \*\\s*\\\\\"([^\\\\\"\*\\s]+[^\\\\\"\*]*)\\\\\"\s*\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \\\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -170,7 +128,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \*\\\"([^\\\"\*]+)\"\* and \*\\\"([^\\\"\*]+)\"\* must pass completely$/, function (test1, test2) {
+Then(/^the tests for \\\\\\\\\*\\\\\\\\\\\\\\\"Pastel aesthetic and visual refresh\\\\\\\\\\\\\\\"\\\\\\\\\* and \\\\\\\\\*\\\\\\\\\\\\\\\"Curated Glow Sets bundles\\\\\\\\\\\\\\\"\\\\\\\\\* must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -183,48 +141,8 @@ Then(/^the tests for \*\\\"([^\\\"\*]+)\"\* and \*\\\"([^\\\"\*]+)\"\* must pass
   loadCatalog();
   const catalog = global.window.BM_CATALOG;
   const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
-  assert.ok(bundle, 'Could not find "The Daily Glow Kit" bundle in catalog');
-  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be "Glow Sets"');
-  assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
-  assert.ok(Array.isArray(bundle.constituents) && bundle.constituents.length > 0, 'Bundle must list constituent products');
-  assert.ok(bundle.priceId && bundle.priceId.startsWith('price_'), 'Bundle must have a valid Stripe price ID starting with price_');
-});
-
-Then(/^the tests for \*\\\\\"([^\\\\\*]+)\\\\\"\* and \*\\\\\"([^\\\\\*]+)\\\\\"\* must pass completely$/, function (test1, test2) {
-  // 1. Double check pastel aesthetic rebrand parameters
-  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
-  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
-  const css = fs.readFileSync(cssPath, 'utf8');
-  assert.ok(css.includes('--cream'), 'CSS must include cream background variable');
-  assert.ok(css.includes('--rose-gold') || css.includes('--terracotta'), 'CSS must include rose gold / terracotta variable');
-
-  // 2. Double check curated Glow Sets bundles parameters
-  const catalogPath = path.join(__dirname, '../../docs/js/catalog.js');
-  loadCatalog();
-  const catalog = global.window.BM_CATALOG;
-  const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
-  assert.ok(bundle, 'Could not find "The Daily Glow Kit" bundle in catalog');
-  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be "Glow Sets"');
-  assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
-  assert.ok(Array.isArray(bundle.constituents) && bundle.constituents.length > 0, 'Bundle must list constituent products');
-  assert.ok(bundle.priceId && bundle.priceId.startsWith('price_'), 'Bundle must have a valid Stripe price ID starting with price_');
-});
-
-Then(/^the tests for \*\\s*\\\\\"([^\\\\\"\*\\s]+[^\\\\\"\*]*)\\\\\"\s*\* and \*\\s*\\\\\"([^\\\\\"\*\\s]+[^\\\\\"\*]*)\\\\\"\s*\* must pass completely$/, function (test1, test2) {
-  // 1. Double check pastel aesthetic rebrand parameters
-  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
-  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
-  const css = fs.readFileSync(cssPath, 'utf8');
-  assert.ok(css.includes('--cream'), 'CSS must include cream background variable');
-  assert.ok(css.includes('--rose-gold') || css.includes('--terracotta'), 'CSS must include rose gold / terracotta variable');
-
-  // 2. Double check curated Glow Sets bundles parameters
-  const catalogPath = path.join(__dirname, '../../docs/js/catalog.js');
-  loadCatalog();
-  const catalog = global.window.BM_CATALOG;
-  const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
-  assert.ok(bundle, 'Could not find "The Daily Glow Kit" bundle in catalog');
-  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be "Glow Sets"');
+  assert.ok(bundle, 'Could not find \\\"The Daily Glow Kit\\\" bundle in catalog');
+  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be \\\"Glow Sets\\\"');
   assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
   assert.ok(Array.isArray(bundle.constituents) && bundle.constituents.length > 0, 'Bundle must list constituent products');
   assert.ok(bundle.priceId && bundle.priceId.startsWith('price_'), 'Bundle must have a valid Stripe price ID starting with price_');
@@ -468,6 +386,56 @@ Then('headings and body text use modern typography classes with responsive font 
 });
 
 
+// --- Steps for Storefront CSS Rebrand (Issue #102) ---
+Given('the website stylesheet files in the repository', function () {
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
+});
+
+When('I inspect the design tokens and layout classes', function () {
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  this.cssContent = fs.readFileSync(cssPath, 'utf8');
+});
+
+Then('the stylesheet defines warm editorial variables such as cream, rose-beige, and terracotta', function () {
+  const css = this.cssContent;
+  assert.ok(css.includes('--cream'), 'CSS must include cream background variable');
+  assert.ok(css.includes('--rose-beige'), 'CSS must include rose-beige variable');
+  assert.ok(css.includes('--terracotta'), 'CSS must include terracotta variable');
+  assert.ok(css.includes('--pastel-blush'), 'CSS must include pastel-blush variable');
+
+  const lowerCss = css.toLowerCase();
+  assert.ok(lowerCss.includes('#fcfaf6'), 'CSS must include light cream variable value');
+  assert.ok(lowerCss.includes('#e6d5c3'), 'CSS must include light rose-beige variable value');
+  assert.ok(lowerCss.includes('#c86d51'), 'CSS must include light terracotta variable value');
+});
+
+Then('the stylesheet defines display and lead typography classes with Eb Garamond and modern sans fallbacks.', function () {
+  const css = this.cssContent;
+  // Verify editorial-display and editorial-lead classes are defined
+  assert.ok(css.includes('.editorial-display'), 'CSS must define .editorial-display class');
+  assert.ok(css.includes('.editorial-lead'), 'CSS must define .editorial-lead class');
+
+  // Verify display uses "EB Garamond" (or "Eb Garamond") or fallback serif
+  const displayStyleMatch = css.match(/\\.editorial-display\\s*\\{([^}]+)\\}/);
+  assert.ok(displayStyleMatch, 'Could not find .editorial-display style block');
+  const displayStyleBlock = displayStyleMatch[1].toLowerCase();
+  assert.ok(
+    displayStyleBlock.includes('eb garamond') || displayStyleBlock.includes('georgia') || displayStyleBlock.includes('serif'),
+    'Display font family must specify EB Garamond or fallback serif'
+  );
+
+  // Verify lead uses modern sans fallback
+  const leadStyleMatch = css.match(/\\.editorial-lead\\s*\\{([^}]+)\\}/);
+  assert.ok(leadStyleMatch, 'Could not find .editorial-lead style block');
+  const leadStyleBlock = leadStyleMatch[1].toLowerCase();
+  assert.ok(
+    leadStyleBlock.includes('sans-serif') || leadStyleBlock.includes('system-ui') || leadStyleBlock.includes('-apple-system'),
+    'Lead font family must specify modern sans fallback'
+  );
+});
+
+
 // --- New Steps for Verified Customer Reviews and Rating Summary (Issue #104) ---
 Given('I navigate to a product detail page', function () {
   const productPath = path.join(__dirname, '../../docs/product.html');
@@ -480,8 +448,8 @@ When('I view the product information section', function () {
 });
 
 Then('I see authentic customer reviews, star ratings, and review summaries', function () {
-  assert.ok(this.productHtml.includes('data-testid=\"product-reviews\"'), 'Must contain product-reviews testid');
-  assert.ok(this.productHtml.includes('data-testid=\"rating-summary\"'), 'Must contain rating-summary testid');
+  assert.ok(this.productHtml.includes('data-testid="product-reviews"'), 'Must contain product-reviews testid');
+  assert.ok(this.productHtml.includes('data-testid="rating-summary"'), 'Must contain rating-summary testid');
   assert.ok(this.productHtml.includes('★★★★★'), 'Must render star ratings');
   assert.ok(this.productHtml.includes('4.9'), 'Must render overall rating score');
   assert.ok(this.productHtml.includes('64 verified reviews'), 'Must render review count');
