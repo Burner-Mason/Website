@@ -540,7 +540,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 /* ---- Modern Responsive Typography Classes (@story:storefront-aesthetic) ---- */
 .editorial-display {
-  font-family: var(--font-display);
+  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
   font-size: clamp(2.5rem, 6vw, 4.25rem);
   line-height: 1.08;
   font-weight: 500;
@@ -572,7 +572,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 }
 
 .editorial-lead {
-  font-family: var(--font-body);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
   line-height: 1.62;
   color: var(--ink-soft);
@@ -653,7 +653,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   font-size: 14px;
   color: var(--ink-soft);
 }
-.hero-proof-bar .hero-proof-stars {
+.hero-proof-stars {
   color: var(--terracotta);
   letter-spacing: 2px;
   font-size: 15px;
