@@ -13,11 +13,7 @@
   --clay: var(--terracotta);
   --clay-deep: var(--rose-gold-deep);
   --pastel-peach: #DF7E64; /* secondary accent */
-  --pastel-peach-soft: #F9EBE6;
   --pastel-sage: #7DA993;  /* success/natural highlight */
-  --pastel-sage-soft: #E6EFEA;
-  --pastel-sage-deep: #3D6B56;
-  --pastel-blush: #F5E6E2;
   --line: #E8D8C8;        /* borders */
   --ok: var(--pastel-sage); /* success */
   --ok-bg: #E6EFEA;
@@ -28,6 +24,10 @@
   --err-line: #F1CCD0;
   --max: 1080px;
   --radius: 0px;          /* square, modern editorial borders */
+  --pastel-peach-soft: #F9EBE6;
+  --pastel-sage-soft: #E6EFEA;
+  --pastel-sage-deep: #3D6B56;
+  --pastel-blush: #F5E6E2;
   --font-display: "EB Garamond", Georgia, "Times New Roman", serif;
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
@@ -52,11 +52,7 @@
     --clay: var(--terracotta);
     --clay-deep: var(--rose-gold-deep);
     --pastel-peach: #EAA08C;
-    --pastel-peach-soft: #3D2924;
     --pastel-sage: #96BDAC;
-    --pastel-sage-soft: #1B3126;
-    --pastel-sage-deep: #96BDAC;
-    --pastel-blush: #3D221E;
     --line: #423830;
     --ok: var(--pastel-sage);
     --surface: #27221E;
@@ -65,8 +61,6 @@
     --err-text: #F3B3B7;
     --err-line: #632B30;
     --ok-bg: #1B3126;
-    --font-display: "EB Garamond", Georgia, "Times New Roman", serif;
-    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   }
 }
 :root[data-theme="dark"] {
@@ -82,11 +76,7 @@
   --clay: var(--terracotta);
   --clay-deep: var(--rose-gold-deep);
   --pastel-peach: #EAA08C;
-  --pastel-peach-soft: #3D2924;
   --pastel-sage: #96BDAC;
-  --pastel-sage-soft: #1B3126;
-  --pastel-sage-deep: #96BDAC;
-  --pastel-blush: #3D221E;
   --line: #423830;
   --ok: var(--pastel-sage);
   --surface: #27221E;
@@ -95,8 +85,6 @@
   --err-text: #F3B3B7;
   --err-line: #632B30;
   --ok-bg: #1B3126;
-  --font-display: "EB Garamond", Georgia, "Times New Roman", serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 /* Explicit light choice overrides a dark system preference. The light tokens
    already live in :root; we only need to pin the native color-scheme. */
@@ -121,7 +109,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, .serif, .font-editorial-serif {
+h1, h2, h3, .serif {
   font-family: "EB Garamond", Georgia, "Times New Roman", serif;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -159,7 +147,7 @@ a:hover { color: var(--clay-deep); }
 .nav a:hover { color: var(--ink); }
 .cart-btn {
   background: none; border: none; cursor: pointer;
-  font: inherit; font-size: 14px; letter-spacing: 0.06em; color: var(--ink-soft);
+  font: inherit; font-size: 14px; letter-spacing: 0.04em; color: var(--ink-soft);
   display: inline-flex; align-items: center; gap: 6px;
 }
 .cart-btn:hover { color: var(--ink); }
@@ -597,7 +585,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   line-height: 1.65;
 }
 
-.editorial-eyebrow {
+.editorial-eyebrow, .eyebrow {
   font-family: var(--font-body);
   text-transform: uppercase;
   letter-spacing: 0.22em;
@@ -606,3 +594,17 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   font-weight: 500;
   margin-bottom: 14px;
 }
+
+/* ---- Modernized Editorial Hero (@testid:hero-section) ---- */
+.hero.editorial-section {
+  padding: 72px 0 64px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--cream) 0%, var(--pastel-blush) 55%, var(--cream-2) 100%);
+}
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+.hero-copy { text-align: left; }\n.hero-badges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  margin-bottom: 24px;\n}\n.pastel-tag {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 5px 12px;\n  font-size: 12px;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  border: 1px solid var(--line);\n  background: var(--cream);\n  color: var(--ink-soft);\n}\n.pastel-tag.peach {\n  background: var(--pastel-peach-soft);\n  border-color: var(--pastel-peach);\n  color: var(--clay-deep);\n}\n.pastel-tag.sage {\n  background: var(--pastel-sage-soft);\n  border-color: var(--pastel-sage);\n  color: var(--pastel-sage-deep);\n}\n.hero-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 14px;\n  margin-top: 28px;\n}\n.hero-proof-bar {\n  margin-top: 32px;\n  padding-top: 20px;\n  border-top: 1px solid var(--line);\n  display: flex;\n  align-items: center;\n  gap: 18px;\n  flex-wrap: wrap;\n  font-size: 14px;\n  color: var(--ink-soft);\n}\n.hero-proof-stars {\n  color: var(--terracotta);\n  letter-spacing: 2px;\n  font-size: 15px;\n}\n.hero-lookbook-card {\n  background: var(--cream);\n  border: 1px solid var(--line);\n  padding: 20px;\n  box-shadow: 0 8px 28px rgba(43, 40, 37, 0.05);\n}\n.hero-lookbook-media {\n  position: relative;\n  aspect-ratio: 1 / 1;\n  background: var(--cream-2);\n  border: 1px solid var(--line);\n  overflow: hidden;\n}\n.hero-lookbook-media img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  display: block;\n}\n.scale-chip {\n  position: absolute;\n  bottom: 14px;\n  left: 14px;\n  background: rgba(252, 250, 246, 0.94);\n  border: 1px solid var(--terracotta);\n  padding: 6px 12px;\n  font-size: 12px;\n  letter-spacing: 0.06em;\n  color: var(--ink);\n  text-transform: uppercase;\n}\n.hero-lookbook-caption {\n  display: flex;\n  justify-content: space-between;\n  align-items: baseline;\n  padding-top: 14px;\n  font-size: 14px;\n  color: var(--ink-soft);\n}\n.hero-lookbook-caption strong {\n  font-family: var(--font-display);\n  font-size: 19px;\n  color: var(--ink);\n  font-weight: 500;\n}\n\n@media (max-width: 860px) {\n  .hero-split, .product-grid, .rating-summary-banner, .reviews-grid-3 {\n    grid-template-columns: 1fr;\n  }\n}
