@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \*\\\\\"The Daily Glow Kit\\\\\"$/, function () {
+When(/^I query the catalog for \\*\\\\\\\\\"The Daily Glow Kit\\\\\\\\\"$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -75,9 +75,9 @@ When('I query the catalog for {string}', function (name) {
 
 Then('I should see the bundle price, constituent items list, and correct Stripe price IDs', function () {
   const p = this.queryResult;
-  assert.ok(p.price > 0, "Price should be greater than 0\");
-  assert.ok(Array.isArray(p.constituents) && p.constituents.length > 0, "Should have constituents\");
-  assert.ok(p.priceId && p.priceId.startsWith(\"price_\"), "Should have correct Stripe price ID\");
+  assert.ok(p.price > 0, "Price should be greater than 0");
+  assert.ok(Array.isArray(p.constituents) && p.constituents.length > 0, "Should have constituents");
+  assert.ok(p.priceId && p.priceId.startsWith("price_"), "Should have correct Stripe price ID");
 });
 
 // --- New Steps for Glow Sets Story ---
@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \\\\*\\\\\\\\\\\"([^\\\\*\\\\\\\\\\\"]+)\\\\\\\\\\\"\\\\* section$/, function (groupName) {
+When(/^I view the curated \\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \\\\*\\\\\\\\\\\"([^\\\\*\\\\\\\\\\\"]+)\\\\\\\\\\\"\\\\* and add it to my cart$/, function (name) {
+When(/^I select \\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \\\\*\\\\\\\\\\\"([^\\\\*\\\\\\\\\\\"]+)\\\\\\\\\\\"\\\\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -128,7 +128,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \\\\*\\\\\\\\\\\"Pastel aesthetic and visual refresh\\\\\\\\\\\"\\\\* and \\\\*\\\\\\\\\\\"Curated Glow Sets bundles\\\\\\\\\\\"\\\\* must pass completely$/, function () {
+Then(/^the tests for \\\\\\\\*\\\\\\\\\\\\\\\"Pastel aesthetic and visual refresh\\\\\\\\\\\\\\\"\\\\\\\\* and \\\\\\\\*\\\\\\\\\\\\\\\"Curated Glow Sets bundles\\\\\\\\\\\\\\\"\\\\\\\\* must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
