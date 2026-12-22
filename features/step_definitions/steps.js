@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \*\"The Daily Glow Kit\"\*$/, function () {
+When(/^I query the catalog for \\*\\\"The Daily Glow Kit\\\"\\*$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \*\"([^\\*\\\"]+)\"\* section$/, function (groupName) {
+When(/^I view the curated \\*\\\"([^\\\\*\\\\\\\"]+)\\\"\\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \*\"([^\\*\\\"]+)\"\* and add it to my cart$/, function (name) {
+When(/^I select \\*\\\"([^\\\\*\\\\\\\"]+)\\\"\\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \*\"([^\\*\\\"]+)\"\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \\*\\\"([^\\\\*\\\\\\\"]+)\\\"\\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -128,7 +128,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \*\"Pastel aesthetic and visual refresh\"\* and \*\"Curated Glow Sets bundles\"\* must pass completely$/, function () {
+Then(/^the tests for \\*\\\"Pastel aesthetic and visual refresh\\\"\\* and \\*\\\"Curated Glow Sets bundles\\\"\\* must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -141,8 +141,8 @@ Then(/^the tests for \*\"Pastel aesthetic and visual refresh\"\* and \*\"Curated
   loadCatalog();
   const catalog = global.window.BM_CATALOG;
   const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
-  assert.ok(bundle, 'Could not find \"The Daily Glow Kit\" bundle in catalog');
-  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be \"Glow Sets\"');
+  assert.ok(bundle, 'Could not find "The Daily Glow Kit" bundle in catalog');
+  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be "Glow Sets"');
   assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
   assert.ok(Array.isArray(bundle.constituents) && bundle.constituents.length > 0, 'Bundle must list constituent products');
   assert.ok(bundle.priceId && bundle.priceId.startsWith('price_'), 'Bundle must have a valid Stripe price ID starting with price_');
@@ -309,4 +309,66 @@ Then('the copy avoids overly stiff or formal language', function () {
     assert.ok(!this.indexContent.toLowerCase().includes(phrase), `index.html should not contain clinical/formal phrase: ${phrase}`);
     assert.ok(!this.aboutContent.toLowerCase().includes(phrase), `about.html should not contain clinical/formal phrase: ${phrase}`);
   }
+});
+
+
+// --- New Steps for Gen-Z Editorial Aesthetic Theme (Issue #91) ---
+Given('I visit the Burner-Mason storefront homepage and secondary pages', function () {
+  const indexPath = path.join(__dirname, '../../docs/index.html');
+  const aboutPath = path.join(__dirname, '../../docs/about.html');
+  const productPath = path.join(__dirname, '../../docs/product.html');
+  assert.ok(fs.existsSync(indexPath), 'index.html must exist');
+  assert.ok(fs.existsSync(aboutPath), 'about.html must exist');
+  assert.ok(fs.existsSync(productPath), 'product.html must exist');
+});
+
+When('the pages load', function () {
+  assert.ok(true);
+});
+
+Then('I see a warm editorial design with soft cream and rose-neutral backgrounds and chic terracotta accents', function () {
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
+  const css = fs.readFileSync(cssPath, 'utf8');
+
+  // Verify that warm cream, rose-neutral, and terracotta CSS variables are defined
+  assert.ok(css.includes('--cream'), 'CSS must include cream background variable');
+  assert.ok(css.includes('--rose-neutral') || css.includes('--rose-beige'), 'CSS must include rose-neutral variable');
+  assert.ok(css.includes('--terracotta'), 'CSS must include terracotta variable');
+
+  const lowerCss = css.toLowerCase();
+  assert.ok(lowerCss.includes('#fcfaf6'), 'CSS must include light cream variable value');
+  assert.ok(lowerCss.includes('#1c1a17'), 'CSS must include dark cream variable value');
+  assert.ok(lowerCss.includes('#e6d5c3'), 'CSS must include light rose-neutral/beige variable value');
+  assert.ok(lowerCss.includes('#3d3732'), 'CSS must include dark rose-neutral/beige variable value');
+  assert.ok(lowerCss.includes('#c86d51'), 'CSS must include light terracotta variable value');
+  assert.ok(lowerCss.includes('#d4838a'), 'CSS must include dark terracotta variable value');
+});
+
+Then('the dark mode toggle and responsive navigation function smoothly across all viewports', function () {
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  const indexPath = path.join(__dirname, '../../docs/index.html');
+  const aboutPath = path.join(__dirname, '../../docs/about.html');
+  const productPath = path.join(__dirname, '../../docs/product.html');
+
+  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
+  assert.ok(fs.existsSync(indexPath), 'index.html must exist');
+  assert.ok(fs.existsSync(aboutPath), 'about.html must exist');
+  assert.ok(fs.existsSync(productPath), 'product.html must exist');
+
+  const css = fs.readFileSync(cssPath, 'utf8');
+  assert.ok(css.includes('@media'), 'CSS must define responsive media queries');
+
+  // Verify theme toggles and nav sections on all pages
+  [indexPath, aboutPath, productPath].forEach((filePath) => {
+    const html = fs.readFileSync(filePath, 'utf8');
+    assert.ok(
+      html.includes('id="theme-toggle"') || html.includes('class="theme-toggle"') || html.includes('data-testid="theme-toggle"'),
+      `${path.basename(filePath)} must contain a theme toggle element`
+    );
+    assert.ok(
+      html.includes("<nav") || html.includes('class="nav"'),
+      `${path.basename(filePath)} must contain a navigation element`
+    );
+  });
 });
