@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \*\\\"The Daily Glow Kit\\\"\*$/, function () {
+When(/^I query the catalog for \*\\\\"The Daily Glow Kit\\\\"$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \\\*\\\"([^\\\*\\\"]+)\\\\\"\\\* section$/, function (groupName) {
+When(/^I view the curated \\\\*\\\\\\\"([^\\\\*\\\\\\\"]+)\\\\\\\"\\\\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \\\*\\\"([^\\\*\\\"]+)\\\\\"\\\* and add it to my cart$/, function (name) {
+When(/^I select \\\\*\\\\\\\"([^\\\\*\\\\\\\"]+)\\\\\\\"\\\\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \\\*\\\"([^\\\*\\\"]+)\\\\\"\\\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \\\\*\\\\\\\"([^\\\\*\\\\\\\"]+)\\\\\\\"\\\\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -128,7 +128,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \\\\*\\\\\"Pastel aesthetic and visual refresh\\\\\"\\\\\* and \\\\*\\\\\"Curated Glow Sets bundles\\\\\"\\\\\* must pass completely$/, function () {
+Then(/^the tests for \\\\*\\\\\\\"Pastel aesthetic and visual refresh\\\\\\\"\\\\* and \\\\*\\\\\\\"Curated Glow Sets bundles\\\\\\\"\\\\* must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -336,6 +336,55 @@ Then('files for studio balm, in-hand balm, texture balm, and pocket balm are pre
   assert.ok(hasTexture, 'Texture balm SVG must be present in the assets folder');
   assert.ok(hasPocket, 'Pocket balm SVG must be present in the assets folder');
 });
+
+
+// --- Steps for Storefront Homepage Aesthetic (Issue #103) ---
+Given('I open the Burner Mason storefront homepage', function () {
+  const indexPath = path.join(__dirname, '../../docs/index.html');
+  assert.ok(fs.existsSync(indexPath), 'index.html must exist');
+});
+
+When('the page loads with the modernized theme and typography', function () {
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
+  const css = fs.readFileSync(cssPath, 'utf8');
+  assert.ok(css.includes('--font-display'), 'CSS must define font-display variable');
+  assert.ok(css.includes('--font-body'), 'CSS must define font-body variable');
+});
+
+Then('the page background uses pastel color classes and primary containers have editorial styling classes', function () {
+  const indexPath = path.join(__dirname, '../../docs/index.html');
+  const html = fs.readFileSync(indexPath, 'utf8');
+  assert.ok(
+    html.includes('bg-pastel-cream') || html.includes('bg-pastel-blush') || html.includes('bg-pastel-sand'),
+    'index.html should use pastel background classes'
+  );
+  assert.ok(
+    html.includes('editorial-container') || html.includes('editorial-section'),
+    'index.html should contain primary containers with editorial styling classes'
+  );
+});
+
+Then('headings and body text use modern typography classes with responsive font sizing.', function () {
+  const indexPath = path.join(__dirname, '../../docs/index.html');
+  const html = fs.readFileSync(indexPath, 'utf8');
+  assert.ok(
+    html.includes('editorial-display') || html.includes('editorial-h1') || html.includes('editorial-h2'),
+    'index.html should use editorial heading classes'
+  );
+  assert.ok(
+    html.includes('editorial-lead') || html.includes('editorial-body'),
+    'index.html should use editorial body/lead classes'
+  );
+
+  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
+  const css = fs.readFileSync(cssPath, 'utf8');
+  assert.ok(
+    css.includes('clamp'),
+    'CSS must define responsive typography classes using clamp'
+  );
+});
+
 
 // --- Steps for Storefront CSS Rebrand (Issue #102) ---
 Given('the website stylesheet files in the repository', function () {
