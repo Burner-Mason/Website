@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \*\"The Daily Glow Kit\"\*$/, function () {
+When(/^I query the catalog for \*\\\"The Daily Glow Kit\\\"\\*$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \*\"([^\\*\\\"]+)\"\* section$/, function (groupName) {
+When(/^I view the curated \\*\\\"([^\\\\*\\\\\\\"]+)\\\"\\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \*\"([^\\*\\\"]+)\"\* and add it to my cart$/, function (name) {
+When(/^I select \\*\\\"([^\\\\*\\\\\\\"]+)\\\"\\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \*\"([^\\*\\\"]+)\"\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \\*\\\"([^\\\\*\\\\\\\"]+)\\\"\\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -128,7 +128,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \*\"Pastel aesthetic and visual refresh\"\* and \*\"Curated Glow Sets bundles\"\* must pass completely$/, function () {
+Then(/^the tests for \\*\\\"Pastel aesthetic and visual refresh\\\"\\* and \\*\\\"Curated Glow Sets bundles\\\"\\* must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -309,4 +309,31 @@ Then('the copy avoids overly stiff or formal language', function () {
     assert.ok(!this.indexContent.toLowerCase().includes(phrase), `index.html should not contain clinical/formal phrase: ${phrase}`);
     assert.ok(!this.aboutContent.toLowerCase().includes(phrase), `about.html should not contain clinical/formal phrase: ${phrase}`);
   }
+});
+
+
+// --- New Steps for Verified Customer Reviews and Rating Pull-Quote Summary (Issue #104) ---
+Given('I navigate to a product detail page', function () {
+  const productPath = path.join(__dirname, '../../docs/product.html');
+  assert.ok(fs.existsSync(productPath), 'product.html must exist');
+});
+
+When('I view the product information section', function () {
+  const productPath = path.join(__dirname, '../../docs/product.html');
+  this.productHtml = fs.readFileSync(productPath, 'utf8');
+});
+
+Then('I see authentic customer reviews, star ratings, and review summaries', function () {
+  assert.ok(this.productHtml.includes('data-testid="product-reviews"'), 'Must have data-testid="product-reviews"');
+  assert.ok(this.productHtml.includes('data-testid="rating-summary"'), 'Must have data-testid="rating-summary"');
+  assert.ok(this.productHtml.includes('★★★★★'), 'Must contain star ratings');
+  assert.ok(this.productHtml.includes('Overall Rating') || this.productHtml.includes('4.9'), 'Must contain rating summaries');
+});
+
+Then('product review cards with reviewer names, star rating icons, and comment text are rendered within the review section.', function () {
+  assert.ok(this.productHtml.includes('Hannah K.'), 'Must include reviewer Hannah K.');
+  assert.ok(this.productHtml.includes('Chloe R.'), 'Must include reviewer Chloe R.');
+  assert.ok(this.productHtml.includes('Elena V.'), 'Must include reviewer Elena V.');
+  assert.ok(this.productHtml.includes('review-stars') || this.productHtml.includes('★★★★★'), 'Must contain star rating icons');
+  assert.ok(this.productHtml.includes('review-comment'), 'Must contain review comment class');
 });
