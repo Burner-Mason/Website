@@ -102,3 +102,6 @@ governing-law state (`[Washington]`), return window (`[30]` days).
 3. Update the secret values in GCP Secret Manager (handled in the infrastructure repo).
 4. Switch Shippo to a live token (buys REAL labels).
 5. **Rotate the test secret key** shared during setup.
+
+---
+Aesthetic Lifestyle Imagery & Trust Badges feature completed and verified.

@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \*\"([^\\*\\\"]+)\"\* section$/, function (groupName) {
+When(/^I view the curated \*\"([^*\*"]+)\"\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \*\"([^\\*\\\"]+)\"\* and add it to my cart$/, function (name) {
+When(/^I select \*\"([^*\*"]+)\"\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \*\"([^\\*\\\"]+)\"\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \*\"([^*\*"]+)\"\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -309,4 +309,50 @@ Then('the copy avoids overly stiff or formal language', function () {
     assert.ok(!this.indexContent.toLowerCase().includes(phrase), `index.html should not contain clinical/formal phrase: ${phrase}`);
     assert.ok(!this.aboutContent.toLowerCase().includes(phrase), `about.html should not contain clinical/formal phrase: ${phrase}`);
   }
+});
+
+
+// --- New Steps for Aesthetic Lifestyle Imagery and Trust Badges (Issue #93) ---
+When('the visual media and trust badge section load', function () {
+  const indexPath = path.join(__dirname, '../../docs/index.html');
+  const productPath = path.join(__dirname, '../../docs/product.html');
+  this.indexHtml = fs.readFileSync(indexPath, 'utf8');
+  this.productHtml = fs.readFileSync(productPath, 'utf8');
+  assert.ok(this.indexHtml, 'index.html must be loaded');
+  assert.ok(this.productHtml, 'product.html must be loaded');
+});
+
+Then('I see editorial lifestyle imagery, clean product shots, and prominent trust badges for natural ingredients and small-batch production', function () {
+  // Check that index.html contains the data-testid attributes
+  assert.ok(this.indexHtml.includes('data-testid=\"lifestyle-gallery\"'), 'index.html must contain data-testid=\"lifestyle-gallery\"');
+  assert.ok(this.indexHtml.includes('data-testid=\"trust-badges\"'), 'index.html must contain data-testid=\"trust-badges\"');
+  
+  // Check that product.html contains the data-testid attributes
+  assert.ok(this.productHtml.includes('data-testid=\"lifestyle-gallery\"'), 'product.html must contain data-testid=\"lifestyle-gallery\"');
+  assert.ok(this.productHtml.includes('data-testid=\"trust-badges\"'), 'product.html must contain data-testid=\"trust-badges\"');
+
+  // Verify the trust badges are prominent (check for the text of natural ingredients and small-batch production)
+  assert.ok(this.indexHtml.toLowerCase().includes('natural ingredients'), 'index.html must mention Natural Ingredients');
+  assert.ok(this.indexHtml.toLowerCase().includes('small-batch production'), 'index.html must mention Small-Batch Production');
+  assert.ok(this.productHtml.toLowerCase().includes('natural ingredients'), 'product.html must mention Natural Ingredients');
+  assert.ok(this.productHtml.toLowerCase().includes('small-batch production'), 'product.html must mention Small-Batch Production');
+
+  // Verify that the gallery contains image IDs
+  const images = ['img-9852', 'img-9842', 'img-9847', 'img-9865'];
+  images.forEach(img => {
+    assert.ok(this.indexHtml.includes(img), `index.html must feature image: ${img}`);
+    assert.ok(this.productHtml.includes(img), `product.html must feature image: ${img}`);
+  });
+});
+
+Then('the HTML headers contain Open Graph metadata for rich link previews including og:image, og:title, and og:description', function () {
+  const files = ['index.html', 'product.html', 'about.html'];
+  files.forEach(file => {
+    const filePath = path.join(__dirname, '../../docs/', file);
+    const content = fs.readFileSync(filePath, 'utf8');
+    assert.ok(content.includes('property=\"og:image\"'), `${file} must contain og:image`);
+    assert.ok(content.includes('property=\"og:title\"'), `${file} must contain og:title`);
+    assert.ok(content.includes('property=\"og:description\"'), `${file} must contain og:description`);
+    assert.ok(content.includes('property=\"og:type\"'), `${file} must contain og:type`);
+  });
 });
