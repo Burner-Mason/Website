@@ -8,12 +8,10 @@
 
   const detail = document.getElementById("product-detail");
   const notfound = document.getElementById("product-notfound");
-  const reviewsSec = document.getElementById("verified-reviews");
 
   if (!product) {
     if (detail) detail.hidden = true;
     if (notfound) notfound.hidden = false;
-    if (reviewsSec) reviewsSec.hidden = true;
     document.title = "Not found — Burner Mason";
     return;
   }

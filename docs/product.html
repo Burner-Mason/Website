@@ -1,193 +1,115 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Product — Burner Mason</title>
-  <meta name="description" content="Handmade lip & hand care, made in small batches in Washington." />
-  <script>
-    // Apply the saved theme before first paint to avoid a flash of the wrong mode.
-    (function () {
-      try {
-        var t = localStorage.getItem("bm_theme");
-        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summer Balm — Burner Mason</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..500;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="strip">Free shipping on orders over $35</div>
 
+  <!-- Notice Strip -->
+  <div class="strip">
+    Fresh batches poured weekly · complimentary shipping on orders over $40
+  </div>
+
+  <!-- Site Header -->
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html">Burner&nbsp;Mason</a>
+      <a class="brand" href="index.html">Burner Mason</a>
       <nav class="nav">
-        <a href="index.html#glow-sets">Glow Sets</a>
-        <a href="index.html#lips">Lips</a>
-        <a href="index.html#hands">Hands</a>
+        <a href="index.html#catalog">Shop</a>
         <a href="about.html">About</a>
-        <button class="theme-toggle" id="theme-toggle" type="button"></button>
-        <button class="cart-btn" id="open-cart">Cart <span class="cart-count" id="cart-count">0</span></button>
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button class="cart-btn" aria-label="Open cart drawer">
+          <span>Cart</span>
+          <span class="cart-count">0</span>
+        </button>
       </nav>
     </div>
   </header>
 
-  <main class="product">
+  <!-- Product Detail Content -->
+  <main class="product" id="main-content">
     <div class="wrap">
-      <a class="back" href="index.html">← All products</a>
+      <a class="back" href="index.html#catalog">← Back to catalog</a>
 
-      <div id="product-detail">
-        <div class="product-grid">
-          <div class="product-visual">
-            <span class="mark big" id="p-mark"></span>
+      <!-- Shown if the SKU is valid and matching item was loaded from the catalog -->
+      <div id="product-detail" class="product-grid" data-od-id="pdp-detail-grid">
+        <div class="product-visual">
+          <div class="mark big" id="p-mark">B</div>
+        </div>
+
+        <div class="product-info">
+          <div class="eyebrow" id="p-group">For lips</div>
+          <h1 id="p-name" class="font-editorial-serif">Loading...</h1>
+          <div class="price" id="p-price">$0.00</div>
+          <div class="lead" id="p-desc"></div>
+          <div class="detail" id="p-detail"></div>
+
+          <div class="buy">
+            <button class="btn block" id="p-add">Add to cart</button>
+            <button class="btn block ghost" id="p-buy">Buy now</button>
           </div>
-          <div class="product-info">
-            <div class="eyebrow" id="p-group"></div>
-            <h1 id="p-name"></h1>
-            <p class="price" id="p-price"></p>
-            <p class="lead" id="p-desc"></p>
-            <p class="detail" id="p-detail"></p>
 
-            <div class="buy">
-              <button class="btn block" id="p-buy" data-buy="">Buy it now</button>
-              <button class="btn block ghost" id="p-add" data-add="">Add to cart</button>
-            </div>
+          <ul class="product-meta">
+            <li>Small-batch, handmade in Seattle, WA</li>
+            <li>100% plant-based waxes, rich organic butters</li>
+            <li>Housed in clean, durable aluminum packaging</li>
+          </ul>
 
-            <ul class="product-meta">
-              <li>Handmade in Washington, in small batches</li>
-              <li>Built from natural materials, no filler</li>
-              <li>Perfected over a year of testing</li>
-            </ul>
-
-            <p class="patron-note">Made in small batches for patrons who'd rather have the formula than the packaging.</p>
-          </div>
+          <p class="patron-note">
+            Patron Note: Our formulas are poured fresh without emulsifiers. Keep away from extreme temperatures to preserve texture.
+          </p>
         </div>
       </div>
 
+      <!-- Shown if SKU is not found/blank -->
       <div id="product-notfound" class="notfound" hidden>
         <h1>We couldn't find that one.</h1>
+        <p>This product doesn't exist in our catalog, or may have been from a limited release.</p>
         <p><a class="btn" href="index.html">Back to the shop</a></p>
       </div>
     </div>
-
-    <!-- Customer Reviews & Rating Summary Section (@testid:product-reviews, @testid:rating-summary) -->
-    <section class="reviews-section bg-pastel-sand" id="verified-reviews" data-testid="product-reviews" data-od-id="pdp-reviews-section">
-      <div class="wrap editorial-container">
-        <div class="section-head">
-          <div>
-            <div class="editorial-eyebrow">Verified Customer Reviews</div>
-            <h2 class="editorial-h2 font-editorial-serif">Authentic Feedback From Verified Buyers</h2>
-          </div>
-          <span class="pastel-tag sage">✓ Verified Purchase Data</span>
-        </div>
-
-        <div class="rating-summary-banner" style="background: var(--cream);" data-testid="rating-summary" data-od-id="pdp-rating-summary">
-          <div class="rating-score-col">
-            <div class="editorial-eyebrow" style="margin-bottom:2px;">Overall Rating</div>
-            <div class="rating-big-row">
-              <span class="rating-big-number">4.9</span>
-              <div>
-                <div class="rating-stars-lg" aria-label="4.9 out of 5 stars">★★★★★</div>
-                <div style="font-size:13px; color:var(--ink-soft);">64 verified reviews</div>
-              </div>
-            </div>
-            <div class="rating-bars">
-              <div class="rating-bar-row"><span>5 stars</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width: 91%;"></div></div><span>58</span></div>
-              <div class="rating-bar-row"><span>4 stars</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width: 8%;"></div></div><span>5</span></div>
-              <div class="rating-bar-row"><span>3 stars</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width: 1.5%;"></div></div><span>1</span></div>
-            </div>
-          </div>
-
-          <div class="rating-pullquote-col">
-            <div class="editorial-eyebrow">Editorial Highlight</div>
-            <blockquote class="editorial-pullquote">
-              “I left this tube in my car console during a 94°F weekend in Chelan and expected a melted mess. Not only did it hold its shape, it still glided on like warm silk.”
-            </blockquote>
-            <div class="pullquote-attribution">
-              <strong style="color:var(--ink);">Maya Lin, 26</strong> · <span class="verified-badge">✓ Verified Buyer</span> · <span>Seattle, WA</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="reviews-grid-3">
-          <article class="review-card editorial-card">
-            <div>
-              <div class="review-card-top">
-                <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
-                <span class="verified-badge">✓ Verified Buyer</span>
-              </div>
-              <h3 class="review-title">Zero pocket melt on summer hikes</h3>
-              <p class="review-comment">"The candelilla wax in Summer Balm stays totally solid in my denim pocket yet melts the second it touches my lips."</p>
-            </div>
-            <div class="review-author-row">
-              <span class="review-author-name">Hannah K. · Bellingham, WA</span>
-              <span>Summer Balm</span>
-            </div>
-          </article>
-
-          <article class="review-card editorial-card">
-            <div>
-              <div class="review-card-top">
-                <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
-                <span class="verified-badge">✓ Verified Buyer</span>
-              </div>
-              <h3 class="review-title">Cushiony hydration without sticky gloss</h3>
-              <p class="review-comment">"You can tell it's poured fresh — the shea butter and coconut oil texture is completely smooth, never grainy."</p>
-            </div>
-            <div class="review-author-row">
-              <span class="review-author-name">Chloe R. · Portland, OR</span>
-              <span>Daily Glow Kit</span>
-            </div>
-          </article>
-
-          <article class="review-card editorial-card">
-            <div>
-              <div class="review-card-top">
-                <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
-                <span class="verified-badge">✓ Verified Buyer</span>
-              </div>
-              <h3 class="review-title">Finally no synthetic fragrance irritation</h3>
-              <p class="review-comment">"Unscented plant-oil formula healed my windburned lips in two days flat. The in-hand scale photos made sizing crystal clear."</p>
-            </div>
-            <div class="review-author-row">
-              <span class="review-author-name">Elena V. · Tacoma, WA</span>
-              <span>Summer Balm</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>© Burner Mason Inc.</span>
-      <span class="footer-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
-      <span>Made with 🌲🌲🌲 in Cascadia</span>
+      <span>© 2025 Burner Mason. Quiet care.</span>
+      <span>Handcrafted in Seattle.</span>
     </div>
   </footer>
 
-  <!-- Cart drawer -->
-  <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Shopping cart">
+  <!-- Cart Drawer Component -->
+  <div class="drawer-backdrop"></div>
+  <aside class="drawer" aria-label="Cart drawer">
     <header>
-      <h2>Your cart</h2>
-      <button class="x" id="close-cart" aria-label="Close cart">&times;</button>
+      <h2>Your Cart</h2>
+      <button class="x" aria-label="Close cart drawer">×</button>
     </header>
-    <div class="items" id="cart-items"></div>
-    <footer id="cart-footer"></footer>
+    <div class="items" id="cart-items">
+      <!-- Injected by js/ui.js -->
+    </div>
+    <footer>
+      <div class="subtotal">
+        <span>Subtotal</span>
+        <span class="amt" id="cart-subtotal">$0.00</span>
+      </div>
+      <p class="ship-hint" id="cart-ship-hint">Shipping is computed at checkout</p>
+      <a class="btn block" id="cart-checkout" href="checkout.html">Proceed to Checkout</a>
+    </footer>
   </aside>
 
-  <script src="js/config.js"></script>
+  <!-- Application state and logic injection -->
   <script src="js/catalog.js"></script>
-  <script src="js/cart.js"></script>
   <script src="js/ui.js"></script>
-  <script src="js/theme.js"></script>
   <script src="js/product.js"></script>
 </body>
 </html>

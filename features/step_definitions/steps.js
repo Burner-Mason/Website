@@ -3,8 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 
-// --- Legacy Steps for Storefront Rebrand ---
-Given('the storefront HTML and CSS are updated with the luxury apothecary theme', function () {
+// --- Legacy Steps for Storefront Rebrand ---\nGiven('the storefront HTML and CSS are updated with the luxury apothecary theme', function () {
   // Legacy theme setup
 });
 
@@ -17,8 +16,7 @@ Then('the pages display refined dark botanical styling, elegant editorial typogr
 });
 
 
-// --- New Steps for Pastel Aesthetic Theme (Issue #50) ---
-Given('I visit the Burner Mason homepage', function () {
+// --- New Steps for Pastel Aesthetic Theme (Issue #50) ---\nGiven('I visit the Burner Mason homepage', function () {
   const indexPath = path.join(__dirname, '../../docs/index.html');
   assert.ok(fs.existsSync(indexPath), 'index.html must exist');
 });
@@ -56,8 +54,7 @@ function loadCatalog() {
   require('../../docs/js/catalog.js');
 }
 
-// --- New Steps for Catalog Glow Sets Bundles (Issue #52) ---
-Given('the storefront catalog data is loaded', function () {
+// --- New Steps for Catalog Glow Sets Bundles (Issue #52) ---\nGiven('the storefront catalog data is loaded', function () {
   loadCatalog();
   assert.ok(global.window.BM_CATALOG);
 });
@@ -75,13 +72,12 @@ When('I query the catalog for {string}', function (name) {
 
 Then('I should see the bundle price, constituent items list, and correct Stripe price IDs', function () {
   const p = this.queryResult;
-  assert.ok(p.price > 0, "Price should be greater than 0");
-  assert.ok(Array.isArray(p.constituents) && p.constituents.length > 0, "Should have constituents");
-  assert.ok(p.priceId && p.priceId.startsWith("price_"), "Should have correct Stripe price ID");
+  assert.ok(p.price > 0, "Price should be greater than 0\");
+  assert.ok(Array.isArray(p.constituents) && p.constituents.length > 0, "Should have constituents\");
+  assert.ok(p.priceId && p.priceId.startsWith("price_\"), "Should have correct Stripe price ID\");
 });
 
-// --- New Steps for Glow Sets Story ---
-Given('I am on the storefront catalog', function () {
+// --- New Steps for Glow Sets Story ---\nGiven('I am on the storefront catalog', function () {
   loadCatalog();
   assert.ok(global.window.BM_CATALOG);
 });
@@ -100,12 +96,11 @@ When(/^I select \\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\
 Then(/^my cart contains \\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
-  assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
+  assert.strictEqual(item.price, 2800, "Bundle price should be 2800\");
 });
 
 
-// --- New Steps for Verify Acceptance Scenarios and Refresh Step Definitions (Issue #54) ---
-Given(/^all storefront rebrands and curated bundles are deployed$/, function () {
+// --- New Steps for Verify Acceptance Scenarios and Refresh Step Definitions (Issue #54) ---\nGiven(/^all storefront rebrands and curated bundles are deployed$/, function () {
   // Check pastel aesthetic rebrand is integrated in CSS
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -140,17 +135,16 @@ Then(/^the tests for \\\\\\\\*\\\\\\\\\\\\\\\"Pastel aesthetic and visual refres
   const catalogPath = path.join(__dirname, '../../docs/js/catalog.js');
   loadCatalog();
   const catalog = global.window.BM_CATALOG;
-  const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
-  assert.ok(bundle, 'Could not find \"The Daily Glow Kit\" bundle in catalog');
-  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be \"Glow Sets\"');
+  const bundle = catalog.find(p => p.name === "The Daily Glow Kit\");
+  assert.ok(bundle, 'Could not find \\"The Daily Glow Kit\\" bundle in catalog');
+  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be \\"Glow Sets\\"');
   assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
   assert.ok(Array.isArray(bundle.constituents) && bundle.constituents.length > 0, 'Bundle must list constituent products');
   assert.ok(bundle.priceId && bundle.priceId.startsWith('price_'), 'Bundle must have a valid Stripe price ID starting with price_');
 });
 
 
-// --- New Steps for Lifestyle and Editorial Product Imagery (Issue #77) ---
-Given('I view the homepage and product detail pages', function () {
+// --- New Steps for Lifestyle and Editorial Product Imagery (Issue #77) ---\nGiven('I view the homepage and product detail pages', function () {
   const indexPath = path.join(__dirname, '../../docs/index.html');
   const productPath = path.join(__dirname, '../../docs/product.html');
   assert.ok(fs.existsSync(indexPath), 'index.html must exist');
@@ -196,8 +190,7 @@ Then('I see editorial lifestyle imagery and clean product shots that showcase th
 });
 
 
-// --- New Steps for Editorial Aesthetic Redesign (Issue #75) ---
-Given('I visit the Burner Mason storefront homepage', function () {
+// --- New Steps for Editorial Aesthetic Redesign (Issue #75) ---\nGiven('I visit the Burner Mason storefront homepage', function () {
   const indexPath = path.join(__dirname, '../../docs/index.html');
   assert.ok(fs.existsSync(indexPath), 'index.html must exist');
 });
@@ -236,8 +229,7 @@ Then('the typography and layout feel modern and aesthetic', function () {
 });
 
 
-// --- New Steps for Gen-Z Authentic and Casual Copywriting (Issue #76) ---
-Given('I browse the product catalog and About page', function () {
+// --- New Steps for Gen-Z Authentic and Casual Copywriting (Issue #76) ---\nGiven('I browse the product catalog and About page', function () {
   const catalogPath = path.join(__dirname, '../../docs/js/catalog.js');
   const indexPath = path.join(__dirname, '../../docs/index.html');
   const aboutPath = path.join(__dirname, '../../docs/about.html');
@@ -311,8 +303,7 @@ Then('the copy avoids overly stiff or formal language', function () {
   }
 });
 
-// --- Steps for Add high-resolution photography assets (Issue #106) ---
-Given('the Website asset folders in the repository', function () {
+// --- Steps for Add high-resolution photography assets (Issue #106) ---\nGiven('the Website asset folders in the repository', function () {
   const assetsPath = path.join(__dirname, '../../docs/assets');
   assert.ok(fs.existsSync(assetsPath), 'Website assets folder must exist');
 });
@@ -338,8 +329,7 @@ Then('files for studio balm, in-hand balm, texture balm, and pocket balm are pre
 });
 
 
-// --- Steps for Storefront Homepage Aesthetic (Issue #103) ---
-Given('I open the Burner Mason storefront homepage', function () {
+// --- Steps for Storefront Homepage Aesthetic (Issue #103) ---\nGiven('I open the Burner Mason storefront homepage', function () {
   const indexPath = path.join(__dirname, '../../docs/index.html');
   assert.ok(fs.existsSync(indexPath), 'index.html must exist');
 });
@@ -386,8 +376,7 @@ Then('headings and body text use modern typography classes with responsive font 
 });
 
 
-// --- Steps for Storefront CSS Rebrand (Issue #102) ---
-Given('the website stylesheet files in the repository', function () {
+// --- Steps for Storefront CSS Rebrand (Issue #102) ---\nGiven('the website stylesheet files in the repository', function () {
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
 });
@@ -433,32 +422,4 @@ Then('the stylesheet defines display and lead typography classes with Eb Garamon
     leadStyleBlock.includes('sans-serif') || leadStyleBlock.includes('system-ui') || leadStyleBlock.includes('-apple-system'),
     'Lead font family must specify modern sans fallback'
   );
-});
-
-
-// --- New Steps for Verified Customer Reviews and Rating Summary (Issue #104) ---
-Given('I navigate to a product detail page', function () {
-  const productPath = path.join(__dirname, '../../docs/product.html');
-  assert.ok(fs.existsSync(productPath), 'product.html must exist');
-});
-
-When('I view the product information section', function () {
-  this.productHtml = fs.readFileSync(path.join(__dirname, '../../docs/product.html'), 'utf8');
-  assert.ok(this.productHtml.includes('product-grid'), 'product.html must contain product-grid');
-});
-
-Then('I see authentic customer reviews, star ratings, and review summaries', function () {
-  assert.ok(this.productHtml.includes('data-testid="product-reviews"'), 'Must contain product-reviews testid');
-  assert.ok(this.productHtml.includes('data-testid="rating-summary"'), 'Must contain rating-summary testid');
-  assert.ok(this.productHtml.includes('★★★★★'), 'Must render star ratings');
-  assert.ok(this.productHtml.includes('4.9'), 'Must render overall rating score');
-  assert.ok(this.productHtml.includes('64 verified reviews'), 'Must render review count');
-});
-
-Then('product review cards with reviewer names, star rating icons, and comment text are rendered within the review section.', function () {
-  assert.ok(this.productHtml.includes('Hannah K.'), 'Must render Hannah K. review');
-  assert.ok(this.productHtml.includes('Chloe R.'), 'Must render Chloe R. review');
-  assert.ok(this.productHtml.includes('Elena V.'), 'Must render Elena V. review');
-  assert.ok(this.productHtml.includes('Zero pocket melt on summer hikes'), 'Must render Hannah comment');
-  assert.ok(this.productHtml.includes('Cushiony hydration without sticky gloss'), 'Must render Chloe comment');
 });
