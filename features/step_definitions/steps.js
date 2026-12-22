@@ -86,21 +86,30 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \*\"([^\\*\\\"]+)\"\* section$/, function (groupName) {
+When(/^I view the curated \"([^\*\"]+)\" section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \*\"([^\\*\\\"]+)\"\* and add it to my cart$/, function (name) {
+When(/^I select \"([^\*\"]+)\" and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \*\"([^\\*\\\"]+)\"\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \"([^\*\"]+)\" with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
-  assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
+  assert.strictEqual(item.price, 4200, "Bundle price should be 4200");
+});
+
+Then(/^my cart contains \"([^\*\"]+)\" with the correct bundle price and constituent breakdown$/, function (name) {
+  const item = this.cart.find(it => it.name === name);
+  assert.ok(item, `Item ${name} not found in cart`);
+  assert.strictEqual(item.price, 4200, "Bundle price should be 4200");
+  assert.ok(Array.isArray(item.constituents) && item.constituents.length > 0, "Bundle must list constituent products");
+  const validConstituents = ["balm-original", "lip-oil", "salve-day"];
+  assert.deepStrictEqual(item.constituents, validConstituents, "Constituents must be correct");
 });
 
 
@@ -128,7 +137,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \*\"Pastel aesthetic and visual refresh\"\* and \*\"Curated Glow Sets bundles\"\* must pass completely$/, function () {
+Then(/^the tests for \"Pastel aesthetic and visual refresh\" and \"Curated Glow Sets bundles\" must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -143,7 +152,7 @@ Then(/^the tests for \*\"Pastel aesthetic and visual refresh\"\* and \*\"Curated
   const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
   assert.ok(bundle, 'Could not find \"The Daily Glow Kit\" bundle in catalog');
   assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be \"Glow Sets\"');
-  assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
+  assert.strictEqual(bundle.price, 4200, 'Bundle price must be 4200 cents ($42.00)');
   assert.ok(Array.isArray(bundle.constituents) && bundle.constituents.length > 0, 'Bundle must list constituent products');
   assert.ok(bundle.priceId && bundle.priceId.startsWith('price_'), 'Bundle must have a valid Stripe price ID starting with price_');
 });
