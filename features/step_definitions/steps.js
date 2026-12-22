@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \*\"The Daily Glow Kit\"\*$/, function () {
+When(/^I query the catalog for \*\\\"The Daily Glow Kit\\\"\\*$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \*\"([^\\*\\\"]+)\"\* section$/, function (groupName) {
+When(/^I view the curated \*\\\"([^\\\*\\\"]+)\\\"\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \*\"([^\\*\\\"]+)\"\* and add it to my cart$/, function (name) {
+When(/^I select \*\\\"([^\\\*\\\"]+)\\\"\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \*\"([^\\*\\\"]+)\"\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \*\\\"([^\\\*\\\"]+)\\\"\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -128,7 +128,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \*\"Pastel aesthetic and visual refresh\"\* and \*\"Curated Glow Sets bundles\"\* must pass completely$/, function () {
+Then(/^the tests for \*\\\"Pastel aesthetic and visual refresh\\\"\* and \*\\\"Curated Glow Sets bundles\\\"\* must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -253,6 +253,56 @@ When('I read the product blurbs and brand narrative', function () {
 });
 
 Then('the tone is relatable, friendly, direct, and transparent about ingredients and benefits', function () {
+  // Check that the copy in catalog.js mentions ingredients and uses a relatable tone.
+  assert.ok(
+    this.catalogContent.includes('candelilla wax') || 
+    this.catalogContent.includes('shea butter') || 
+    this.catalogContent.includes('cocoa butter') || 
+    this.catalogContent.includes('avocado oil') || 
+    this.catalogContent.includes('rosehip') || 
+    this.catalogContent.includes('jojoba'),
+    'Catalog should mention natural ingredients'
+  );
+  assert.ok(
+    this.catalogContent.includes('juicy') || 
+    this.catalogContent.includes('bff') || 
+    this.catalogContent.includes('soup') || 
+    this.catalogContent.includes('not crusty') || 
+    this.catalogContent.includes('hug'),
+    'Catalog should use casual, relatable tone'
+  );
+
+  // Check that index.html contains the bedroom-origin backstory and ingredients/benefits.
+  assert.ok(
+    this.indexContent.includes('bedroom') || 
+    this.indexContent.includes('bedroom-born') || 
+    this.indexContent.includes('college bedroom'),
+    'index.html should mention bedroom-born/origin backstory'
+  );
+  assert.ok(
+    this.indexContent.includes('ingredients') || 
+    this.indexContent.includes('plant-derived') || 
+    this.indexContent.includes('shea butters'),
+    'index.html should mention ingredients or benefits'
+  );
+
+  // Check that about.html contains the bedroom backstory, natural ingredients, and benefits.
+  assert.ok(
+    this.aboutContent.includes('bedroom') || 
+    this.aboutContent.includes('bedroom-born') || 
+    this.aboutContent.includes('bedroom workspace'),
+    'about.html should mention bedroom backstory'
+  );
+  assert.ok(
+    this.aboutContent.includes('ingredients') || 
+    this.aboutContent.includes('plant-derived') || 
+    this.aboutContent.includes('waxes') || 
+    this.aboutContent.includes('butters'),
+    'about.html should explain ingredients and benefits'
+  );
+});
+
+Then('the tone is relatable, friendly, direct, and fully transparent about clean ingredients', function () {
   // Check that the copy in catalog.js mentions ingredients and uses a relatable tone.
   assert.ok(
     this.catalogContent.includes('candelilla wax') || 
