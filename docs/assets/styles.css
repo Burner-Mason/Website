@@ -27,12 +27,7 @@
   --radius: 0px;          /* square, modern editorial borders */
 }
 
-/* Dark palette. Applied in two cases:
-   1. System preference is dark AND the patron hasn't chosen a theme
-      (`:root:not([data-theme])`), and
-   2. The patron explicitly chose dark (`:root[data-theme="dark"]`).
-   The two blocks below MUST stay in sync. A manual choice (data-theme) always
-   wins over the system media query because it has higher specificity. */
+/* Dark palette. Applied in two cases:\n   1. System preference is dark AND the patron hasn't chosen a theme\n      (`:root:not([data-theme])`), and\n   2. The patron explicitly chose dark (`:root[data-theme=\"dark\"]`).\n   The two blocks below MUST stay in sync. A manual choice (data-theme) always\n   wins over the system media query because it has higher specificity. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
@@ -81,16 +76,14 @@
   --err-line: #632B30;
   --ok-bg: #1B3126;
 }
-/* Explicit light choice overrides a dark system preference. The light tokens
-   already live in :root; we only need to pin the native color-scheme. */
+/* Explicit light choice overrides a dark system preference. The light tokens\n   already live in :root; we only need to pin the native color-scheme. */
 :root[data-theme="light"] {
   color-scheme: light;
 }
 
 * { box-sizing: border-box; }
 
-/* scroll-padding-top keeps in-page anchors (e.g. #lips, #hands) clear of the
-   sticky header instead of sliding underneath it. */
+/* scroll-padding-top keeps in-page anchors (e.g. #lips, #hands) clear of the\n   sticky header instead of sliding underneath it. */
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 @media (max-width: 560px) { html { scroll-padding-top: 72px; } }
 
