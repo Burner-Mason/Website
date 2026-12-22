@@ -74,9 +74,9 @@
             </div>
 
             <ul class="product-meta">
-              <li class="pdp-meta-item">Handmade in Washington, in small batches</li>
-              <li class="pdp-meta-item">Built from natural materials, no filler</li>
-              <li class="pdp-meta-item">Perfected over a year of testing</li>
+              <li>Handmade in Washington, in small batches</li>
+              <li>Built from natural materials, no filler</li>
+              <li>Perfected over a year of testing</li>
             </ul>
 
             <p class="patron-note">Made in small batches for patrons who'd rather have the formula than the packaging.</p>
@@ -93,94 +93,52 @@
     <!-- Customer Reviews & Rating Summary Section (@testid:product-reviews, @testid:rating-summary) -->
     <section class="reviews-section bg-pastel-sand" id="verified-reviews" data-testid="product-reviews" data-od-id="pdp-reviews-section">
       <div class="wrap editorial-container">
-        <div class="section-head">
-          <div>
-            <div class="editorial-eyebrow">Verified Customer Reviews</div>
-            <h2 class="editorial-h2 font-editorial-serif">Authentic Feedback From Verified Buyers</h2>
+        <!-- Rating Pull-Quote Summary Card -->
+        <div class="rating-summary-card" data-testid="rating-summary" data-od-id="pdp-rating-summary">
+          <div class="rating-header">
+            <span class="stars-icon">★★★★★</span>
+            <span class="rating-number">4.9</span>
+            <span class="rating-count">64 verified reviews</span>
           </div>
-          <span class="pastel-tag sage">✓ Verified Purchase Data</span>
-        </div>
-
-        <div class="rating-summary-banner" style="background: var(--cream);" data-testid="rating-summary" data-od-id="pdp-rating-summary">
-          <div class="rating-score-col">
-            <div class="editorial-eyebrow" style="margin-bottom:2px;">Overall Rating</div>
-            <div class="rating-big-row">
-              <span class="rating-big-number">4.9</span>
-              <div>
-                <div class="rating-stars-lg" aria-label="4.9 out of 5 stars">★★★★★</div>
-                <div style="font-size:13px; color:var(--ink-soft);">64 verified reviews</div>
-              </div>
-            </div>
-            <div class="rating-bars">
-              <div class="rating-bar-row"><span>5 stars</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width: 91%;"></div></div><span>58</span></div>
-              <div class="rating-bar-row"><span>4 stars</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width: 8%;"></div></div><span>5</span></div>
-              <div class="rating-bar-row"><span>3 stars</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width: 1.5%;"></div></div><span>1</span></div>
-            </div>
-          </div>
-
-          <div class="rating-pullquote-col">
-            <div class="editorial-eyebrow">Editorial Highlight</div>
-            <blockquote class="editorial-pullquote">
-              “I left this tube in my car console during a 94°F weekend in Chelan and expected a melted mess. Not only did it hold its shape, it still glided on like warm silk.”
-            </blockquote>
-            <div class="pullquote-attribution">
-              <strong style="color:var(--ink);">Maya Lin, 26</strong> · <span class="verified-badge">✓ Verified Buyer</span> · <span>Seattle, WA</span>
-            </div>
+          <blockquote class="editorial-quote">
+            "A revelation in texture and longevity. No other formula matches the sheer, cushiony hydration."
+          </blockquote>
+          <div class="rating-distribution">
+            <div class="dist-row"><span>5 stars</span><div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div><span>90%</span></div>
+            <div class="dist-row"><span>4 stars</span><div class="bar-bg"><div class="bar-fill" style="width: 8%;"></div></div><span>8%</span></div>
+            <div class="dist-row"><span>3 stars</span><div class="bar-bg"><div class="bar-fill" style="width: 2%;"></div></div><span>2%</span></div>
+            <div class="dist-row"><span>2 stars</span><div class="bar-bg"></div><span>0%</span></div>
+            <div class="dist-row"><span>1 star</span><div class="bar-bg"></div><span>0%</span></div>
           </div>
         </div>
 
-        <div class="reviews-carousel-header">
-          <div class="reviews-filter-pills">
-            <button class="filter-pill active" data-review-filter="all">Show All</button>
-            <button class="filter-pill" data-review-filter="melt-proof">Melt-Proof</button>
-            <button class="filter-pill" data-review-filter="texture">Texture</button>
-          </div>
-        </div>
-
-        <div class="reviews-grid-3">
-          <article class="review-card editorial-card" data-review-tag="melt-proof">
-            <div>
-              <div class="review-card-top">
-                <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
-                <span class="verified-badge">✓ Verified Buyer</span>
-              </div>
-              <h3 class="review-title">Zero pocket melt on summer hikes</h3>
-              <p class="review-comment">"The candelilla wax in Summer Balm stays totally solid in my denim pocket yet melts the second it touches my lips."</p>
+        <!-- Verified Reviews Grid -->
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-header">
+              <span class="stars-icon">★★★★★</span>
+              <h3 class="reviewer-name">Hannah K.</h3>
+              <span class="verified-badge">Verified Buyer</span>
             </div>
-            <div class="review-author-row">
-              <span class="review-author-name">Hannah K. · Bellingham, WA</span>
-              <span>Summer Balm</span>
-            </div>
+            <p class="review-text">"Zero pocket melt on summer hikes. It's actually a balm, not a soup."</p>
           </article>
 
-          <article class="review-card editorial-card" data-review-tag="texture">
-            <div>
-              <div class="review-card-top">
-                <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
-                <span class="verified-badge">✓ Verified Buyer</span>
-              </div>
-              <h3 class="review-title">Cushiony hydration without sticky gloss</h3>
-              <p class="review-comment">"You can tell it's poured fresh — the shea butter and coconut oil texture is completely smooth, never grainy."</p>
+          <article class="review-card">
+            <div class="review-header">
+              <span class="stars-icon">★★★★★</span>
+              <h3 class="reviewer-name">Chloe R.</h3>
+              <span class="verified-badge">Verified Buyer</span>
             </div>
-            <div class="review-author-row">
-              <span class="review-author-name">Chloe R. · Portland, OR</span>
-              <span>Daily Glow Kit</span>
-            </div>
+            <p class="review-text">"Cushiony hydration without sticky gloss. Smells faint and real."</p>
           </article>
 
-          <article class="review-card editorial-card" data-review-tag="melt-proof">
-            <div>
-              <div class="review-card-top">
-                <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
-                <span class="verified-badge">✓ Verified Buyer</span>
-              </div>
-              <h3 class="review-title">Finally no synthetic fragrance irritation</h3>
-              <p class="review-comment">"Unscented plant-oil formula healed my windburned lips in two days flat. The in-hand scale photos made sizing crystal clear."</p>
+          <article class="review-card">
+            <div class="review-header">
+              <span class="stars-icon">★★★★★</span>
+              <h3 class="reviewer-name">Elena V.</h3>
+              <span class="verified-badge">Verified Buyer</span>
             </div>
-            <div class="review-author-row">
-              <span class="review-author-name">Elena V. · Tacoma, WA</span>
-              <span>Summer Balm</span>
-            </div>
+            <p class="review-text">"Instantly softens dry skin. The minimalist design is beautiful too."</p>
           </article>
         </div>
       </div>
