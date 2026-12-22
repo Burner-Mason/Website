@@ -13,7 +13,11 @@
   --clay: var(--terracotta);
   --clay-deep: var(--rose-gold-deep);
   --pastel-peach: #DF7E64; /* secondary accent */
+  --pastel-peach-soft: #F9EBE6;
   --pastel-sage: #7DA993;  /* success/natural highlight */
+  --pastel-sage-soft: #E6EFEA;
+  --pastel-sage-deep: #3D6B56;
+  --pastel-blush: #F5E6E2;
   --line: #E8D8C8;        /* borders */
   --ok: var(--pastel-sage); /* success */
   --ok-bg: #E6EFEA;
@@ -24,6 +28,8 @@
   --err-line: #F1CCD0;
   --max: 1080px;
   --radius: 0px;          /* square, modern editorial borders */
+  --font-display: "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
 /* Dark palette. Applied in two cases:
@@ -46,7 +52,11 @@
     --clay: var(--terracotta);
     --clay-deep: var(--rose-gold-deep);
     --pastel-peach: #EAA08C;
+    --pastel-peach-soft: #3D2924;
     --pastel-sage: #96BDAC;
+    --pastel-sage-soft: #1B3126;
+    --pastel-sage-deep: #96BDAC;
+    --pastel-blush: #3D221E;
     --line: #423830;
     --ok: var(--pastel-sage);
     --surface: #27221E;
@@ -55,6 +65,8 @@
     --err-text: #F3B3B7;
     --err-line: #632B30;
     --ok-bg: #1B3126;
+    --font-display: "EB Garamond", Georgia, "Times New Roman", serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   }
 }
 :root[data-theme="dark"] {
@@ -70,7 +82,11 @@
   --clay: var(--terracotta);
   --clay-deep: var(--rose-gold-deep);
   --pastel-peach: #EAA08C;
+  --pastel-peach-soft: #3D2924;
   --pastel-sage: #96BDAC;
+  --pastel-sage-soft: #1B3126;
+  --pastel-sage-deep: #96BDAC;
+  --pastel-blush: #3D221E;
   --line: #423830;
   --ok: var(--pastel-sage);
   --surface: #27221E;
@@ -79,6 +95,8 @@
   --err-text: #F3B3B7;
   --err-line: #632B30;
   --ok-bg: #1B3126;
+  --font-display: "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 /* Explicit light choice overrides a dark system preference. The light tokens
    already live in :root; we only need to pin the native color-scheme. */
@@ -103,7 +121,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, .serif {
+h1, h2, h3, .serif, .font-editorial-serif {
   font-family: "EB Garamond", Georgia, "Times New Roman", serif;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -384,7 +402,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 .note { font-size: 13px; color: var(--ink-soft); }
 .ece-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--ink-soft); font-size: 13px; letter-spacing: 0.04em; }
-.ece-divider::before, .ece-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.ece-divider::before, .ece-divider::after { content: \"\"; flex: 1; height: 1px; background: var(--line); }
 .msg { padding: 12px 14px; border-radius: var(--radius); font-size: 14px; margin: 12px 0; }
 .msg.err { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-line); }
 .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: -2px; }
@@ -497,4 +515,94 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .product-visual img, .card-media img {
   object-fit: cover;
   object-position: center;
+}
+
+/* ---- Pastel Background & Editorial Container Classes (@story:storefront-aesthetic) ---- */
+.bg-pastel-cream { background-color: var(--cream); }
+.bg-pastel-sand { background-color: var(--cream-2); }
+.bg-pastel-blush { background-color: var(--pastel-blush); }
+.bg-pastel-sage { background-color: var(--pastel-sage-soft); }
+.bg-pastel-peach { background-color: var(--pastel-peach-soft); }
+.bg-pastel-rose { background-color: var(--rose-beige); }
+
+.editorial-container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.editorial-section {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.editorial-card {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.editorial-card:hover {
+  background: var(--surface);
+  border-color: var(--terracotta);
+  box-shadow: 0 6px 16px rgba(184, 91, 99, 0.08);
+}
+
+/* ---- Modern Responsive Typography Classes (@story:storefront-aesthetic) ---- */
+.editorial-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  line-height: 1.08;
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+
+.editorial-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 4.5vw, 3.125rem);
+  line-height: 1.14;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.editorial-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  line-height: 1.2;
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+
+.editorial-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.4rem);
+  line-height: 1.28;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+
+.editorial-lead {
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  line-height: 1.62;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+
+.editorial-body, .font-modern-sans {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.1vw, 1.0625rem);
+  line-height: 1.65;
+}
+
+.editorial-eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 12px;
+  color: var(--clay-deep);
+  font-weight: 500;
+  margin-bottom: 14px;
 }
