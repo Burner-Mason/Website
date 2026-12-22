@@ -13,6 +13,7 @@
   --clay: var(--terracotta);
   --clay-deep: var(--rose-gold-deep);
   --pastel-peach: #DF7E64; /* secondary accent */
+  --pastel-peach-soft: #F9EBE6;
   --pastel-sage: #7DA993;  /* success/natural highlight */
   --line: #E8D8C8;        /* borders */
   --ok: var(--pastel-sage); /* success */
@@ -341,11 +342,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 }
 .line .name { font-family: "EB Garamond", Georgia, serif; font-size: 18px; }
 .line .lt { font-variant-numeric: tabular-nums; }
-.qty { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); }
-.qty button { width: 30px; height: 30px; border: none; background: none; cursor: pointer; font-size: 16px; color: var(--ink-soft); }
-.qty button:hover { color: var(--rose-gold); background: var(--cream-2); }
-.qty span { min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; font-size: 14px; }
-.line .rm { background: none; border: none; color: var(--ink-soft); cursor: pointer; font-size: 12px; text-decoration: underline; padding: 0; justify-self: start; }
+.qty { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); { padding: 0; justify-self: start; }
 .line .rm:hover { color: var(--clay-deep); }
 
 .subtotal { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
@@ -497,4 +494,127 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .product-visual img, .card-media img {
   object-fit: cover;
   object-position: center;
+}
+
+/* ---- Product Detail & In-Scale Image Gallery ---- */
+.gallery-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gallery-main {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+.gallery-main img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery-scale-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  background: rgba(252, 250, 246, 0.95);
+  border: 1px solid var(--terracotta);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.gallery-scale-badge strong {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 16px;
+  color: var(--ink);
+}
+.gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.thumb-btn {
+  appearance: none;
+  padding: 0;
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.thumb-btn img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid var(--line);
+}
+.thumb-btn span {
+  padding: 6px 8px;
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  background: var(--cream);
+  width: 100%;
+}
+.thumb-btn.active, .thumb-btn:hover {
+  border-color: var(--terracotta);
+  box-shadow: inset 0 0 0 1px var(--terracotta);
+}
+.thumb-btn.active span {
+  color: var(--clay-deep);
+  font-weight: 600;
+  background: var(--pastel-peach-soft);
+}
+.pastel-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--ink-soft);
+}
+.pastel-tag.peach {
+  background: var(--pastel-peach-soft);
+  border-color: var(--pastel-peach);
+  color: var(--clay-deep);
+}
+.scale-spec-box {
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  padding: 16px 18px;
+  margin: 22px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.scale-spec-item span {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+.scale-spec-item strong {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 18px;
+  color: var(--ink);
+}
+@media (max-width: 560px) {
+  .gallery-thumbs { grid-template-columns: repeat(2, 1fr); }
+  .scale-spec-box { grid-template-columns: 1fr; }
 }
