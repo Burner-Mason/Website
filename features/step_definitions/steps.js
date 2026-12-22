@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \*\"The Daily Glow Kit\"\*$/, function () {
+When(/^I query the catalog for \*\\\"The Daily Glow Kit\\\"\\*$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \*\"([^\\*\\\"]+)\"\* section$/, function (groupName) {
+When(/^I view the curated \\*\\\"([^\\*\\\"]+)\\\"\\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \*\"([^\\*\\\"]+)\"\* and add it to my cart$/, function (name) {
+When(/^I select \\*\\\"([^\\*\\\"]+)\\\"\\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \*\"([^\\*\\\"]+)\"\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \\*\\\"([^\\*\\\"]+)\\\"\\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -124,11 +124,11 @@ Given(/^all storefront rebrands and curated bundles are deployed$/, function () 
 });
 
 When(/^I execute the acceptance test suite$/, function () {
-  // This step executes inside the Cucumber suite, which is a success.
+  // This step executes inside the Cucumber suite, which is a success.\
   assert.ok(true);
 });
 
-Then(/^the tests for \*\"Pastel aesthetic and visual refresh\"\* and \*\"Curated Glow Sets bundles\"\* must pass completely$/, function () {
+Then(/^the tests for \\*\\\"Pastel aesthetic and visual refresh\\\"\\* and \\*\\\"Curated Glow Sets bundles\\\"\\* must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -141,8 +141,8 @@ Then(/^the tests for \*\"Pastel aesthetic and visual refresh\"\* and \*\"Curated
   loadCatalog();
   const catalog = global.window.BM_CATALOG;
   const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
-  assert.ok(bundle, 'Could not find \"The Daily Glow Kit\" bundle in catalog');
-  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be \"Glow Sets\"');
+  assert.ok(bundle, 'Could not find "The Daily Glow Kit" bundle in catalog');
+  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be "Glow Sets"');
   assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
   assert.ok(Array.isArray(bundle.constituents) && bundle.constituents.length > 0, 'Bundle must list constituent products');
   assert.ok(bundle.priceId && bundle.priceId.startsWith('price_'), 'Bundle must have a valid Stripe price ID starting with price_');
@@ -175,9 +175,9 @@ Then('I see editorial lifestyle imagery and clean product shots that showcase th
   });
 
   // Verify that the mapped images are valid image IDs
-  const validImages = [
-    "img-9847", "img-9856", "img-9857", "img-9852",
-    "img-9842", "img-9845", "img-9864", "img-9865"
+  const validImages = [\
+    "img-9847", "img-9856", "img-9857", "img-9852",\
+    "img-9842", "img-9845", "img-9864", "img-9865"\
   ];
   catalog.forEach(p => {
     if (p.image) {
@@ -309,4 +309,43 @@ Then('the copy avoids overly stiff or formal language', function () {
     assert.ok(!this.indexContent.toLowerCase().includes(phrase), `index.html should not contain clinical/formal phrase: ${phrase}`);
     assert.ok(!this.aboutContent.toLowerCase().includes(phrase), `about.html should not contain clinical/formal phrase: ${phrase}`);
   }
+});
+
+// --- New Steps for Verified Customer Reviews and Rating Summary (Issue #104) ---
+Given('I navigate to a product detail page', function () {
+  const productPath = path.join(__dirname, '../../docs/product.html');
+  assert.ok(fs.existsSync(productPath), 'product.html must exist');
+});
+
+When('I view the product information section', function () {
+  const productPath = path.join(__dirname, '../../docs/product.html');
+  const html = fs.readFileSync(productPath, 'utf8');
+  assert.ok(html.includes('id="product-detail"'), 'product.html must contain product-detail element');
+});
+
+Then('I see authentic customer reviews, star ratings, and review summaries', function () {
+  const productPath = path.join(__dirname, '../../docs/product.html');
+  const html = fs.readFileSync(productPath, 'utf8');
+  
+  // Verify data-testid attributes for @testid:product-reviews and @testid:rating-summary are present
+  assert.ok(html.includes('data-testid="product-reviews"'), 'product.html must contain data-testid="product-reviews"');
+  assert.ok(html.includes('data-testid="rating-summary"'), 'product.html must contain data-testid="rating-summary"');
+
+  // Verify reviews content and ratings
+  assert.ok(html.includes('★') || html.includes('star'), 'product.html should show star ratings');
+  assert.ok(html.includes('overall rating') || html.includes('Overall Rating') || html.includes('overall-rating'), 'product.html should show overall rating');
+  assert.ok(html.includes('verified reviews') || html.includes('Verified Customer Reviews') || html.includes('verified-reviews'), 'product.html should show verified reviews heading');
+});
+
+Then('product review cards with reviewer names, star rating icons, and comment text are rendered within the review section.', function () {
+  const productPath = path.join(__dirname, '../../docs/product.html');
+  const html = fs.readFileSync(productPath, 'utf8');
+
+  // Verify cards and author details
+  assert.ok(html.includes('review-card') || html.includes('editorial-card'), 'product.html must render review cards');
+  assert.ok(html.includes('★★★★★'), 'product.html must render star rating icons');
+  assert.ok(html.includes('review-comment') || html.includes('class="review-comment"'), 'product.html must render review comment text');
+  
+  // Reviewer names verification
+  assert.ok(html.includes('Hannah K.') || html.includes('Chloe R.') || html.includes('Elena V.'), 'product.html must render reviewer names');
 });
