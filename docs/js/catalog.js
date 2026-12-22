@@ -112,8 +112,8 @@ window.BM_CATALOG = [
     image: "img-9852",
     name: "The Daily Glow Kit",
     group: "Glow Sets",
-    price: 2800,
-    priceId: "price_1TkZ20RVq1nddwvLglowkit1",
+    price: 4200,
+    priceId: "price_1TkZ20RVq1nddwLglowkit1",
     blurb: "Your daily glow-up.",
     desc: "Your daily trio of Balm, Lip Oil, and Hand Salve — Day to keep your lips juicy, hands soft, and skin glowing.",
     detail:
