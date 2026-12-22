@@ -63,7 +63,7 @@ Given('the storefront catalog data is loaded', function () {
 });
 
 When(/^I query the catalog for \*\\\\\\\\\"The Daily Glow Kit\\\\\\\\\"$/, function () {
-  const name = \"The Daily Glow Kit\";
+  const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
 });
@@ -86,19 +86,19 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\\* section$/, function (groupName) {
+When(/^I view the curated \\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\\* and add it to my cart$/, function (name) {
+When(/^I select \\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\\* with the correct bundle price$/, function (name) {
-  const item = this.cart.find(it => item.name === name);
+Then(/^my cart contains \\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\* with the correct bundle price$/, function (name) {
+  const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
 });
@@ -128,7 +128,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \\\\\*\\\\\\\\\\\\\\\"Pastel aesthetic and visual refresh\\\\\\\\\\\\\\\"\\\\\\\\\* and \\\\\*\\\\\\\\\\\\\\\"Curated Glow Sets bundles\\\\\\\\\\\\\\\"\\\\\\\\\* must pass completely$/, function () {
+Then(/^the tests for \\\\\\\\*\\\\\\\\\\\\\\\"Pastel aesthetic and visual refresh\\\\\\\\\\\\\\\"\\\\\\\\* and \\\\\\\\*\\\\\\\\\\\\\\\"Curated Glow Sets bundles\\\\\\\\\\\\\\\"\\\\\\\\* must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -141,8 +141,8 @@ Then(/^the tests for \\\\\*\\\\\\\\\\\\\\\"Pastel aesthetic and visual refresh\\
   loadCatalog();
   const catalog = global.window.BM_CATALOG;
   const bundle = catalog.find(p => p.name === "The Daily Glow Kit");
-  assert.ok(bundle, 'Could not find \"The Daily Glow Kit\" bundle in catalog');
-  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be \"Glow Sets\"');
+  assert.ok(bundle, 'Could not find \\\"The Daily Glow Kit\\\" bundle in catalog');
+  assert.strictEqual(bundle.group, 'Glow Sets', 'Bundle group must be \\\"Glow Sets\\\"');
   assert.strictEqual(bundle.price, 2800, 'Bundle price must be 2800 cents ($28.00)');
   assert.ok(Array.isArray(bundle.constituents) && bundle.constituents.length > 0, 'Bundle must list constituent products');
   assert.ok(bundle.priceId && bundle.priceId.startsWith('price_'), 'Bundle must have a valid Stripe price ID starting with price_');
@@ -417,7 +417,7 @@ Then('the stylesheet defines display and lead typography classes with Eb Garamon
   assert.ok(css.includes('.editorial-lead'), 'CSS must define .editorial-lead class');
 
   // Verify display uses "EB Garamond" (or "Eb Garamond") or fallback serif
-  const displayStyleMatch = css.match(/\\.editorial-display\s*\{([^}]+)\}/);
+  const displayStyleMatch = css.match(/\.editorial-display\s*\{([^}]+)\}/);
   assert.ok(displayStyleMatch, 'Could not find .editorial-display style block');
   const displayStyleBlock = displayStyleMatch[1].toLowerCase();
   assert.ok(
@@ -426,7 +426,7 @@ Then('the stylesheet defines display and lead typography classes with Eb Garamon
   );
 
   // Verify lead uses modern sans fallback
-  const leadStyleMatch = css.match(/\\.editorial-lead\s*\{([^}]+)\}/);
+  const leadStyleMatch = css.match(/\.editorial-lead\s*\{([^}]+)\}/);
   assert.ok(leadStyleMatch, 'Could not find .editorial-lead style block');
   const leadStyleBlock = leadStyleMatch[1].toLowerCase();
   assert.ok(
