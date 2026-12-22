@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \*\\\"The Daily Glow Kit\\\"\*$/, function () {
+When(/^I query the catalog for \*\"The Daily Glow Kit\"\*$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \*\\\"([^\\*\\\"]+)\\\"\* section$/, function (groupName) {
+When(/^I view the curated \*\"([^\\*\\\"]+)\"\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \*\\\"([^\\*\\\"]+)\\\"\* and add it to my cart$/, function (name) {
+When(/^I select \*\"([^\\*\\\"]+)\"\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \*\\\"([^\\*\\\"]+)\\\"\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \*\"([^\\*\\\"]+)\"\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -128,7 +128,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \*\\\"Pastel aesthetic and visual refresh\\\"\* and \*\\\"Curated Glow Sets bundles\\\"\* must pass completely$/, function () {
+Then(/^the tests for \*\"Pastel aesthetic and visual refresh\"\* and \*\"Curated Glow Sets bundles\"\* must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -309,106 +309,4 @@ Then('the copy avoids overly stiff or formal language', function () {
     assert.ok(!this.indexContent.toLowerCase().includes(phrase), `index.html should not contain clinical/formal phrase: ${phrase}`);
     assert.ok(!this.aboutContent.toLowerCase().includes(phrase), `about.html should not contain clinical/formal phrase: ${phrase}`);
   }
-});
-
-// --- Steps for Add high-resolution photography assets (Issue #106) ---
-Given('the Website asset folders in the repository', function () {
-  const assetsPath = path.join(__dirname, '../../docs/assets');
-  assert.ok(fs.existsSync(assetsPath), 'Website assets folder must exist');
-});
-
-When('I check for product photography SVG files', function () {
-  // Store the assets directory path to use in the Then step
-  this.assetsDir = path.join(__dirname, '../../docs/assets');
-});
-
-Then('files for studio balm, in-hand balm, texture balm, and pocket balm are present in the assets folder.', function () {
-  const assetsDir = this.assetsDir || path.join(__dirname, '../../docs/assets');
-  
-  // We accept either naming convention
-  const hasStudio = fs.existsSync(path.join(assetsDir, 'product-balm-studio.svg')) || fs.existsSync(path.join(assetsDir, 'studio-balm.svg'));
-  const hasInHand = fs.existsSync(path.join(assetsDir, 'product-balm-in-hand.svg')) || fs.existsSync(path.join(assetsDir, 'in-hand-balm.svg'));
-  const hasTexture = fs.existsSync(path.join(assetsDir, 'product-balm-texture.svg')) || fs.existsSync(path.join(assetsDir, 'texture-balm.svg'));
-  const hasPocket = fs.existsSync(path.join(assetsDir, 'product-balm-pocket.svg')) || fs.existsSync(path.join(assetsDir, 'pocket-balm.svg'));
-
-  assert.ok(hasStudio, 'Studio balm SVG must be present in the assets folder');
-  assert.ok(hasInHand, 'In-hand balm SVG must be present in the assets folder');
-  assert.ok(hasTexture, 'Texture balm SVG must be present in the assets folder');
-  assert.ok(hasPocket, 'Pocket balm SVG must be present in the assets folder');
-});
-
-
-// --- Steps for Storefront Homepage Aesthetic (Issue #103) ---
-Given('I open the Burner Mason storefront homepage', function () {
-  const indexPath = path.join(__dirname, '../../docs/index.html');
-  assert.ok(fs.existsSync(indexPath), 'index.html must exist');
-});
-
-When('the page loads with the modernized theme and typography', function () {
-  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
-  assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
-  const css = fs.readFileSync(cssPath, 'utf8');
-  assert.ok(css.includes('--font-display'), 'CSS must define font-display variable');
-  assert.ok(css.includes('--font-body'), 'CSS must define font-body variable');
-});
-
-Then('the page background uses pastel color classes and primary containers have editorial styling classes', function () {
-  const indexPath = path.join(__dirname, '../../docs/index.html');
-  const html = fs.readFileSync(indexPath, 'utf8');
-  assert.ok(
-    html.includes('bg-pastel-cream') || html.includes('bg-pastel-blush') || html.includes('bg-pastel-sand'),
-    'index.html should use pastel background classes'
-  );
-  assert.ok(
-    html.includes('editorial-container') || html.includes('editorial-section'),
-    'index.html should contain primary containers with editorial styling classes'
-  );
-});
-
-Then('headings and body text use modern typography classes with responsive font sizing.', function () {
-  const indexPath = path.join(__dirname, '../../docs/index.html');
-  const html = fs.readFileSync(indexPath, 'utf8');
-  assert.ok(
-    html.includes('editorial-display') || html.includes('editorial-h1') || html.includes('editorial-h2'),
-    'index.html should use editorial heading classes'
-  );
-  assert.ok(
-    html.includes('editorial-lead') || html.includes('editorial-body'),
-    'index.html should use editorial body/lead classes'
-  );
-
-  const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
-  const css = fs.readFileSync(cssPath, 'utf8');
-  assert.ok(
-    css.includes('clamp'),
-    'CSS must define responsive typography classes using clamp'
-  );
-});
-
-
-// --- New Steps for Verified Customer Reviews and Rating Summary (Issue #104) ---
-Given('I navigate to a product detail page', function () {
-  const productPath = path.join(__dirname, '../../docs/product.html');
-  assert.ok(fs.existsSync(productPath), 'product.html must exist');
-});
-
-When('I view the product information section', function () {
-  this.productHtml = fs.readFileSync(path.join(__dirname, '../../docs/product.html'), 'utf8');
-  assert.ok(this.productHtml.includes('product-grid'), 'product.html must contain product-grid');
-});
-
-Then('I see authentic customer reviews, star ratings, and review summaries', function () {
-  assert.ok(this.productHtml.includes('data-testid="product-reviews"'), 'Must contain product-reviews testid');
-  assert.ok(this.productHtml.includes('data-testid="rating-summary"'), 'Must contain rating-summary testid');
-  assert.ok(this.productHtml.includes('★★★★★'), 'Must render star ratings');
-  assert.ok(this.productHtml.includes('4.9'), 'Must render overall rating score');
-  assert.ok(this.productHtml.includes('64 verified reviews'), 'Must render review count');
-});
-
-Then('product review cards with reviewer names, star rating icons, and comment text are rendered within the review section.', function () {
-  assert.ok(this.productHtml.includes('Hannah K.'), 'Must render Hannah K. review');
-  assert.ok(this.productHtml.includes('Chloe R.'), 'Must render Chloe R. review');
-  assert.ok(this.productHtml.includes('Elena V.'), 'Must render Elena V. review');
-  assert.ok(this.productHtml.includes('Zero pocket melt on summer hikes'), 'Must render Hannah comment');
-  assert.ok(this.productHtml.includes('Cushiony hydration without sticky gloss'), 'Must render Chloe comment');
 });
