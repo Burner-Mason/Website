@@ -39,6 +39,7 @@
   } else {
     set("p-mark", initials(product.name));
   }
+
   set(
     "p-group",
     product.group === "Lips"
