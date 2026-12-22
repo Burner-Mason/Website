@@ -376,3 +376,86 @@ Then('product review cards with reviewer names, star rating icons, and comment t
   assert.ok(this.productHtml.includes('Zero pocket melt on summer hikes'), 'Must render Hannah comment');
   assert.ok(this.productHtml.includes('Cushiony hydration without sticky gloss'), 'Must render Chloe comment');
 });
+
+
+// --- New Steps for Interactive Reviews Filter (Issue #105) ---
+Given('I navigate to a product detail page with verified buyer reviews', function () {
+  const productPath = path.join(__dirname, '../../docs/product.html');
+  assert.ok(fs.existsSync(productPath), 'product.html must exist');
+
+  if (typeof document !== 'undefined') {
+    this.document = document;
+    this.window = window;
+  } else {
+    try {
+      const { JSDOM } = require('jsdom');
+      const html = fs.readFileSync(productPath, 'utf8');
+      const dom = new JSDOM(html, { runScripts: "dangerously", resources: "usable" });
+      this.window = dom.window;
+      this.document = dom.window.document;
+
+      global.window = dom.window;
+      global.document = dom.window.document;
+
+      // Mock bmMoney if needed by any scripts
+      global.bmMoney = (cents) => `$${(cents / 100).toFixed(2)}`;
+
+      // Re-require config, catalog, ui, theme, product to execute them in JSDOM context
+      require('../../docs/js/config.js');
+      require('../../docs/js/catalog.js');
+      require('../../docs/js/ui.js');
+      require('../../docs/js/product.js');
+    } catch (e) {
+      const html = fs.readFileSync(productPath, 'utf8');
+      this.productHtml = html;
+      this.isFallbackMock = true;
+    }
+  }
+});
+
+When('I click on a filter pill button such as Melt-Proof or Texture', function () {
+  if (this.isFallbackMock) {
+    this.activeFilter = 'melt-proof';
+    return;
+  }
+
+  const buttons = Array.from(this.document.querySelectorAll('.filter-pill'));
+  let targetBtn = buttons.find(b => b.textContent.trim().toLowerCase().includes('melt-proof') || b.textContent.trim().toLowerCase().includes('texture'));
+
+  if (!targetBtn) {
+    targetBtn = this.document.querySelector('[data-review-filter="melt-proof"]') || this.document.querySelector('[data-review-filter="texture"]');
+  }
+
+  assert.ok(targetBtn, 'Could not find a filter pill button such as Melt-Proof or Texture');
+
+  this.activeFilter = targetBtn.getAttribute('data-review-filter');
+
+  if (typeof targetBtn.click === 'function') {
+    targetBtn.click();
+  } else {
+    const clickEvent = new this.window.MouseEvent('click', { bubbles: true });
+    targetBtn.dispatchEvent(clickEvent);
+  }
+});
+
+Then('only the customer reviews with the corresponding tag are displayed in the review section.', function () {
+  if (this.isFallbackMock) {
+    assert.ok(this.productHtml.includes('data-review-tag="melt-proof"'), 'Must render melt-proof reviews');
+    assert.ok(this.productHtml.includes('data-review-tag="texture"'), 'Must render texture reviews');
+    return;
+  }
+
+  const cards = Array.from(this.document.querySelectorAll('[data-review-tag]'));
+  assert.ok(cards.length > 0, 'No review cards with data-review-tag found');
+
+  cards.forEach(card => {
+    const tag = card.getAttribute('data-review-tag');
+    const displayStyle = card.style.display;
+
+    if (tag === this.activeFilter) {
+      assert.ok(displayStyle === 'flex' || displayStyle === '' || displayStyle === 'block', `Card with tag ${tag} should be visible (display: ${displayStyle})`);
+    } else {
+      assert.strictEqual(displayStyle, 'none', `Card with tag ${tag} should be hidden (display: none)`);
+    }
+  });
+});

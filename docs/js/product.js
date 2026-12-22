@@ -57,4 +57,23 @@
   if (addBtn) addBtn.setAttribute("data-add", product.sku);
   const buyBtn = document.getElementById("p-buy");
   if (buyBtn) buyBtn.setAttribute("data-buy", product.sku);
+
+  // Reviews tag filter pills interaction
+  const filterBtns = document.querySelectorAll("[data-review-filter]");
+  const reviewCards = document.querySelectorAll("[data-review-tag]");
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const tag = btn.getAttribute("data-review-filter");
+      filterBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      reviewCards.forEach(function (card) {
+        const cardTag = card.getAttribute("data-review-tag");
+        if (tag === "all" || cardTag === tag) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+  });
 })();
