@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \\*\\\\\\\"The Daily Glow Kit\\\\\\\"\\\\*$/, function () {
+When(/^I query the catalog for \*\"The Daily Glow Kit\"\*$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \\*\\\\\\\"([^\\\\\\*\\\\\\\"]+)\\\\\\\"\\* section$/, function (groupName) {
+When(/^I view the curated \*\"([^\*\\\"]+)\"\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \\*\\\\\\\"([^\\\\\\*\\\\\\\"]+)\\\\\\\"\\* and add it to my cart$/, function (name) {
+When(/^I select \*\"([^\*\\\"]+)\"\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \\*\\\\\\\"([^\\\\\\*\\\\\\\"]+)\\\\\\\"\\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \*\"([^\*\\\"]+)\"\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -128,7 +128,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \\*\\\\\\\"Pastel aesthetic and visual refresh\\\\\\\"\\* and \\*\\\\\\\"Curated Glow Sets bundles\\\\\\\"\\* must pass completely$/, function () {
+Then(/^the tests for \*\"Pastel aesthetic and visual refresh\"\* and \*\"Curated Glow Sets bundles\"\* must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -302,6 +302,17 @@ Then('the tone is relatable, friendly, direct, and transparent about ingredients
   );
 });
 
+Then('the copy avoids overly stiff or formal language', function () {
+  const formalPhrases = ['clinical-strength', 'dermatological', 'efficacy', 'formulation methodology', 'dermatologist tested', 'pharmacological'];
+  for (const phrase of formalPhrases) {
+    assert.ok(!this.catalogContent.toLowerCase().includes(phrase), `catalog.js should not contain clinical/formal phrase: ${phrase}`);
+    assert.ok(!this.indexContent.toLowerCase().includes(phrase), `index.html should not contain clinical/formal phrase: ${phrase}`);
+    assert.ok(!this.aboutContent.toLowerCase().includes(phrase), `about.html should not contain clinical/formal phrase: ${phrase}`);
+  }
+});
+
+
+// --- Step definitions added specifically for Issue #92 ---
 Then('the tone is relatable, friendly, direct, and fully transparent about clean ingredients', function () {
   // Check that the copy in catalog.js mentions ingredients and uses a relatable tone.
   assert.ok(
@@ -351,14 +362,3 @@ Then('the tone is relatable, friendly, direct, and fully transparent about clean
     'about.html should explain ingredients and benefits'
   );
 });
-
-Then('the copy avoids overly stiff or formal language', function () {
-  const formalPhrases = ['clinical-strength', 'dermatological', 'efficacy', 'formulation methodology', 'dermatologist tested', 'pharmacological'];
-  for (const phrase of formalPhrases) {
-    assert.ok(!this.catalogContent.toLowerCase().includes(phrase), `catalog.js should not contain clinical/formal phrase: ${phrase}`);
-    assert.ok(!this.indexContent.toLowerCase().includes(phrase), `index.html should not contain clinical/formal phrase: ${phrase}`);
-    assert.ok(!this.aboutContent.toLowerCase().includes(phrase), `about.html should not contain clinical/formal phrase: ${phrase}`);
-  }
-});
-
-// Triggering acceptance check.
