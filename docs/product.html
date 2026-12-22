@@ -74,9 +74,9 @@
             </div>
 
             <ul class="product-meta">
-              <li>Handmade in Washington, in small batches</li>
-              <li>Built from natural materials, no filler</li>
-              <li>Perfected over a year of testing</li>
+              <li class="pdp-meta-item">Handmade in Washington, in small batches</li>
+              <li class="pdp-meta-item">Built from natural materials, no filler</li>
+              <li class="pdp-meta-item">Perfected over a year of testing</li>
             </ul>
 
             <p class="patron-note">Made in small batches for patrons who'd rather have the formula than the packaging.</p>
@@ -129,8 +129,16 @@
           </div>
         </div>
 
+        <div class="reviews-carousel-header">
+          <div class="reviews-filter-pills">
+            <button class="filter-pill active" data-review-filter="all">Show All</button>
+            <button class="filter-pill" data-review-filter="melt-proof">Melt-Proof</button>
+            <button class="filter-pill" data-review-filter="texture">Texture</button>
+          </div>
+        </div>
+
         <div class="reviews-grid-3">
-          <article class="review-card editorial-card">
+          <article class="review-card editorial-card" data-review-tag="melt-proof">
             <div>
               <div class="review-card-top">
                 <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
@@ -145,7 +153,7 @@
             </div>
           </article>
 
-          <article class="review-card editorial-card">
+          <article class="review-card editorial-card" data-review-tag="texture">
             <div>
               <div class="review-card-top">
                 <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
@@ -160,7 +168,7 @@
             </div>
           </article>
 
-          <article class="review-card editorial-card">
+          <article class="review-card editorial-card" data-review-tag="melt-proof">
             <div>
               <div class="review-card-top">
                 <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
