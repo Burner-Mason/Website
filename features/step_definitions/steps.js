@@ -62,7 +62,7 @@ Given('the storefront catalog data is loaded', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I query the catalog for \\*\\\\\\\\\"The Daily Glow Kit\\\\\\\\\"$/, function () {
+When(/^I query the catalog for \*\\\\"The Daily Glow Kit\\"$/, function () {
   const name = "The Daily Glow Kit";
   this.queryResult = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(this.queryResult, `Could not find product ${name} in catalog`);
@@ -86,18 +86,18 @@ Given('I am on the storefront catalog', function () {
   assert.ok(global.window.BM_CATALOG);
 });
 
-When(/^I view the curated \\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\* section$/, function (groupName) {
+When(/^I view the curated \\\*\\\\\\\"([^\\\*\\\\\\\"]+)\\\\\\\"\\\* section$/, function (groupName) {
   const groupExists = global.window.BM_CATALOG.some(p => p.group === groupName);
   assert.ok(groupExists, `Group ${groupName} not found in catalog`);
 });
 
-When(/^I select \\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\* and add it to my cart$/, function (name) {
+When(/^I select \\\*\\\\\\\"([^\\\*\\\\\\\"]+)\\\\\\\"\\\* and add it to my cart$/, function (name) {
   const p = global.window.BM_CATALOG.find(p => p.name === name);
   assert.ok(p, `Could not find product ${name}`);
   this.cart = [{ ...p, qty: 1 }];
 });
 
-Then(/^my cart contains \\\\\\\\*\\\\\\\\\\\\\\\"([^\\\\\\\\*\\\\\\\\\\\\\\\"]+)\\\\\\\\\\\\\\\"\\\\\\\\* with the correct bundle price$/, function (name) {
+Then(/^my cart contains \\\*\\\\\\\"([^\\\*\\\\\\\"]+)\\\\\\\"\\\* with the correct bundle price$/, function (name) {
   const item = this.cart.find(it => it.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
@@ -128,7 +128,7 @@ When(/^I execute the acceptance test suite$/, function () {
   assert.ok(true);
 });
 
-Then(/^the tests for \\\\\\\\*\\\\\\\\\\\\\\\"Pastel aesthetic and visual refresh\\\\\\\\\\\\\\\"\\\\\\\\* and \\\\\\\\*\\\\\\\\\\\\\\\"Curated Glow Sets bundles\\\\\\\\\\\\\\\"\\\\\\\\* must pass completely$/, function () {
+Then(/^the tests for \\\*\\\\\\\"Pastel aesthetic and visual refresh\\\\\\\"\\\* and \\\*\\\\\\\"Curated Glow Sets bundles\\\\\\\"\\\* must pass completely$/, function () {
   // 1. Double check pastel aesthetic rebrand parameters
   const cssPath = path.join(__dirname, '../../docs/assets/styles.css');
   assert.ok(fs.existsSync(cssPath), 'styles.css must exist');
@@ -433,6 +433,34 @@ Then('the stylesheet defines display and lead typography classes with Eb Garamon
     leadStyleBlock.includes('sans-serif') || leadStyleBlock.includes('system-ui') || leadStyleBlock.includes('-apple-system'),
     'Lead font family must specify modern sans fallback'
   );
+});
+
+
+// --- New Steps for Verified Customer Reviews and Rating Summary (Issue #104) ---
+Given('I navigate to a product detail page', function () {
+  const productPath = path.join(__dirname, '../../docs/product.html');
+  assert.ok(fs.existsSync(productPath), 'product.html must exist');
+});
+
+When('I view the product information section', function () {
+  this.productHtml = fs.readFileSync(path.join(__dirname, '../../docs/product.html'), 'utf8');
+  assert.ok(this.productHtml.includes('product-grid'), 'product.html must contain product-grid');
+});
+
+Then('I see authentic customer reviews, star ratings, and review summaries', function () {
+  assert.ok(this.productHtml.includes('data-testid="product-reviews"'), 'Must contain product-reviews testid');
+  assert.ok(this.productHtml.includes('data-testid="rating-summary"'), 'Must contain rating-summary testid');
+  assert.ok(this.productHtml.includes('★★★★★'), 'Must render star ratings');
+  assert.ok(this.productHtml.includes('4.9'), 'Must render overall rating score');
+  assert.ok(this.productHtml.includes('64 verified reviews'), 'Must render review count');
+});
+
+Then('product review cards with reviewer names, star rating icons, and comment text are rendered within the review section.', function () {
+  assert.ok(this.productHtml.includes('Hannah K.'), 'Must render Hannah K. review');
+  assert.ok(this.productHtml.includes('Chloe R.'), 'Must render Chloe R. review');
+  assert.ok(this.productHtml.includes('Elena V.'), 'Must render Elena V. review');
+  assert.ok(this.productHtml.includes('Zero pocket melt on summer hikes'), 'Must render Hannah comment');
+  assert.ok(this.productHtml.includes('Cushiony hydration without sticky gloss'), 'Must render Chloe comment');
 });
 
 

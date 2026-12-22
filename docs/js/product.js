@@ -8,12 +8,14 @@
 
   const detail = document.getElementById("product-detail");
   const notfound = document.getElementById("product-notfound");
+  const reviewsSec = document.getElementById("verified-reviews");
   const visual = document.querySelector(".product-visual");
   const specBox = document.getElementById("p-spec-box");
 
   if (!product) {
     if (detail) detail.hidden = true;
     if (notfound) notfound.hidden = false;
+    if (reviewsSec) reviewsSec.hidden = true;
     document.title = "Not found — Burner Mason";
     return;
   }
@@ -66,7 +68,7 @@
           </button>
           <button type="button" class="thumb-btn" data-gallery-index="3" aria-pressed="false">
             <img src="assets/product-balm-pocket.svg" alt="Pocket and linen tote lifestyle view showing Summer Balm beside the 2.0 oz Hand Salve tin" />
-            <span>04 · Pocket &amp; Tote</span>
+            <span>04 · Pocket & Tote</span>
           </button>
         </div>
       </div>
