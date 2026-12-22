@@ -98,7 +98,7 @@ When(/^I select \\\\\*\\\\\"([^\\\\*\\\\\"]+)\\\\\\\"\\\\\* and add it to my car
 });
 
 Then(/^my cart contains \\\\\*\\\\\"([^\\\\*\\\\\"]+)\\\\\\\"\\\\\* with the correct bundle price$/, function (name) {
-  const item = this.cart.find(it => it.name === name);
+  const item = this.cart.find(it => item.name === name);
   assert.ok(item, `Item ${name} not found in cart`);
   assert.strictEqual(item.price, 2800, "Bundle price should be 2800");
 });
