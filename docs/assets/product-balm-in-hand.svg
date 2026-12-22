@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="scaleBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2E8DC"/>
+      <stop offset="100%" stop-color="#E6EFEA"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#scaleBg)"/>
+  <!-- Architectural grid lines for true-to-scale reference -->
+  <g stroke="#D8C4B0" stroke-width="1" stroke-dasharray="4 6" opacity="0.7">
+    <line x1="120" y1="180" x2="680" y2="180"/>
+    <line x1="120" y1="520" x2="680" y2="520"/>
+    <line x1="250" y1="120" x2="250" y2="680"/>
+    <line x1="550" y1="120" x2="550" y2="680"/>
+  </g>
+  <!-- Stylized woman's palm/hand silhouette holding the balm for scale -->
+  <path d="M180,680 C205,565 255,485 335,455 C385,438 450,445 495,410 C525,388 510,348 470,362 C432,375 390,392 348,392 L348,240 C348,215 438,215 438,240 L438,480 C485,480 545,510 568,575 L595,680 Z" fill="#E6D5C3" stroke="#C86D51" stroke-width="2"/>
+  <!-- True-to-scale Balm Tube in hand (67mm height vs 16mm diameter) -->
+  <rect x="348" y="180" width="90" height="340" rx="6" fill="#FCFAF6" stroke="#A43F29" stroke-width="2.5"/>
+  <rect x="348" y="180" width="90" height="62" rx="4" fill="#DF7E64" stroke="#A43F29" stroke-width="2"/>
+  <text x="393" y="340" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#2B2825" letter-spacing="2">BURNER</text>
+  <text x="393" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#2B2825" letter-spacing="2">MASON</text>
+  <text x="393" y="395" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#A43F29">0.15 oz</text>
+  <!-- Dimension Callout Lines (Height: 67mm / 2.63 in) -->
+  <line x1="485" y1="180" x2="535" y2="180" stroke="#A43F29" stroke-width="2"/>
+  <line x1="485" y1="520" x2="535" y2="520" stroke="#A43F29" stroke-width="2"/>
+  <line x1="510" y1="180" x2="510" y2="520" stroke="#A43F29" stroke-width="2"/>
+  <rect x="530" y="315" width="210" height="72" fill="#FCFAF6" stroke="#C86D51" stroke-width="1.5"/>
+  <text x="635" y="344" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#2B2825">67 mm · 2.63 in</text>
+  <text x="635" y="368" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#6B6258" letter-spacing="1">FITS ANY COIN POCKET</text>
+  <!-- Diameter Callout (16mm) -->
+  <line x1="348" y1="145" x2="438" y2="145" stroke="#A43F29" stroke-width="2"/>
+  <text x="393" y="132" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#A43F29" font-weight="bold">Ø 16 mm BARREL</text>
+  <!-- Header Badge -->
+  <rect x="48" y="48" width="275" height="38" fill="#FCFAF6" stroke="#E8D8C8" stroke-width="1.5"/>
+  <text x="185" y="72" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#3D6B56" letter-spacing="2">02 · IN-HAND SCALE REFERENCE</text>
+</svg>
