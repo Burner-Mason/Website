@@ -1,62 +1,100 @@
-// Burner Mason — product detail page. Renders from ?sku= against the catalog.
-// All catalog text is injected via textContent (never innerHTML) — safe by default.
-
 (function () {
-  const params = new URLSearchParams(location.search);
+  const params = new URLSearchParams(window.location.search);
   const sku = params.get("sku");
-  const product = (window.BM_CATALOG || []).find((p) => p.sku === sku);
+  const product = window.BM_CATALOG ? window.BM_CATALOG.find(p => p.sku === sku) : null;
 
   const detail = document.getElementById("product-detail");
   const notfound = document.getElementById("product-notfound");
   const reviewsSec = document.getElementById("verified-reviews");
+  const visual = document.querySelector(".product-visual");
+  const specBox = document.getElementById("p-spec-box");
 
   if (!product) {
     if (detail) detail.hidden = true;
-    if (notfound) notfound.hidden = false;
-    if (reviewsSec) reviewsSec.hidden = true;
-    document.title = "Not found — Burner Mason";
+    if (notfound) notfound.removeAttribute("hidden");
+    if (reviewsSec) reviewsSec.style.display = "none";
     return;
   }
 
-  const initials = (name) => name.replace(/^Hand .*—\s*/, "").trim()[0] || name[0];
-  const set = (id, text) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = text;
-  };
-
-  document.title = `${product.name} — Burner Mason`;
-
-  // Hero: product photo if mapped, else a "coming soon" placeholder, else the mark.
-  const visual = document.querySelector(".product-visual");
-  if (product.image && visual) {
-    visual.classList.add("has-photo");
-    visual.innerHTML = "";
-    visual.appendChild(window.bmProductImage(product, "hero", true));
-  } else if (product.comingSoon && visual) {
-    visual.classList.add("is-soon");
-    visual.innerHTML = "";
-    visual.appendChild(window.bmComingSoon(product, true));
-  } else {
-    set("p-mark", initials(product.name));
-  }
-  set(
-    "p-group",
-    product.group === "Lips"
-      ? "For lips"
-      : product.group === "Glow Sets"
-      ? "Glow Set Bundle"
-      : "For hands"
-  );
-  set("p-name", product.name);
-  set("p-price", bmMoney(product.price));
-  set("p-desc", product.desc);
-  set("p-detail", product.detail || "");
-
-  // ui.js handles the clicks (add-to-cart and buy-now) via these data attributes.
-  const addBtn = document.getElementById("p-add");
-  if (addBtn) addBtn.setAttribute("data-add", product.sku);
+  // Render text content
+  const group = document.getElementById("p-group");
+  const name = document.getElementById("p-name");
+  const price = document.getElementById("p-price");
+  const desc = document.getElementById("p-desc");
+  const pDetail = document.getElementById("p-detail");
   const buyBtn = document.getElementById("p-buy");
-  if (buyBtn) buyBtn.setAttribute("data-buy", product.sku);
+  const addBtn = document.getElementById("p-add");
+
+  if (group) group.textContent = product.group;
+  if (name) name.textContent = product.name;
+  if (price) price.textContent = typeof window.bmMoney === "function" ? window.bmMoney(product.price) : `$${(product.price / 100).toFixed(2)}`;
+  if (desc) desc.textContent = product.desc;
+  if (pDetail) pDetail.textContent = product.detail;
+
+  if (buyBtn) {
+    buyBtn.setAttribute("data-buy", product.sku);
+    if (product.comingSoon) {
+      buyBtn.textContent = "Coming Soon";
+      buyBtn.disabled = true;
+    }
+  }
+  if (addBtn) {
+    addBtn.setAttribute("data-add", product.sku);
+    if (product.comingSoon) addBtn.style.display = "none";
+  }
+
+  if (product.sku === "balm-summer" && visual) {
+    visual.classList.add("has-gallery");
+    visual.innerHTML = `
+      <div class="gallery-stage" data-testid="product-image-gallery" id="pdp-gallery">
+        <div class="gallery-main-container">
+          <img src="assets/product-balm-studio.svg" alt="Summer Balm - Studio" class="gallery-main" id="gallery-main" data-testid="lifestyle-photo" />
+        </div>
+        <div class="gallery-thumbs" id="gallery-thumbs">
+          <button class="thumb-btn active" data-image="assets/product-balm-studio.svg" aria-label="View Studio Image">
+            <img src="assets/product-balm-studio.svg" alt="Summer Balm Studio Thumbnail" />
+          </button>
+          <button class="thumb-btn" data-image="assets/product-balm-in-hand.svg" aria-label="View In-Hand Image">
+            <img src="assets/product-balm-in-hand.svg" alt="Summer Balm In-Hand Thumbnail" />
+          </button>
+          <button class="thumb-btn" data-image="assets/product-balm-texture.svg" aria-label="View Texture Image">
+            <img src="assets/product-balm-texture.svg" alt="Summer Balm Texture Thumbnail" />
+          </button>
+          <button class="thumb-btn" data-image="assets/product-balm-pocket.svg" aria-label="View Pocket Image">
+            <img src="assets/product-balm-pocket.svg" alt="Summer Balm Pocket Thumbnail" />
+          </button>
+        </div>
+      </div>
+    `;
+
+    // Thumb switcher logic
+    const mainImg = document.getElementById("gallery-main");
+    const thumbs = document.querySelectorAll(".thumb-btn");
+    thumbs.forEach(btn => {
+      btn.addEventListener("click", function() {
+        const newSrc = btn.getAttribute("data-image");
+        if (mainImg && newSrc) {
+          mainImg.setAttribute("src", newSrc);
+          // update alt
+          if (newSrc.includes("studio")) mainImg.setAttribute("alt", "Summer Balm - Studio");
+          else if (newSrc.includes("in-hand")) mainImg.setAttribute("alt", "Summer Balm - In-Hand");
+          else if (newSrc.includes("texture")) mainImg.setAttribute("alt", "Summer Balm - Texture");
+          else if (newSrc.includes("pocket")) mainImg.setAttribute("alt", "Summer Balm - Pocket");
+        }
+        thumbs.forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+  }
+
+  // Show specs for Summer Balm, hide otherwise
+  if (specBox) {
+    if (product.sku === "balm-summer") {
+      specBox.style.display = "block";
+    } else {
+      specBox.style.display = "none";
+    }
+  }
 
   // Reviews tag filter pills interaction
   const filterBtns = document.querySelectorAll("[data-review-filter]");
