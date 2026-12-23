@@ -14,7 +14,9 @@
     if (notfound) notfound.removeAttribute("hidden");
     if (reviewsSec) reviewsSec.style.display = "none";
     return;
-  }\n\n  // Render text content
+  }
+
+  // Render text content
   const group = document.getElementById("p-group");
   const name = document.getElementById("p-name");
   const price = document.getElementById("p-price");

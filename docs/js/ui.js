@@ -91,7 +91,7 @@
             return `
         <div class="line">
           <span class="name">${l.name}${breakdown}</span>
-          <span class="lt">${bmMoney(l.lineTotal)}</span>
+          <span class="l-t">${bmMoney(l.lineTotal)}</span>
           <div class="qty">
             <button data-dec="${l.sku}" aria-label="Decrease">−</button>
             <span>${l.qty}</span>
@@ -112,7 +112,7 @@
         <div class="subtotal">
           <span>Subtotal</span>
           <span class="amt">${bmMoney(subtotal)}</span>
-        </div >
+        </div>
         <p class="ship-hint ${met ? "met" : ""}">
           ${met ? "You've got free shipping." : `Add ${bmMoney(remaining)} more for free shipping.`}
         </p>
