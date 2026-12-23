@@ -7,6 +7,7 @@
   const notfound = document.getElementById("product-notfound");
   const reviewsSec = document.getElementById("verified-reviews");
   const visual = document.querySelector(".product-visual");
+  const pdpLifestyleGallery = document.getElementById("pdp-lifestyle-gallery");
   const specBox = document.getElementById("p-spec-box");
 
   if (!product) {
@@ -45,9 +46,9 @@
 
   if (product.sku === "balm-summer" && visual) {
     visual.classList.add("has-gallery");
-    visual.setAttribute("data-testid", "lifestyle-gallery");
-    visual.innerHTML = `
-      <div class="gallery-stage" data-testid="lifestyle-gallery" id="pdp-gallery">
+    const targetElement = pdpLifestyleGallery || visual;
+    targetElement.innerHTML = `
+      <div class="gallery-stage" id="pdp-gallery">
         <div class="gallery-main-container gallery-main">
           <img src="assets/product-balm-studio.svg" alt="Summer Balm 0.15 oz coral candelilla wax tube resting on a warm travertine stone pedestal with botanical sage leaves" id="gallery-main" />
           <div class="gallery-scale-badge">
@@ -74,6 +75,10 @@
           <button class="thumb-btn" data-gallery-index="3" aria-pressed="false" aria-label="View Pocket Image">
             <img src="assets/product-balm-pocket.svg" alt="Pocket and linen tote lifestyle view showing Summer Balm beside the 2.0 oz Hand Salve tin" />
             <span>04 · Pocket &amp; Tote</span>
+          </button>
+          <button class="thumb-btn" data-gallery-index="4" aria-pressed="false" aria-label="View Scale Diagram Image">
+            <img src="assets/summer-balm-scale.svg" alt="Summer Balm 0.15 oz tube shown at true 67 mm height by 16 mm diameter scale beside an unrefined candelilla and shea butter texture swatch" />
+            <span>05 · Scale Diagram</span>
           </button>
         </div>
       </div>
@@ -103,6 +108,12 @@
         alt: "Lifestyle scale photo showing the 0.15 oz Summer Balm tube tucked beside a 2.0 oz Hand Salve tin inside a linen tote pocket",
         badgeTitle: "04 · Pocket & Tote Lifestyle",
         badgeSpec: "Fits Any Denim Coin Pocket or Crossbody Mini Bag"
+      },
+      {
+        src: "assets/summer-balm-scale.svg",
+        alt: "Summer Balm 0.15 oz tube shown at true 67 mm height by 16 mm diameter scale beside an unrefined candelilla and shea butter texture swatch",
+        badgeTitle: "05 · Scale Diagram",
+        badgeSpec: "67 mm Height × Ø 16 mm Barrel · Melt-tested to 118°F"
       }
     ];
 
