@@ -31,15 +31,15 @@ Given('I have items in my shopping cart and I am on the checkout page', function
   };
 
   const winProxy = new Proxy(win, {
-    get(target, prop, receiver) {
+    get(target, prop) {
       if (prop === 'location') {
         return mockLocation;
       }
       if (prop === 'window' || prop === 'self' || prop === 'globalThis') {
         return winProxy;
       }
-      const val = Reflect.get(target, prop, receiver);
-      if (typeof val === 'function') {
+      const val = Reflect.get(target, prop);
+      if (typeof val === 'function' && !/^[A-Z]/.test(prop)) {
         return val.bind(target);
       }
       return val;
@@ -171,7 +171,7 @@ When('I enter shipping details in {string} and click checkout submit button {str
   form.querySelector('#state').value = "CA";
   form.querySelector('#zip').value = "94105";
 
-  // Simulate standard submit event or click
+  // Simulate standard mouse click event
   const clickEvent = new win.MouseEvent('click', { bubbles: true, cancelable: true });
   submitBtn.dispatchEvent(clickEvent);
 
