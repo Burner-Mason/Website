@@ -19,6 +19,18 @@ Given('I open the Burner Mason {string} page on a mobile device of 390px width',
   await page.goto(`file://${filePath}`);
 });
 
+Given('I open the Burner Mason storefront on a mobile device of 390px width', async function () {
+  browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.0 Mobile/15E148 Safari/604.1'
+  });
+  page = await context.newPage();
+
+  const filePath = path.resolve(__dirname, '../../docs/index.html');
+  await page.goto(`file://${filePath}`);
+});
+
 When('I view the top navigation menu', async function () {
   const nav = page.locator('[data-testid="navigation"]');
   assert.ok(await nav.isVisible(), 'Navigation bar must be visible');
