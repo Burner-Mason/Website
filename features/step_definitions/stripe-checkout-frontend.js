@@ -104,6 +104,7 @@ Given('I have items in my shopping cart and I am on the checkout page', function
       })
     };
   };
+  global.Stripe = win.Stripe;
 
   require('../../docs/js/checkout.js');
 
