@@ -52,7 +52,7 @@
             breakdown = `<div class="constituent-breakdown" style="font-size: 0.85em; opacity: 0.8; margin-top: 4px;">Includes: ${names.join(", ")}</div>`;
           }
           return `<div class="line">
-            <span class="name">${l.name}${l.qty > 1 ? ` ×${l.qty}` : ""}${breakdown}</span>
+            <span class="name">${l.name}${l.qty > 1 ? ` ×${l.qty}` : ""}</span>
             <span class="lt">${bmMoney(l.lineTotal)}</span>
           </div>`;
         }
@@ -263,8 +263,10 @@
     rates.forEach((rate, i) => {
       const label = document.createElement("label");
       label.className = "rate";
+      label.setAttribute("data-testid", "shipping-rate-selector");
       const input = document.createElement("input");
       input.type = "radio"; input.name = "shiprate"; input.value = rate.id;
+      input.setAttribute("data-testid", "shipping-rate-selector");
       const meta = document.createElement("div");
       meta.className = "meta";
       const svc = document.createElement("div"); svc.className = "svc"; svc.textContent = rate.label;
