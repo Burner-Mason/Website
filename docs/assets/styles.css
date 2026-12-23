@@ -1,36 +1,49 @@
-/* Refined for task #130: storefront theme styling and modern variables */
-/* Burner Mason — modern warm editorial theme with terracotta accents. Quiet, handmade, unlabeled. */
+/* Refined for task #150: vibrant pop aesthetic design tokens and theme */
+/* Burner Mason — vibrant, playful pop theme. Fun, energetic, bold. */
 
 :root {
   color-scheme: light dark; /* let native controls (selects, scrollbars) follow the OS */
-  --cream: #FCFAF6;       /* organic warm page background */
-  --cream-2: #F2E8DC;     /* secondary panel and card background */
-  --rose-beige: #E6D5C3;  /* subtle neutral accent for borders/highlights */
-  --ink: #2b2825;         /* primary text */
-  --ink-soft: #6b6258;    /* muted text */
-  --terracotta: #C86D51;  /* chic warm terracotta accent */
-  --rose-gold: var(--terracotta);   /* rose gold accent maps to terracotta, legacy light rose gold was #B85B63 */
-  --rose-gold-deep: #A43F29; /* stronger terracotta accent */
-  --clay: var(--terracotta);
-  --clay-deep: var(--rose-gold-deep);
-  --pastel-peach: #DF7E64; /* secondary accent */
-  --pastel-sage: #7DA993;  /* success/natural highlight */
-  --line: #E8D8C8;        /* borders */
-  --ok: var(--pastel-sage); /* success */
-  --ok-bg: #E6EFEA;
-  --surface: #FFFFFF;        /* raised surfaces: inputs, hovered cards, rate chips */
-  --header-bg: rgba(252, 250, 246, 0.95);
+  --color-primary: #ff2a75;
+  --color-secondary: #00f0ff;
+  --color-accent: #ffbe0b;
+  --color-background: #fff8fc;
+  --color-surface: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-muted: #666666;
+  --radius-card: 20px;
+  --radius-button: 50px;
+  --shadow-pop: 0 8px 30px rgba(255, 42, 117, 0.2);
+  --font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+
+  /* Mappings to legacy variables for backward compatibility and seamless theme integration */
+  --cream: var(--color-background);
+  --cream-2: #fff2fa;
+  --rose-beige: #ffd1e3;
+  --ink: var(--color-text);
+  --ink-soft: var(--color-text-muted);
+  --terracotta: var(--color-primary);
+  --rose-gold: var(--color-primary);
+  --rose-gold-deep: #e01258;
+  --clay: var(--color-primary);
+  --clay-deep: #e01258;
+  --pastel-peach: var(--color-accent);
+  --pastel-sage: #00e0a0;
+  --line: #ffd1e3;
+  --ok: var(--pastel-sage);
+  --ok-bg: #e6fdf6;
+  --surface: var(--color-surface);
+  --header-bg: rgba(255, 248, 252, 0.95);
   --err-bg: #F9E4E6;
   --err-text: #902E38;
   --err-line: #F1CCD0;
   --max: 1080px;
-  --radius: 0px;          /* square, modern editorial borders */
-  --pastel-peach-soft: #F9EBE6;
-  --pastel-sage-soft: #E6EFEA;
-  --pastel-sage-deep: #3D6B56;
-  --pastel-blush: #F5E6E2;
-  --font-display: "EB Garamond", Georgia, "Times New Roman", serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --radius: var(--radius-card);
+  --pastel-peach-soft: #fffbeb;
+  --pastel-sage-soft: #e6fdf6;
+  --pastel-sage-deep: #008f66;
+  --pastel-blush: #ffd1e3;
+  --font-display: var(--font-family);
+  --font-body: var(--font-family);
 }
 
 /* Dark palette. Applied in two cases:
@@ -42,22 +55,31 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --cream: #1c1a17;
-    --rose-beige: #3D3732;
-    --cream-2: #262320;
-    --ink: #ece6db;
-    --ink-soft: #a89e90;
-    --terracotta: #D4838A;
-    --rose-gold: var(--terracotta);
-    --rose-gold-deep: #E7947E;
-    --clay: var(--terracotta);
-    --clay-deep: var(--rose-gold-deep);
-    --pastel-peach: #EAA08C;
-    --pastel-sage: #96BDAC;
-    --line: #423830;
+    --color-primary: #ff2a75;
+    --color-secondary: #00f0ff;
+    --color-accent: #ffbe0b;
+    --color-background: #0f0d11;
+    --color-surface: #17151a;
+    --color-text: #f0f0f2;
+    --color-text-muted: #a09eb0;
+    --shadow-pop: 0 8px 30px rgba(255, 42, 117, 0.4);
+
+    --cream: var(--color-background);
+    --cream-2: #1e1b22;
+    --rose-beige: #2c2733;
+    --ink: var(--color-text);
+    --ink-soft: var(--color-text-muted);
+    --terracotta: var(--color-primary);
+    --rose-gold: var(--color-primary);
+    --rose-gold-deep: #ff5291;
+    --clay: var(--color-primary);
+    --clay-deep: #ff5291;
+    --pastel-peach: var(--color-accent);
+    --pastel-sage: #00f0ff;
+    --line: #2c2733;
     --ok: var(--pastel-sage);
-    --surface: #27221E;
-    --header-bg: rgba(28, 26, 23, 0.95);
+    --surface: var(--color-surface);
+    --header-bg: rgba(15, 13, 17, 0.95);
     --err-bg: #3D1D21;
     --err-text: #F3B3B7;
     --err-line: #632B30;
@@ -66,22 +88,31 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --cream: #1c1a17;
-  --rose-beige: #3D3732;
-  --cream-2: #262320;
-  --ink: #ece6db;
-  --ink-soft: #a89e90;
-  --terracotta: #D4838A;
-  --rose-gold: var(--terracotta);
-  --rose-gold-deep: #E7947E;
-  --clay: var(--terracotta);
-  --clay-deep: var(--rose-gold-deep);
-  --pastel-peach: #EAA08C;
-  --pastel-sage: #96BDAC;
-  --line: #423830;
+  --color-primary: #ff2a75;
+  --color-secondary: #00f0ff;
+  --color-accent: #ffbe0b;
+  --color-background: #0f0d11;
+  --color-surface: #17151a;
+  --color-text: #f0f0f2;
+  --color-text-muted: #a09eb0;
+  --shadow-pop: 0 8px 30px rgba(255, 42, 117, 0.4);
+
+  --cream: var(--color-background);
+  --cream-2: #1e1b22;
+  --rose-beige: #2c2733;
+  --ink: var(--color-text);
+  --ink-soft: var(--color-text-muted);
+  --terracotta: var(--color-primary);
+  --rose-gold: var(--color-primary);
+  --rose-gold-deep: #ff5291;
+  --clay: var(--color-primary);
+  --clay-deep: #ff5291;
+  --pastel-peach: var(--color-accent);
+  --pastel-sage: #00f0ff;
+  --line: #2c2733;
   --ok: var(--pastel-sage);
-  --surface: #27221E;
-  --header-bg: rgba(28, 26, 23, 0.95);
+  --surface: var(--color-surface);
+  --header-bg: rgba(15, 13, 17, 0.95);
   --err-bg: #3D1D21;
   --err-text: #F3B3B7;
   --err-line: #632B30;
@@ -600,7 +631,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .hero.editorial-section {
   padding: 72px 0 64px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--cream) 0%, var(--pastel-blush) 55%, var(--cream-2) 100%);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 12%, transparent) 0%, color-mix(in srgb, var(--color-accent) 10%, transparent) 100%), var(--cream);
 }
 .hero-split {
   display: grid;
