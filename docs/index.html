@@ -16,14 +16,14 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body class="bg-cream editorial-body font-modern-sans" data-od-id="storefront-body">
   <div class="strip" data-od-id="announcement-strip">Free shipping on orders over $35</div>
 
-  <header class="site-header" data-od-id="site-header">
+  <header class="site-header" data-testid="navigation" data-od-id="site-header">
     <div class="wrap editorial-container">
       <a class="brand" href="index.html" data-od-id="brand-logo">Burner&nbsp;Mason</a>
       <nav class="nav" aria-label="Primary Storefront Navigation" data-od-id="primary-nav">
@@ -31,7 +31,7 @@
         <a href="#lips">Lips</a>
         <a href="#hands">Hands</a>
         <a href="#about">About</a>
-        <button class="theme-toggle" id="theme-toggle" type="button"></button>
+        <button class="theme-toggle" id="theme-toggle" type="button" data-testid="theme-toggle"></button>
         <button class="cart-btn" id="open-cart" type="button" aria-label="Open shopping cart">Cart <span class="cart-count" id="cart-count">0</span></button>
       </nav>
     </div>
