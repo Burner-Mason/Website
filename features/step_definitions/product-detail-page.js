@@ -69,11 +69,8 @@ async function closePlaywright() {
   if (browser) await browser.close();
 }
 
-Before({ tags: '@task:product-detail-page' }, initPlaywright);
-Before({ tags: '@story:product-detail-page-update' }, initPlaywright);
-
-After({ tags: '@task:product-detail-page' }, closePlaywright);
-After({ tags: '@story:product-detail-page-update' }, closePlaywright);
+Before({ tags: '@task:product-detail-page or @story:product-detail-page-update' }, initPlaywright);
+After({ tags: '@task:product-detail-page or @story:product-detail-page-update' }, closePlaywright);
 
 Given('I navigate to a product detail page for a specific item', async function () {
   await page.goto(`http://127.0.0.1:${PORT}/product.html?sku=balm-summer`, { waitUntil: 'domcontentloaded' });
