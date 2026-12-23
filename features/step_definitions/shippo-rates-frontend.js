@@ -25,11 +25,23 @@ Given('I entered my destination address in the checkout form', function () {
   this.window = dom.window;
   this.document = dom.window.document;
 
+  // Mock window.matchMedia on JSDOM window
+  dom.window.matchMedia = dom.window.matchMedia || function() {
+    return {
+      matches: false,
+      addListener: function() {},
+      removeListener: function() {},
+      addEventListener: function() {},
+      removeEventListener: function() {}
+    };
+  };
+
   global.window = dom.window;
   global.document = dom.window.document;
   global.location = dom.window.location;
   global.localStorage = dom.window.localStorage;
   global.navigator = dom.window.navigator;
+  global.matchMedia = dom.window.matchMedia;
 
   // Mock bmMoney globally in node context if needed
   global.bmMoney = (cents) => "$" + (cents / 100).toFixed(2).replace(/\.00$/, "");
