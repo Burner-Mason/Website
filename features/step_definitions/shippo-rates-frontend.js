@@ -90,6 +90,12 @@ Given('I entered my destination address in the checkout form', function () {
   require('../../docs/js/config.js');
   require('../../docs/js/catalog.js');
   require('../../docs/js/cart.js');
+
+  // Expose BMCart, bmMoney, and Stripe globally in Node context for checkout.js
+  global.BMCart = dom.window.BMCart;
+  global.bmMoney = dom.window.bmMoney || global.bmMoney;
+  global.Stripe = dom.window.Stripe;
+
   require('../../docs/js/theme.js');
   require('../../docs/js/checkout.js');
 
