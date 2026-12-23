@@ -30,6 +30,11 @@ When('I view the curated {string} section {string}', function (sectionName, test
   global.localStorage = win.localStorage;
   global.bmMoney = (cents) => "$" + (cents / 100).toFixed(2).replace(/\.00$/, "");
 
+  // Override Node globals with JSDOM counterparts so dispatcher works without type mismatch errors
+  global.Event = win.Event;
+  global.CustomEvent = win.CustomEvent;
+  global.MouseEvent = win.MouseEvent;
+
   // Mock matchMedia on window/win for theme.js to load without error in JSDOM
   win.matchMedia = win.matchMedia || function() {
     return {
