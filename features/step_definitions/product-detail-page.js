@@ -55,7 +55,7 @@ AfterAll(async function () {
 let browser;
 let page;
 
-Before({ tags: '@task:product-detail-page' }, async function () {
+Before({ tags: '@task:product-detail-page or @story:product-detail-page-update' }, async function () {
   browser = await chromium.launch();
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 }, // Mobile phone size
@@ -64,7 +64,7 @@ Before({ tags: '@task:product-detail-page' }, async function () {
   page = await context.newPage();
 });
 
-After({ tags: '@task:product-detail-page' }, async function () {
+After({ tags: '@task:product-detail-page or @story:product-detail-page-update' }, async function () {
   if (page) await page.close();
   if (browser) await browser.close();
 });
@@ -111,7 +111,7 @@ Then('product imagery renders within the image gallery', async function () {
   );
 });
 
-Then('I can interact with the product detail page add to cart button', async function () {
+Then('I can interact with the product detail page add to cart button.', async function () {
   const cartBtn = page.locator('[data-testid="pdp-add-to-cart"]');
   await cartBtn.waitFor();
   
