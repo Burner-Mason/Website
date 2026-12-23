@@ -482,19 +482,29 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .prose .signoff { margin-top: 40px; font-style: italic; color: var(--ink-soft); }
 
 /* ---- About page (editorial) ---- */
-.about-hero { padding: 104px 0 60px; border-bottom: 1px solid var(--line); }
+.about-hero {
+  padding: 104px 0 60px;
+  border-bottom: 3px solid var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: #1a1a1a;
+  text-align: center;
+}
 .about-hero .eyebrow {
   text-transform: uppercase; letter-spacing: 0.24em;
-  font-size: 12px; color: var(--clay-deep); margin-bottom: 22px;
+  font-size: 12px; color: #1a1a1a; margin-bottom: 22px;
+  font-weight: 700;
 }
 .about-hero h1 {
-  font-size: clamp(46px, 8.5vw, 92px); line-height: 1.04; margin: 0;
+  font-size: clamp(46px, 8.5vw, 92px); line-height: 1.04; margin: 0 auto;
   max-width: 14ch; letter-spacing: 0;
+  color: #1a1a1a;
+  font-weight: 800;
 }
-.about-hero h1 em { font-style: italic; color: var(--clay-deep); }
+.about-hero h1 em { font-style: italic; color: #1a1a1a; }
 .about-hero .kicker {
-  margin: 26px 0 0; max-width: 50ch; color: var(--ink-soft);
+  margin: 26px auto 0; max-width: 50ch; color: #1a1a1a;
   font-size: clamp(18px, 2.4vw, 21px); line-height: 1.55;
+  font-weight: 500;
 }
 
 .story { padding: 64px 0 8px; }
