@@ -1,4 +1,4 @@
-const { Given, When, Then } = require('@cucumber/cucumber');
+const { Given, When, Then, After } = require('@cucumber/cucumber');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -65,7 +65,7 @@ Given('I have items in my shopping cart and I am on the checkout page', function
   require('../../docs/js/catalog.js');
   require('../../docs/js/cart.js');
   
-  win.BMCart = global.BMCart;
+  global.BMCart = win.BMCart;
   require('../../docs/js/theme.js');
 
   // Let's set up a spy/mock for fetch and location redirection!
@@ -154,4 +154,10 @@ Then('the browser calls the Stripe checkout backend function', function () {
 Then('redirects me to the Stripe secure payment page', function () {
   const win = this.window;
   assert.ok(win.location.href.startsWith("https://checkout.stripe.com/"), `Expected redirection to Stripe, but got: ${win.location.href}`);
+});
+
+After(function () {
+  if (this.window) {
+    this.window.close();
+  }
 });

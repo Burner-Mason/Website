@@ -1,4 +1,4 @@
-const { Given, When, Then } = require('@cucumber/cucumber');
+const { Given, When, Then, After } = require('@cucumber/cucumber');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -112,4 +112,10 @@ Then('my cart contains {string} with price and constituent breakdown', function 
   assert.ok(itemText.includes("Lip Oil"), "Cart must display constituent: Lip Oil");
   assert.ok(itemText.includes("Hand Salve — Day"), "Cart must display constituent: Hand Salve — Day");
   assert.ok(itemText.includes("Includes"), "Cart must display constituent breakdown prefix 'Includes'");
+});
+
+After(function () {
+  if (this.window) {
+    this.window.close();
+  }
 });
