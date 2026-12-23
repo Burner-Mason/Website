@@ -6,7 +6,7 @@ const { JSDOM } = require('jsdom');
 
 // Helper to clean testid strings (e.g. "@testid:glow-bundles-section" -> "glow-bundles-section")
 function parseTestId(id) {
-  return id.replace(/^@testid:/, '').replace(/^"|\"$/g, '');
+  return id.replace(/^@testid:/, '').replace(/^"|\\\"$/g, '');
 }
 
 Given('I have items in my shopping cart and I am on the checkout page', function () {
@@ -21,18 +21,35 @@ Given('I have items in my shopping cart and I am on the checkout page', function
   const jsdom = new JSDOM(checkoutHtml, domOpts);
   const win = jsdom.window;
 
-  // Mock window.location.href to prevent JSDOM navigation errors
-  let currentHref = "http://localhost/checkout.html";
-  Object.defineProperty(win.location, 'href', {
-    get() { return currentHref; },
-    set(val) { currentHref = val; },
-    configurable: true
+  // Mock window.location to prevent JSDOM navigation errors
+  const mockLocation = {
+    href: "http://localhost/checkout.html",
+    origin: "http://localhost",
+    assign(url) { this.href = url; },
+    replace(url) { this.href = url; },
+    toString() { return this.href; }
+  };
+
+  const winProxy = new Proxy(win, {
+    get(target, prop, receiver) {
+      if (prop === 'location') {
+        return mockLocation;
+      }
+      if (prop === 'window' || prop === 'self' || prop === 'globalThis') {
+        return winProxy;
+      }
+      const val = Reflect.get(target, prop, receiver);
+      if (typeof val === 'function') {
+        return val.bind(target);
+      }
+      return val;
+    }
   });
 
   // Set up globals
-  global.window = win;
+  global.window = winProxy;
   global.document = win.document;
-  global.location = win.location;
+  global.location = mockLocation;
   global.localStorage = win.localStorage;
   global.bmMoney = (cents) => "$" + (cents / 100).toFixed(2).replace(/\.00$/, "");
 
@@ -128,7 +145,8 @@ Given('I have items in my shopping cart and I am on the checkout page', function
 
   require('../../docs/js/checkout.js');
 
-  this.window = win;
+  this.window = winProxy;
+  this.jsdomWindow = win;
   this.document = win.document;
 });
 
@@ -176,7 +194,7 @@ Then('the browser calls the Stripe checkout backend function', function () {
   const checkoutReq = this.requests.find(r => r.url.includes('checkout') && r.options && r.options.method === "POST");
   const ratesMsg = this.document.getElementById('rates-msg') ? this.document.getElementById('rates-msg').textContent : 'no rates-msg element';
   const requestsMade = this.requests.map(r => ({ url: r.url, body: r.options ? r.options.body : null }));
-  assert.ok(checkoutReq, `Browser must make a request to the Stripe checkout backend function. Made requests: ${JSON.stringify(requestsMade)}. rates-msg content: "${ratesMsg}".`);
+  assert.ok(checkoutReq, `Browser must make a request to the Stripe checkout backend function. Made requests: ${JSON.stringify(requestsMade)}. rates-msg content: \"${ratesMsg}\".`);
   assert.strictEqual(checkoutReq.options.method, "POST", "Checkout request must be a POST request");
 
   const body = JSON.parse(checkoutReq.options.body);
@@ -196,7 +214,7 @@ After(function () {
   } else {
     delete global.fetch;
   }
-  if (this.window) {
-    this.window.close();
+  if (this.jsdomWindow) {
+    this.jsdomWindow.close();
   }
 });
