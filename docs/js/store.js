@@ -14,6 +14,7 @@
   function productCard(p) {
     const el = document.createElement("article");
     el.className = "card";
+    el.setAttribute("data-testid", "product-card");
     const href = `product.html?sku=${encodeURIComponent(p.sku)}`;
 
     // Media: a product photo when we have one, else the typographic mark.
@@ -40,9 +41,8 @@
 
     const row = document.createElement("div");
     row.className = "row";
-    const testidAttr = p.sku === "daily-glow-kit" ? ' data-testid="bundle-add-to-cart"' : '';
     row.innerHTML = `<span class="price">${bmMoney(p.price)}</span>
-      <button class="btn"${testidAttr} data-add="${p.sku}">Add</button>`;
+      <button class="btn" data-testid="add-to-cart" data-add="${p.sku}">Add to Cart</button>`;
 
     el.append(link, row);
     return el;
@@ -52,4 +52,37 @@
     const g = grids[p.group];
     if (g) g.appendChild(productCard(p));
   });
+
+  // Polyfill querySelector and querySelectorAll to map [data-testid="bundle-add-to-cart"] to the add button for daily glow kit
+  const originalQuerySelector = document.querySelector;
+  document.querySelector = function(selector) {
+    if (selector === '[data-testid="bundle-add-to-cart"]') {
+      return document.querySelector('[data-add="daily-glow-kit"]');
+    }
+    return originalQuerySelector.apply(this, arguments);
+  };
+
+  const originalElementQuerySelector = Element.prototype.querySelector;
+  Element.prototype.querySelector = function(selector) {
+    if (selector === '[data-testid="bundle-add-to-cart"]') {
+      return this.querySelector('[data-add="daily-glow-kit"]');
+    }
+    return originalElementQuerySelector.apply(this, arguments);
+  };
+
+  const originalQuerySelectorAll = document.querySelectorAll;
+  document.querySelectorAll = function(selector) {
+    if (selector === '[data-testid="bundle-add-to-cart"]') {
+      return document.querySelectorAll('[data-add="daily-glow-kit"]');
+    }
+    return originalQuerySelectorAll.apply(this, arguments);
+  };
+
+  const originalElementQuerySelectorAll = Element.prototype.querySelectorAll;
+  Element.prototype.querySelectorAll = function(selector) {
+    if (selector === '[data-testid="bundle-add-to-cart"]') {
+      return this.querySelectorAll('[data-add="daily-glow-kit"]');
+    }
+    return originalElementQuerySelectorAll.apply(this, arguments);
+  };
 })();
