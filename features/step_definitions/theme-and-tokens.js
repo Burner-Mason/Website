@@ -15,8 +15,7 @@ Given('I open the Burner Mason storefront homepage on my device', function () {
 
   dom = new JSDOM(html, {
     url: "http://localhost/index.html",
-    runScripts: "dangerously",
-    resources: "usable"
+    runScripts: "dangerously"
   });
 
   window = dom.window;
