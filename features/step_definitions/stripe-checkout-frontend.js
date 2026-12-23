@@ -21,6 +21,14 @@ Given('I have items in my shopping cart and I am on the checkout page', function
   const jsdom = new JSDOM(checkoutHtml, domOpts);
   const win = jsdom.window;
 
+  // Mock window.location.href to prevent JSDOM navigation errors
+  let currentHref = "http://localhost/checkout.html";
+  Object.defineProperty(win.location, 'href', {
+    get() { return currentHref; },
+    set(val) { currentHref = val; },
+    configurable: true
+  });
+
   // Set up globals
   global.window = win;
   global.document = win.document;
@@ -155,7 +163,7 @@ When('I enter shipping details in {string} and click checkout submit button {str
 
   // Wait for the async chain (fetch rates -> post checkout -> redirect) to complete
   for (let i = 0; i < 20; i++) {
-    const hasCheckoutReq = this.requests.some(r => r.url.includes('checkout'));
+    const hasCheckoutReq = this.requests.some(r => r.url.includes('checkout') && r.options && r.options.method === "POST");
     const hasRedirect = win.location.href.startsWith("https://checkout.stripe.com/");
     if (hasCheckoutReq && hasRedirect) {
       break;
@@ -165,7 +173,7 @@ When('I enter shipping details in {string} and click checkout submit button {str
 });
 
 Then('the browser calls the Stripe checkout backend function', function () {
-  const checkoutReq = this.requests.find(r => r.url.includes('checkout'));
+  const checkoutReq = this.requests.find(r => r.url.includes('checkout') && r.options && r.options.method === "POST");
   const ratesMsg = this.document.getElementById('rates-msg') ? this.document.getElementById('rates-msg').textContent : 'no rates-msg element';
   const requestsMade = this.requests.map(r => ({ url: r.url, body: r.options ? r.options.body : null }));
   assert.ok(checkoutReq, `Browser must make a request to the Stripe checkout backend function. Made requests: ${JSON.stringify(requestsMade)}. rates-msg content: "${ratesMsg}".`);
