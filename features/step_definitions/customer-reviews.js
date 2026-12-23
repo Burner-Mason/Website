@@ -22,13 +22,14 @@ Then('I see a rating summary with a 4.9 average rating within {string}', functio
   assert.ok(text.includes('4.9'), `Rating summary within ${testid} must display a 4.9 average rating`);
 
   // Run dynamic JSDOM simulation to ensure it also renders with JS loaded
+  let pwin;
   try {
     const pdom = new JSDOM(this.productContent, {
       url: "http://localhost/product.html?sku=balm-summer",
       runScripts: "dangerously",
       resources: "usable"
     });
-    const pwin = pdom.window;
+    pwin = pdom.window;
     
     global.window = pwin;
     global.document = pwin.document;
@@ -51,6 +52,8 @@ Then('I see a rating summary with a 4.9 average rating within {string}', functio
     assert.ok(dynamicText.includes('4.9'), `Dynamic rating summary within ${testid} must display a 4.9 average rating`);
   } catch (e) {
     console.warn('JSDOM dynamic execution warning:', e.message);
+  } finally {
+    if (pwin) pwin.close();
   }
 });
 
@@ -67,13 +70,14 @@ Then('product review cards are rendered within {string}', function (testid) {
   assert.ok(cards.length > 0, `There must be product review cards rendered within "${cleanId}"`);
 
   // Run dynamic JSDOM simulation to ensure it also renders with JS loaded
+  let pwin;
   try {
     const pdom = new JSDOM(this.productContent, {
       url: "http://localhost/product.html?sku=balm-summer",
       runScripts: "dangerously",
       resources: "usable"
     });
-    const pwin = pdom.window;
+    pwin = pdom.window;
     
     global.window = pwin;
     global.document = pwin.document;
@@ -96,5 +100,7 @@ Then('product review cards are rendered within {string}', function (testid) {
     assert.ok(dynamicCards.length > 0, `Dynamic review cards must be rendered within "${cleanId}"`);
   } catch (e) {
     console.warn('JSDOM dynamic execution warning:', e.message);
+  } finally {
+    if (pwin) pwin.close();
   }
 });

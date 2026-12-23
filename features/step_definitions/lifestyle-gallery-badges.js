@@ -33,13 +33,14 @@ Then('image elements within {string} contain descriptive alt attributes', functi
   assert.ok(pGallery, `Element with data-testid="${cleanId}" must exist in product.html`);
   
   // Also, run product.js in JSDOM context to load the actual image gallery for the default product (balm-summer)
+  let pwin;
   try {
     const pdomDynamic = new JSDOM(this.productContent, {
       url: "http://localhost/product.html?sku=balm-summer",
       runScripts: "dangerously",
       resources: "usable"
     });
-    const pwin = pdomDynamic.window;
+    pwin = pdomDynamic.window;
     
     global.window = pwin;
     global.document = pwin.document;
@@ -68,6 +69,8 @@ Then('image elements within {string} contain descriptive alt attributes', functi
   } catch (e) {
     // Fallback if execution fails
     assert.ok(this.productJsContent.includes('alt='), 'product.js must define alt text for gallery images');
+  } finally {
+    if (pwin) pwin.close();
   }
 });
 

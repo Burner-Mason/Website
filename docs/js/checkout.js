@@ -238,22 +238,47 @@
     e.preventDefault();
     const form = $("address-form");
     if (!form.reportValidity()) return;
-    selectedRate = null;
-    $("rates-section").hidden = true;
-    resetPayment();
+
     const ratesBtn = $("rates-btn");
     ratesBtn.disabled = true;
-    ratesBtn.innerHTML = `<span class="spinner"></span> Getting rates…`;
+    ratesBtn.innerHTML = `<span class="spinner"></span> Redirecting to secure checkout…`;
     setMsg("");
+
     try {
-      const rates = await fetchRates(readAddress());
-      if (!rates.length) throw new Error("No shipping rates available for that address.");
-      renderRates(rates);
+      const address = readAddress();
+      const subtotal = BMCart.subtotal();
+
+      let shippingRateId = "";
+      if (subtotal >= 3500) {
+        shippingRateId = "free";
+      } else {
+        const rates = await fetchRates(address);
+        if (!rates || !rates.length) {
+          throw new Error("No shipping rates available for that address.");
+        }
+        shippingRateId = rates[0].id;
+      }
+
+      const res = await fetch(CHECKOUT_URL, {
+        method: "POST",
+        headers: JSON_H,
+        body: JSON.stringify({
+          items: BMCart.lines().map((l) => ({ sku: l.sku, priceId: l.priceId, qty: l.qty })),
+          address,
+          shippingRateId,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.url) {
+        throw new Error(data.error || "Could not start payment session.");
+      }
+
+      window.location.href = data.url;
     } catch (err) {
-      setMsg(err.message || "Something went wrong getting shipping rates.", true);
-    } finally {
+      setMsg(err.message || "Something went wrong starting payment.", true);
       ratesBtn.disabled = false;
-      ratesBtn.textContent = "Refresh shipping options";
+      ratesBtn.textContent = "Proceed to checkout";
     }
   });
 

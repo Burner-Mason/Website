@@ -45,9 +45,10 @@ Then('the product description container {string} displays ingredient listings', 
   assert.ok(hasIngredients, 'Product descriptions/details must display natural ingredient listings');
 
   // Also verify JSDOM simulation to be fully complete
+  let pwin;
   try {
     const pdom = new JSDOM(this.productContent, { url: "http://localhost/product.html?sku=balm-summer", runScripts: "dangerously", resources: "usable" });
-    const pwin = pdom.window;
+    pwin = pdom.window;
     
     global.window = pwin;
     global.document = pwin.document;
@@ -79,6 +80,8 @@ Then('the product description container {string} displays ingredient listings', 
     );
   } catch (e) {
     console.warn('JSDOM execution check warning:', e.message);
+  } finally {
+    if (pwin) pwin.close();
   }
 });
 
