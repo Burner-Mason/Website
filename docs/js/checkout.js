@@ -288,8 +288,10 @@
     rates.forEach((rate, i) => {
       const label = document.createElement("label");
       label.className = "rate";
+      label.setAttribute("data-testid", "shipping-rate-selector");
       const input = document.createElement("input");
       input.type = "radio"; input.name = "shiprate"; input.value = rate.id;
+      input.setAttribute("data-testid", "shipping-rate-selector");
       const meta = document.createElement("div");
       meta.className = "meta";
       const svc = document.createElement("div"); svc.className = "svc"; svc.textContent = rate.label;
