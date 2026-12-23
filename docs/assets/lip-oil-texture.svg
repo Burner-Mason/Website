@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#FCFAF6"/>
+  <rect x="36" y="36" width="528" height="528" fill="#F5E6E2" stroke="#E6D5C3" stroke-width="1.5"/>
+  <!-- Cream / Butter Swatch Waves -->
+  <path d="M110,330 C160,210 290,190 370,260 C450,330 490,260 510,340 C530,420 390,470 260,450 C130,430 80,410 110,330 Z" fill="#FCFAF6" stroke="#E6D5C3" stroke-width="2"/>
+  <path d="M160,335 C210,255 310,245 380,305 C430,345 450,320 460,360" fill="none" stroke="#C86D51" stroke-width="2" opacity="0.6"/>
+  <!-- Golden Jojoba & Rosehip Oil Drops -->
+  <circle cx="420" cy="205" r="28" fill="#DF7E64" opacity="0.45"/>
+  <circle cx="465" cy="235" r="16" fill="#C86D51" opacity="0.55"/>
+  <circle cx="175" cy="220" r="22" fill="#7DA993" opacity="0.35"/>
+  <text x="300" y="120" text-anchor="middle" font-family="sans-serif" font-size="12" letter-spacing="2.5" fill="#A43F29">RAW TEXTURE · ZERO SYNTHETIC FILLERS</text>
+  <text x="300" y="515" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2B2825">Unscented Shea, Candelilla &amp; Cold-Pressed Oils</text>
+</svg>

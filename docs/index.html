@@ -43,6 +43,31 @@
         <div class="editorial-eyebrow" data-od-id="hero-eyebrow">fresh small batches · big soft-lip energy</div>
         <h1 class="editorial-display font-editorial-serif" data-od-id="hero-heading">Plain things,<br />made well.</h1>
         <p class="editorial-lead font-modern-sans" data-od-id="hero-lead">Translation: balms, oils, and salves that make your lips and hands stupidly happy — no weird ingredients, no labels, no fuss. Just the good stuff, made by hand in Washington. ✨</p>
+        
+        <!-- @testid:trust-badges -->
+        <div class="trust-badges-bar" data-testid="trust-badges" data-od-id="trust-badges">
+          <div class="trust-badge-item border-rose-beige" data-od-id="trust-badge-natural">
+            <span class="trust-badge-icon" aria-hidden="true">🌿</span>
+            <div>
+              <strong>100% Natural Ingredients</strong>
+              <div style="color:var(--ink-soft);font-size:11.5px;">Cold-pressed plant oils &amp; organic waxes</div>
+            </div>
+          </div>
+          <div class="trust-badge-item border-rose-beige" data-od-id="trust-badge-small-batch">
+            <span class="trust-badge-icon" aria-hidden="true">✨</span>
+            <div>
+              <strong>Small-Batch Production</strong>
+              <div style="color:var(--ink-soft);font-size:11.5px;">Hand-poured in 48-tin runs in Washington</div>
+            </div>
+          </div>
+          <div class="trust-badge-item border-rose-beige" data-od-id="trust-badge-cruelty-free">
+            <span class="trust-badge-icon" aria-hidden="true">♥</span>
+            <div>
+              <strong>Zero Synthetic Fillers</strong>
+              <div style="color:var(--ink-soft);font-size:11.5px;">Unscented, pocket melt-tested to 118°F</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -75,6 +100,46 @@
           <p class="editorial-lead">Clean, soft, and not even a little bit greasy.</p>
         </div>
         <div class="grid" id="grid-hands"></div>
+      </div>
+    </section>
+
+    <!-- @story:lifestyle-imagery (@testid:lifestyle-gallery) -->
+    <section class="editorial-section bg-pastel-sand" id="lifestyle" style="border-top:1px solid var(--line);" data-od-id="lifestyle-section">
+      <div class="wrap editorial-container">
+        <div class="section-head">
+          <div>
+            <div class="editorial-eyebrow">In-Scale Visuals &amp; Texture Transparency</div>
+            <h2 class="editorial-h2 font-editorial-serif serif">Lifestyle Gallery &amp; Real-Scale Photography</h2>
+            <p class="editorial-lead" style="margin-bottom:0;">Every product page shows true physical dimensions, raw texture swatches, and small-batch pouring shots.</p>
+          </div>
+        </div>
+
+        <!-- @testid:lifestyle-gallery -->
+        <div class="product-grid" style="margin-bottom:56px;" data-testid="lifestyle-gallery" data-od-id="lifestyle-gallery">
+          <div class="gallery-stage">
+            <div class="gallery-main border-rose-beige">
+              <img id="main-gallery-img" src="assets/summer-balm-scale.svg" alt="Summer Balm 0.15 oz tube shown at true 67 mm height by 16 mm diameter scale beside an unrefined candelilla and shea butter texture swatch" />
+            </div>
+            <div class="gallery-thumbs">
+              <button class="thumb-btn active border-rose-beige" type="button" data-img="assets/summer-balm-scale.svg" data-alt="Summer Balm 0.15 oz tube shown at true 67 mm height by 16 mm diameter scale beside an unrefined candelilla and shea butter texture swatch" id="thumb-scale">
+                <img src="assets/summer-balm-scale.svg" alt="In-hand 67mm by 16mm scale product photography of Summer Balm tube" />
+                <span>01 In-Scale (67mm)</span>
+              </button>
+              <button class="thumb-btn border-rose-beige" type="button" data-img="assets/lip-oil-texture.svg" data-alt="Macro texture product photography showing raw whipped shea butter, candelilla wax, and golden cold-pressed rosehip oil droplets" id="thumb-texture">
+                <img src="assets/lip-oil-texture.svg" alt="Macro texture product photography of raw shea butter and cold-pressed plant oils" />
+                <span>02 Raw Texture</span>
+              </button>
+              <button class="thumb-btn border-rose-beige" type="button" data-img="assets/glow-kit-hero.svg" data-alt="Sunlit flat-lay lifestyle product photography of The Daily Glow Kit with Balm, Lip Oil, and Hand Salve Day tin" id="thumb-flatlay">
+                <img src="assets/glow-kit-hero.svg" alt="Sunlit flat-lay lifestyle product photography of The Daily Glow Kit trio" />
+                <span>03 Daily Flat-Lay</span>
+              </button>
+              <button class="thumb-btn border-rose-beige" type="button" data-img="assets/hand-salve-studio.svg" data-alt="Behind-the-scenes Washington studio product photography showing small-batch hand pouring of 48 tins at 118 degrees Fahrenheit" id="thumb-studio">
+                <img src="assets/hand-salve-studio.svg" alt="Washington small-batch studio pouring product photography of Hand Salve tins" />
+                <span>04 Studio Pour</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
