@@ -91,7 +91,7 @@
             return `
         <div class="line">
           <span class="name">${l.name}${breakdown}</span>
-          <span class="l-t">${bmMoney(l.lineTotal)}</span>
+          <span class="lt">${bmMoney(l.lineTotal)}</span>
           <div class="qty">
             <button data-dec="${l.sku}" aria-label="Decrease">−</button>
             <span>${l.qty}</span>
