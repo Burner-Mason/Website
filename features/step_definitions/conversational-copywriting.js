@@ -12,11 +12,13 @@ When('I view the product blurbs and About narrative', function () {
 });
 
 Then('the product description container {string} displays ingredient listings', function (testid) {
+  const cleanId = testid.split(':').pop();
+
   // Let's assert the element with data-testid="product-blurb" exists in product.html
   const dom = new JSDOM(this.productContent);
   const doc = dom.window.document;
-  const blurbContainer = doc.querySelector(`[data-testid="${testid.replace('@', '')}"]`);
-  assert.ok(blurbContainer, `Element with data-testid="${testid.replace('@', '')}" must exist in product.html`);
+  const blurbContainer = doc.querySelector(`[data-testid="${cleanId}"]`);
+  assert.ok(blurbContainer, `Element with data-testid="${cleanId}" must exist in product.html`);
 
   // Let's load the catalog and check that product descriptions include ingredients
   if (!global.window) global.window = {};
@@ -62,8 +64,8 @@ Then('the product description container {string} displays ingredient listings', 
     require('../../docs/js/ui.js');
     require('../../docs/js/product.js');
 
-    const container = pwin.document.querySelector(`[data-testid="${testid.replace('@', '')}"]`);
-    assert.ok(container, `Element with data-testid="${testid.replace('@', '')}" must be found in JSDOM execution`);
+    const container = pwin.document.querySelector(`[data-testid="${cleanId}"]`);
+    assert.ok(container, `Element with data-testid="${cleanId}" must be found in JSDOM execution`);
     const containerText = container.textContent.toLowerCase();
     assert.ok(
       containerText.includes('candelilla wax') ||
@@ -81,10 +83,12 @@ Then('the product description container {string} displays ingredient listings', 
 });
 
 Then('the About narrative {string} displays the brand origin story', function (testid) {
+  const cleanId = testid.split(':').pop();
+
   const dom = new JSDOM(this.aboutContent);
   const doc = dom.window.document;
-  const narrative = doc.querySelector(`[data-testid="${testid.replace('@', '')}"]`);
-  assert.ok(narrative, `Element with data-testid="${testid.replace('@', '')}" must exist in about.html`);
+  const narrative = doc.querySelector(`[data-testid="${cleanId}"]`);
+  assert.ok(narrative, `Element with data-testid="${cleanId}" must exist in about.html`);
   
   const text = narrative.textContent;
   assert.ok(
