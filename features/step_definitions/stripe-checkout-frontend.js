@@ -93,6 +93,10 @@ Given('I have items in my shopping cart and I am on the checkout page', function
     return { ok: false, json: async () => ({ error: "Not found" }) };
   };
 
+  // Map win.fetch to global.fetch in Node so checkout.js script can call it
+  this.originalFetch = global.fetch;
+  global.fetch = win.fetch;
+
   // Mock Stripe on window
   win.Stripe = function() {
     return {
@@ -158,6 +162,11 @@ Then('redirects me to the Stripe secure payment page', function () {
 });
 
 After(function () {
+  if (this.originalFetch) {
+    global.fetch = this.originalFetch;
+  } else {
+    delete global.fetch;
+  }
   if (this.window) {
     this.window.close();
   }
