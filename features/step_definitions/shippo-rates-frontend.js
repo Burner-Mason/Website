@@ -19,8 +19,7 @@ Given('I entered my destination address in the checkout form', function () {
 
   const dom = new JSDOM(html, {
     url: "http://localhost/checkout.html",
-    runScripts: "dangerously",
-    resources: "usable"
+    runScripts: "dangerously"
   });
 
   this.window = dom.window;
@@ -65,11 +64,15 @@ Given('I entered my destination address in the checkout form', function () {
             { id: "rate_mock_1", label: "USPS First-Class Package", amount: 599, eta: "~3 days" },
             { id: "rate_mock_2", label: "USPS Priority Mail", amount: 899, eta: "~2 days" }
           ]
+          // The real backend (bm-fn-rates) returns rate amounts in cents, and checkout.js uses bmMoney(rate.amount), which formats in cents.
         })
       };
     }
     return { ok: true, json: async () => ({}) };
   };
+
+  // Map Node's global fetch to JSDOM's window fetch to block live backend warming requests
+  global.fetch = dom.window.fetch;
 
   // Re-load and run the client-side files in the JSDOM window context
   require('../../docs/js/config.js');
