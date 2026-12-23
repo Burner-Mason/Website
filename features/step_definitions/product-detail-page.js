@@ -1,3 +1,4 @@
+// Product Detail Page acceptance tests. Combined hooks to prevent duplicate execution.
 const { Given, When, Then, BeforeAll, AfterAll, Before, After } = require('@cucumber/cucumber');
 const { chromium } = require('playwright');
 const assert = require('assert');
