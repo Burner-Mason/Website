@@ -6,7 +6,7 @@ const { JSDOM } = require('jsdom');
 
 // Helper to clean testid strings (e.g. "@testid:glow-bundles-section" -> "glow-bundles-section")
 function parseTestId(id) {
-  return id.replace(/^@testid:/, '').replace(/^"|"$/g, '');
+  return id.replace(/^@testid:/, '').replace(/^"|\"$/g, '');
 }
 
 When('I view the curated {string} section {string}', function (sectionName, testid) {
@@ -42,6 +42,7 @@ When('I view the curated {string} section {string}', function (sectionName, test
   require('../../docs/js/config.js');
   require('../../docs/js/catalog.js');
   require('../../docs/js/cart.js');
+  global.BMCart = win.BMCart;
   require('../../docs/js/ui.js');
   require('../../docs/js/theme.js');
   require('../../docs/js/store.js');
