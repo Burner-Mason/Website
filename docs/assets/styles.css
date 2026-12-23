@@ -104,14 +104,14 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, .serif {
-  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1.2;
@@ -406,12 +406,604 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 /* ---- About page (editorial) ---- */
 .about-hero { padding: 104px 0 60px; border-bottom: 1px solid var(--line); }
-.about-hero .eyebrow {\n  text-transform: uppercase; letter-spacing: 0.24em;\n  font-size: 12px; color: var(--clay-deep); margin-bottom: 22px;\n}
-.about-hero h1 {\n  font-size: clamp(46px, 8.5vw, 92px); line-height: 1.04; margin: 0;\n  max-width: 14ch; letter-spacing: 0;\n}
-.about-hero h1 em { font-style: italic; color: var(--clay-deep); }\n.about-hero .kicker {\n  margin: 26px 0 0; max-width: 50ch; color: var(--ink-soft);\n  font-size: clamp(18px, 2.4vw, 21px); line-height: 1.55;\n}
+.about-hero .eyebrow {
+  text-transform: uppercase; letter-spacing: 0.24em;
+  font-size: 12px; color: var(--clay-deep); margin-bottom: 22px;
+}
+.about-hero h1 {
+  font-size: clamp(46px, 8.5vw, 92px); line-height: 1.04; margin: 0;
+  max-width: 14ch; letter-spacing: 0;
+}
+.about-hero h1 em { font-style: italic; color: var(--clay-deep); }
+.about-hero .kicker {
+  margin: 26px 0 0; max-width: 50ch; color: var(--ink-soft);
+  font-size: clamp(18px, 2.4vw, 21px); line-height: 1.55;
+}
 
-.story { padding: 64px 0 8px; }\n.story-body { max-width: 680px; }\n.story-lead {\n  font-family: \"EB Garamond\", Georgia, serif;\n  font-size: clamp(23px, 3.4vw, 30px); line-height: 1.42;\n  margin: 0 0 16px; color: var(--ink);\n}\n.story-body \u003e p { margin: 0 0 20px; font-size: 18px; }\n.story-body strong { font-weight: 600; color: var(--ink); }\n.story h2 {\n  font-size: clamp(25px, 3.2vw, 32px); margin: 52px 0 14px;\n}
+.story { padding: 64px 0 8px; }
+.story-body { max-width: 680px; }
+.story-lead {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: clamp(23px, 3.4vw, 30px); line-height: 1.42;
+  margin: 0 0 16px; color: var(--ink);
+}
+.story-body > p { margin: 0 0 20px; font-size: 18px; }
+.story-body strong { font-weight: 600; color: var(--ink); }
+.story h2 {
+  font-size: clamp(25px, 3.2vw, 32px); margin: 52px 0 14px;
+}
 
-.pullquote {\n  margin: 56px 0; padding: 4px 0 4px 28px;\n  border-left: 2px solid var(--clay);\n  font-family: \"EB Garamond\", Georgia, serif; font-style: italic;\n  font-size: clamp(26px, 4.4vw, 40px); line-height: 1.22; color: var(--ink);\n}
+.pullquote {
+  margin: 56px 0; padding: 4px 0 4px 28px;
+  border-left: 2px solid var(--clay);
+  font-family: "EB Garamond", Georgia, serif; font-style: italic;
+  font-size: clamp(26px, 4.4vw, 40px); line-height: 1.22; color: var(--ink);
+}
 
-.manifesto { list-style: none; padding: 0; margin: 32px 0 8px; border-top: 1px solid var(--line); }\n.manifesto li {\n  padding: 20px 0; border-bottom: 1px solid var(--line);\n  display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: baseline;\n}\n.manifesto .term {\n  font-family: \"EB Garamond\", Georgia, serif; font-size: 20px;\n  color: var(--clay-deep); white-space: nowrap;\n}\n.manifesto .def { margin: 0; color: var(--ink-soft); font-size: 16px; }\n\n.signature { margin-top: 48px; }\n.signature .by { font-family: \"EB Garamond\", Georgia, serif; font-size: 22px; font-style: italic; }\n.signature .loc { color: var(--ink-soft); font-size: 14px; letter-spacing: 0.04em; margin-top: 4px; }\n\n@media (max-width: 560px) {\n  .about-hero { padding: 64px 0 40px; }\n  .manifesto li { grid-template-columns: 1fr; gap: 4px; }\n}\n\n/* ---- Result pages ---- */\n.result { min-height: 70vh; display: grid; place-items: center; text-align: center; }\n.result .inner { max-width: 480px; }\n.result h1 { font-size: 48px; margin: 0 0 12px; }\n.result p { color: var(--ink-soft); }\n\n/* ---- Footer ---- */\n.site-footer { border-top: 1px solid var(--line); padding: 40px 0; margin-top: 40px; color: var(--ink-soft); font-size: 14px; }\n.site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }\n.site-footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }\n.site-footer a:hover { color: var(--ink); }\n\n@media (max-width: 760px) {\n  .checkout-grid { grid-template-columns: 1fr; gap: 32px; }\n  .summary { position: static; }\n  .nav { gap: 18px; }\n  .hero { padding: 64px 0 48px; }\n  .section { padding: 48px 0; }\n}\n\n/* Phone refinements — keep the header from crowding and cards compact. */\n@media (max-width: 560px) {\n  .wrap { padding: 0 18px; }\n  .site-header .wrap { height: 58px; }\n  .brand { font-size: 18px; letter-spacing: 0.1em; }\n  .nav { gap: 14px; }\n  .nav a { font-size: 13px; }\n  .theme-toggle { width: 40px; height: 40px; } /* bigger touch target */\n  .card { min-height: auto; }                  /* no empty space in single column */\n  .grid { grid-template-columns: 1fr; gap: 12px; }\n  .field-row { grid-template-columns: 1fr; gap: 0; } /* stack name/email, city/state, etc. */\n}\n\n/* Lifestyle and Editorial Product Imagery Enhancements */\n.card-media, .product-visual {\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);\n  transition: box-shadow 0.3s ease, border-color 0.3s ease;\n}\n.card:hover .card-media {\n  box-shadow: 0 6px 16px rgba(184, 91, 99, 0.08);\n}\n.product-visual img, .card-media img {\n  object-fit: cover;\n  object-position: center;\n}\n\n/* ---- Pastel Background \u0026 Editorial Container Classes (@story:storefront-aesthetic) ---- */\n.bg-pastel-cream { background-color: var(--cream); }\n.bg-pastel-sand { background-color: var(--cream-2); }\n.bg-pastel-blush { background-color: var(--pastel-blush); }\n.bg-pastel-sage { background-color: var(--pastel-sage-soft); }\n.bg-pastel-peach { background-color: var(--pastel-peach-soft); }\n.bg-pastel-rose { background-color: var(--rose-beige); }\n\n.editorial-container {\n  max-width: var(--max);\n  margin: 0 auto;\n  padding: 0 32px;\n}\n\n.editorial-section {\n  padding: 80px 0;\n  border-bottom: 1px solid var(--line);\n}\n\n.editorial-card {\n  background: var(--cream);\n  border: 1px solid var(--line);\n  border-radius: var(--radius);\n  padding: 32px 28px;\n  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;\n}\n\n.editorial-card:hover {\n  background: var(--surface);\n  border-color: var(--terracotta);\n  box-shadow: 0 6px 16px rgba(184, 91, 99, 0.08);\n}\n\n/* ---- Modern Responsive Typography Classes (@story:storefront-aesthetic) ---- */\n.editorial-display {\n  font-family: \"EB Garamond\", Georgia, \"Times New Roman\", serif;\n  font-size: clamp(2.5rem, 6vw, 4.25rem);\n  line-height: 1.08;\n  font-weight: 500;\n  margin: 0 0 18px;\n}\n\n.editorial-h1 {\n  font-family: var(--font-display);\n  font-size: clamp(2.125rem, 4.5vw, 3.125rem);\n  line-height: 1.14;\n  font-weight: 500;\n  margin: 0 0 12px;\n}\n\n.editorial-h2 {\n  font-family: var(--font-display);\n  font-size: clamp(1.75rem, 3.2vw, 2.25rem);\n  line-height: 1.2;\n  font-weight: 500;\n  margin: 0 0 10px;\n}\n\n.editorial-h3 {\n  font-family: var(--font-display);\n  font-size: clamp(1.25rem, 2vw, 1.4rem);\n  line-height: 1.28;\n  font-weight: 500;\n  margin: 0 0 6px;\n}\n\n.editorial-lead {\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif;\n  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);\n  line-height: 1.62;\n  color: var(--ink-soft);\n  margin: 0 0 20px;\n}\n\n.editorial-body, .font-modern-sans {\n  font-family: var(--font-body);\n  font-size: clamp(0.95rem, 1.1vw, 1.0625rem);\n  line-height: 1.65;\n}\n\n.editorial-eyebrow, .eyebrow {\n  font-family: var(--font-body);\n  text-transform: uppercase;\n  letter-spacing: 0.22em;\n  font-size: 12px;\n  color: var(--clay-deep);\n  font-weight: 500;\n  margin-bottom: 14px;\n}\n\n/* ---- Modernized Editorial Hero (@testid:hero-section) ---- */\n.hero.editorial-section {\n  padding: 72px 0 64px;\n  border-bottom: 1px solid var(--line);\n  background: linear-gradient(180deg, var(--cream) 0%, var(--pastel-blush) 55%, var(--cream-2) 100%);\n}\n.hero-split {\n  display: grid;\n  grid-template-columns: 1.1fr 0.9fr;\n  gap: 48px;\n  align-items: center;\n}\n.hero-copy { text-align: left; }\n.hero-badges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  margin-bottom: 24px;\n}\n.pastel-tag {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 5px 12px;\n  font-size: 12px;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  border: 1px solid var(--line);\n  background: var(--cream);\n  color: var(--ink-soft);\n}\n.pastel-tag.peach {\n  background: var(--pastel-peach-soft);\n  border-color: var(--pastel-peach);\n  color: var(--clay-deep);\n}\n.pastel-tag.sage {\n  background: var(--pastel-sage-soft);\n  border-color: var(--pastel-sage);\n  color: var(--pastel-sage-deep);\n}\n.hero-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 14px;\n  margin-top: 28px;\n}\n.hero-proof-bar {\n  margin-top: 32px;\n  padding-top: 20px;\n  border-top: 1px solid var(--line);\n  display: flex;\n  align-items: center;\n  gap: 18px;\n  flex-wrap: wrap;\n  font-size: 14px;\n  color: var(--ink-soft);\n}\n.hero-proof-stars {\n  color: var(--terracotta);\n  letter-spacing: 2px;\n  font-size: 15px;\n}\n.hero-lookbook-card {\n  background: var(--cream);\n  border: 1px solid var(--line);\n  padding: 20px;\n  box-shadow: 0 8px 28px rgba(43, 40, 37, 0.05);\n}\n.hero-lookbook-media {\n  position: relative;\n  aspect-ratio: 1 / 1;\n  background: var(--cream-2);\n  border: 1px solid var(--line);\n  overflow: hidden;\n}\n.hero-lookbook-media img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  display: block;\n}\n.scale-chip {\n  position: absolute;\n  bottom: 14px;\n  left: 14px;\n  background: rgba(252, 250, 246, 0.94);\n  border: 1px solid var(--terracotta);\n  padding: 6px 12px;\n  font-size: 12px;\n  letter-spacing: 0.06em;\n  color: var(--ink);\n  text-transform: uppercase;\n}\n.hero-lookbook-caption {\n  display: flex;\n  justify-content: space-between;\n  align-items: baseline;\n  padding-top: 14px;\n  font-size: 14px;\n  color: var(--ink-soft);\n}\n.hero-lookbook-caption strong {\n  font-family: var(--font-display);\n  font-size: 19px;\n  color: var(--ink);\n  font-weight: 500;\n}\n\n/* ---- Customer Reviews \u0026 Rating Summary ---- */\n.reviews-section {\n  padding: 80px 0;\n  background: var(--cream);\n  border-bottom: 1px solid var(--line);\n}\n.rating-summary-banner {\n  background: var(--cream-2);\n  border: 1px solid var(--line);\n  padding: 36px 40px;\n  margin-bottom: 32px;\n  display: grid;\n  grid-template-columns: 0.85fr 1.15fr;\n  gap: 40px;\n  align-items: center;\n}\n.rating-score-col {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  border-right: 1px solid var(--line);\n  padding-right: 32px;\n}\n.rating-big-row {\n  display: flex;\n  align-items: baseline;\n  gap: 14px;\n}\n.rating-big-number {\n  font-family: \"EB Garamond\", Georgia, serif;\n  font-size: 56px;\n  line-height: 1;\n  color: var(--ink);\n}\n.rating-stars-lg {\n  color: var(--terracotta);\n  font-size: 20px;\n  letter-spacing: 3px;\n}\n.rating-bars {\n  display: grid;\n  gap: 6px;\n  margin-top: 8px;\n}\n.rating-bar-row {\n  display: grid;\n  grid-template-columns: 48px 1fr 38px;\n  align-items: center;\n  gap: 10px;\n  font-size: 13px;\n  color: var(--ink-soft);\n}\n.rating-bar-track {\n  height: 6px;\n  background: var(--rose-beige);\n  overflow: hidden;\n}\n.rating-bar-fill {\n  height: 100%;\n  background: var(--terracotta);\n}\n.rating-pullquote-col {\n  padding-left: 8px;\n}\n.editorial-pullquote {\n  margin: 0 0 14px;\n  padding-left: 24px;\n  border-left: 2px solid var(--terracotta);\n  font-family: \"EB Garamond\", Georgia, serif;\n  font-style: italic;\n  font-size: clamp(1.45rem, 2.5vw, 1.95rem);\n  line-height: 1.28;\n  color: var(--ink);\n}\n.pullquote-attribution {\n  padding-left: 24px;\n  font-size: 14px;\n  color: var(--ink-soft);\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n}\n\n.reviews-carousel-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 24px;\n  gap: 16px;\n  flex-wrap: wrap;\n}\n.reviews-filter-pills {\n  display: flex;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.filter-pill {\n  appearance: none;\n  background: var(--cream);\n  border: 1px solid var(--line);\n  padding: 6px 14px;\n  font-size: 13px;\n  color: var(--ink-soft);\n  cursor: pointer;\n  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;\n}\n.filter-pill.active, .filter-pill:hover {\n  border-color: var(--terracotta);\n  background: #F9EBE6; /* matching soft peach background */\n  color: var(--clay-deep);\n  font-weight: 500;\n}\n\n.reviews-grid-3 {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 20px;\n}\n.review-card {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  padding: 28px 26px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  gap: 18px;\n  transition: border-color 0.2s ease, box-shadow 0.2s ease;\n}\n.review-card:hover {\n  border-color: var(--terracotta);\n  box-shadow: 0 6px 16px rgba(184, 91, 99, 0.08);\n}\n.review-card-top {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 8px;\n}\n.review-stars {\n  color: var(--terracotta);\n  font-size: 16px;\n  letter-spacing: 2px;\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n}\n.verified-badge {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 3px 9px;\n  background: var(--pastel-sage-soft);\n  border: 1px solid var(--pastel-sage);\n  color: var(--pastel-sage-deep);\n  font-size: 11px;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n}\n.review-title {\n  font-family: \"EB Garamond\", Georgia, serif;\n  font-size: 20px;\n  margin: 10px 0 8px;\n  color: var(--ink);\n}\n.review-comment {\n  margin: 0;\n  color: var(--ink);\n  font-size: 15.5px;\n  line-height: 1.6;\n}\n.review-author-row {\n  padding-top: 14px;\n  border-top: 1px solid var(--line);\n  display: flex;\n  justify-content: space-between;\n  align-items: baseline;\n  font-size: 13px;\n  color: var(--ink-soft);\n}\n.review-author-name {\n  font-weight: 600;\n  color: var(--ink);\n}\n\n@media (max-width: 860px) {\n  .hero-split, .product-grid, .rating-summary-banner, .reviews-grid-3 {\n    grid-template-columns: 1fr;\n  }\n  .rating-score-col {\n    border-right: none;\n    border-bottom: 1px solid var(--line);\n    padding-right: 0;\n    padding-bottom: 24px;\n  }\n}\n\n/* ---- Product Detail \u0026 In-Scale Image Gallery ---- */\n.gallery-stage {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n.gallery-main {\n  position: relative;\n  aspect-ratio: 1 / 1;\n  background: var(--cream-2);\n  border: 1px solid var(--line);\n  overflow: hidden;\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);\n}\n.gallery-main img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n.gallery-scale-badge {\n  position: absolute;\n  bottom: 16px;\n  left: 16px;\n  right: 16px;\n  background: rgba(252, 250, 246, 0.95);\n  border: 1px solid var(--terracotta);\n  padding: 10px 14px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n  font-size: 13px;\n}\n.gallery-scale-badge strong {\n  font-family: \"EB Garamond\", Georgia, serif;\n  font-size: 16px;\n  color: var(--ink);\n}\n.gallery-thumbs {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 10px;\n}\n.thumb-btn {\n  appearance: none;\n  padding: 0;\n  background: var(--cream-2);\n  border: 1px solid var(--line);\n  cursor: pointer;\n  text-align: left;\n  display: flex;\n  flex-direction: column;\n  transition: border-color 0.2s ease, transform 0.15s ease;\n}\n.thumb-btn img {\n  width: 100%;\n  aspect-ratio: 1 / 1;\n  object-fit: cover;\n  display: block;\n  border-bottom: 1px solid var(--line);\n}\n.thumb-btn span {\n  padding: 6px 8px;\n  font-size: 11px;\n  color: var(--ink-soft);\n  letter-spacing: 0.03em;\n  line-height: 1.25;\n  background: var(--cream);\n  width: 100%;\n}\n.thumb-btn.active, .thumb-btn:hover {\n  border-color: var(--terracotta);\n  box-shadow: inset 0 0 0 1px var(--terracotta);\n}\n.thumb-btn.active span {\n  color: var(--clay-deep);\n  font-weight: 600;\n  background: var(--pastel-peach-soft);\n}\n.scale-spec-box {\n  background: var(--cream-2);\n  border: 1px solid var(--line);\n  padding: 16px 18px;\n  margin: 22px 0;\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 12px;\n}\n.scale-spec-item span {\n  display: block;\n  font-size: 11px;\n  text-transform: uppercase;\n  letter-spacing: 0.1em;\n  color: var(--ink-soft);\n}\n.scale-spec-item strong {\n  font-family: \"EB Garamond\", Georgia, serif;\n  font-size: 18px;\n  color: var(--ink);\n}\n@media (max-width: 560px) {\n  .gallery-thumbs { grid-template-columns: repeat(2, 1fr); }\n  .scale-spec-box { grid-template-columns: 1fr; }\n}
+.manifesto { list-style: none; padding: 0; margin: 32px 0 8px; border-top: 1px solid var(--line); }
+.manifesto li {
+  padding: 20px 0; border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: baseline;
+}
+.manifesto .term {
+  font-family: "EB Garamond", Georgia, serif; font-size: 20px;
+  color: var(--clay-deep); white-space: nowrap;
+}
+.manifesto .def { margin: 0; color: var(--ink-soft); font-size: 16px; }
+
+.signature { margin-top: 48px; }
+.signature .by { font-family: "EB Garamond", Georgia, serif; font-size: 22px; font-style: italic; }
+.signature .loc { color: var(--ink-soft); font-size: 14px; letter-spacing: 0.04em; margin-top: 4px; }
+
+@media (max-width: 560px) {
+  .about-hero { padding: 64px 0 40px; }
+  .manifesto li { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* ---- Result pages ---- */
+.result { min-height: 70vh; display: grid; place-items: center; text-align: center; }
+.result .inner { max-width: 480px; }
+.result h1 { font-size: 48px; margin: 0 0 12px; }
+.result p { color: var(--ink-soft); }
+
+/* ---- Footer ---- */
+.site-footer { border-top: 1px solid var(--line); padding: 40px 0; margin-top: 40px; color: var(--ink-soft); font-size: 14px; }
+.site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.site-footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+.site-footer a:hover { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .checkout-grid { grid-template-columns: 1fr; gap: 32px; }
+  .summary { position: static; }
+  .nav { gap: 18px; }
+  .hero { padding: 64px 0 48px; }
+  .section { padding: 48px 0; }
+}
+
+/* Phone refinements — keep the header from crowding and cards compact. */
+@media (max-width: 560px) {
+  .wrap { padding: 0 18px; }
+  .site-header .wrap { height: 58px; }
+  .brand { font-size: 18px; letter-spacing: 0.1em; }
+  .nav { gap: 14px; }
+  .nav a { font-size: 13px; }
+  .theme-toggle { width: 40px; height: 40px; } /* bigger touch target */
+  .card { min-height: auto; }                  /* no empty space in single column */
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .field-row { grid-template-columns: 1fr; gap: 0; } /* stack name/email, city/state, etc. */
+}
+
+/* Lifestyle and Editorial Product Imagery Enhancements */
+.card-media, .product-visual {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card:hover .card-media {
+  box-shadow: 0 6px 16px rgba(184, 91, 99, 0.08);
+}
+.product-visual img, .card-media img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ---- Pastel Background & Editorial Container Classes (@story:storefront-aesthetic) ---- */
+.bg-pastel-cream { background-color: var(--cream); }
+.bg-pastel-sand { background-color: var(--cream-2); }
+.bg-pastel-blush { background-color: var(--pastel-blush); }
+.bg-pastel-sage { background-color: var(--pastel-sage-soft); }
+.bg-pastel-peach { background-color: var(--pastel-peach-soft); }
+.bg-pastel-rose { background-color: var(--rose-beige); }
+
+.editorial-container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.editorial-section {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.editorial-card {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.editorial-card:hover {
+  background: var(--surface);
+  border-color: var(--terracotta);
+  box-shadow: 0 6px 16px rgba(184, 91, 99, 0.08);
+}
+
+/* ---- Modern Responsive Typography Classes (@story:storefront-aesthetic) ---- */
+.editorial-display {
+  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  line-height: 1.08;
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+
+.editorial-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 4.5vw, 3.125rem);
+  line-height: 1.14;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.editorial-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  line-height: 1.2;
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+
+.editorial-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.4rem);
+  line-height: 1.28;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+
+.editorial-lead {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  line-height: 1.62;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+
+.editorial-body, .font-modern-sans {
+  font-family: var(--font-body); 
+  font-size: clamp(0.95rem, 1.1vw, 1.0625rem);
+  line-height: 1.65;
+}
+
+.editorial-eyebrow, .eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 12px;
+  color: var(--clay-deep);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+/* ---- Modernized Editorial Hero (@testid:hero-section) ---- */
+.hero.editorial-section {
+  padding: 72px 0 64px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--cream) 0%, var(--pastel-blush) 55%, var(--cream-2) 100%);
+}
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+.hero-copy { text-align: left; }
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.pastel-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase; 
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--ink-soft);
+}
+.pastel-tag.peach {
+  background: var(--pastel-peach-soft);
+  border-color: var(--pastel-peach);
+  color: var(--clay-deep);
+}
+.pastel-tag.sage {
+  background: var(--pastel-sage-soft);
+  border-color: var(--pastel-sage);
+  color: var(--pastel-sage-deep);
+}
+.hero-actions { 
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+.hero-proof-bar {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.hero-proof-stars {
+  color: var(--terracotta);
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+.hero-lookbook-card {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  padding: 20px;
+  box-shadow: 0 8px 28px rgba(43, 40, 37, 0.05);
+}
+.hero-lookbook-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.hero-lookbook-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.scale-chip {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: rgba(252, 250, 246, 0.94);
+  border: 1px solid var(--terracotta);
+  padding: 6px 12px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+.hero-lookbook-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 14px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.hero-lookbook-caption strong {
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ---- Customer Reviews & Rating Summary ---- */
+.reviews-section {
+  padding: 80px 0;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+.rating-summary-banner {
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  padding: 36px 40px;
+  margin-bottom: 32px;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 40px;
+  align-items: center;
+}
+.rating-score-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-right: 1px solid var(--line);
+  padding-right: 32px;
+}
+.rating-big-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.rating-big-number {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--ink);
+}
+.rating-stars-lg {
+  color: var(--terracotta);
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+.rating-bars {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.rating-bar-row {
+  display: grid;
+  grid-template-columns: 48px 1fr 38px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.rating-bar-track {
+  height: 6px;
+  background: var(--rose-beige);
+  overflow: hidden;
+}
+.rating-bar-fill {
+  height: 100%;
+  background: var(--terracotta);
+}
+.rating-pullquote-col {
+  padding-left: 8px;
+}
+.editorial-pullquote {
+  margin: 0 0 14px;
+  padding-left: 24px;
+  border-left: 2px solid var(--terracotta);
+  font-family: "EB Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  line-height: 1.28;
+  color: var(--ink);
+}
+.pullquote-attribution {
+  padding-left: 24px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.reviews-carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.reviews-filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-pill {
+  appearance: none;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.filter-pill.active, .filter-pill:hover {
+  border-color: var(--terracotta);
+  background: #F9EBE6; /* matching soft peach background */
+  color: var(--clay-deep);
+  font-weight: 500;
+}
+
+.reviews-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.review-card:hover { 
+  border-color: var(--terracotta);
+  box-shadow: 0 6px 16px rgba(184, 91, 99, 0.08);
+}
+.review-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.review-stars {
+  color: var(--terracotta);
+  font-size: 16px;
+  letter-spacing: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  background: var(--pastel-sage-soft);
+  border: 1px solid var(--pastel-sage);
+  color: var(--pastel-sage-deep);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.review-title {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 20px;
+  margin: 10px 0 8px;
+  color: var(--ink);
+}
+.review-comment {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.review-author-row {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.review-author-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .hero-split, .product-grid, .rating-summary-banner, .reviews-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .rating-score-col {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding-right: 0;
+    padding-bottom: 24px;
+  }
+}
+
+/* ---- Product Detail & In-Scale Image Gallery ---- */
+.gallery-stage {
+  display: flex; 
+  flex-direction: column;
+  gap: 14px;
+}
+.gallery-main {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+.gallery-main img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery-scale-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  background: rgba(252, 250, 246, 0.95);
+  border: 1px solid var(--terracotta);
+  padding: 10px 14px;
+  display: flex; 
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.gallery-scale-badge strong {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 16px; 
+  color: var(--ink);
+}
+.gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.thumb-btn {
+  appearance: none;
+  padding: 0;
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  text-align: left;
+  display: flex; 
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.thumb-btn img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid var(--line);
+}
+.thumb-btn span {
+  padding: 6px 8px;
+  font-size: 11px;
+  color: var(--ink-soft); 
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  background: var(--cream);
+  width: 100%;
+}
+.thumb-btn.active, .thumb-btn:hover {
+  border-color: var(--terracotta);
+  box-shadow: inset 0 0 0 1px var(--terracotta);
+}
+.thumb-btn.active span {
+  color: var(--clay-deep);
+  font-weight: 600;
+  background: var(--pastel-peach-soft);
+}
+.scale-spec-box {
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  padding: 16px 18px;
+  margin: 22px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.scale-spec-item span {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+.scale-spec-item strong {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 18px;
+  color: var(--ink);
+}
+@media (max-width: 560px) {
+  .gallery-thumbs { grid-template-columns: repeat(2, 1fr); }
+  .scale-spec-box { grid-template-columns: 1fr; }
+}
