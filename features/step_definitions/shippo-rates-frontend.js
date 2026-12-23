@@ -62,8 +62,8 @@ Given('I entered my destination address in the checkout form', function () {
         ok: true,
         json: async () => ({
           rates: [
-            { id: "rate_mock_1", label: "USPS First-Class Package", amount: 5.99, eta: "~3 days" },
-            { id: "rate_mock_2", label: "USPS Priority Mail", amount: 8.99, eta: "~2 days" }
+            { id: "rate_mock_1", label: "USPS First-Class Package", amount: 599, eta: "~3 days" },
+            { id: "rate_mock_2", label: "USPS Priority Mail", amount: 899, eta: "~2 days" }
           ]
         })
       };
