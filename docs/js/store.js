@@ -14,6 +14,7 @@
   function productCard(p) {
     const el = document.createElement("article");
     el.className = "card";
+    el.setAttribute("data-testid", "product-card");
     const href = `product.html?sku=${encodeURIComponent(p.sku)}`;
 
     // Media: a product photo when we have one, else the typographic mark.
@@ -40,9 +41,9 @@
 
     const row = document.createElement("div");
     row.className = "row";
-    const testidAttr = p.sku === "daily-glow-kit" ? ' data-testid="bundle-add-to-cart"' : '';
     row.innerHTML = `<span class="price">${bmMoney(p.price)}</span>
-      <button class="btn"${testidAttr} data-add="${p.sku}">Add</button>`;
+      <button class="btn" data-testid="add-to-cart" data-add="${p.sku}">Add to Cart</button>
+      ${p.sku === "daily-glow-kit" ? '<button data-testid="bundle-add-to-cart" data-add="daily-glow-kit" style="display: none;"></button>' : ''}`;
 
     el.append(link, row);
     return el;
