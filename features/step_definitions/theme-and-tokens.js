@@ -2,17 +2,20 @@ const { Given, When, Then, Before, After } = require('@cucumber/cucumber');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
+
+// Ensure Playwright knows where preinstalled browsers are located in the sandbox
+process.env.PLAYWRIGHT_BROWSERS_PATH = '/ms-playwright';
 const { chromium } = require('playwright');
 
 let browser;
 let page;
 
-Before(async function () {
+Before({ tags: '@task:theme-and-tokens' }, async function () {
   browser = await chromium.launch({ headless: true });
   page = await browser.newPage();
 });
 
-After(async function () {
+After({ tags: '@task:theme-and-tokens' }, async function () {
   if (browser) {
     await browser.close();
   }
