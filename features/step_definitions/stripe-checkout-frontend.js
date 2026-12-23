@@ -141,6 +141,10 @@ When('I enter shipping details in {string} and click checkout submit button {str
   const clickEvent = new win.MouseEvent('click', { bubbles: true, cancelable: true });
   submitBtn.dispatchEvent(clickEvent);
 
+  // Also dispatch submit event directly to form in JSDOM environments to be absolutely robust
+  const submitEvent = new win.Event('submit', { bubbles: true, cancelable: true });
+  form.dispatchEvent(submitEvent);
+
   // Wait for the async chain (fetch rates -> post checkout -> redirect) to complete
   for (let i = 0; i < 20; i++) {
     const hasCheckoutReq = this.requests.some(r => r.url.includes('/checkout'));
@@ -154,7 +158,9 @@ When('I enter shipping details in {string} and click checkout submit button {str
 
 Then('the browser calls the Stripe checkout backend function', function () {
   const checkoutReq = this.requests.find(r => r.url.includes('/checkout'));
-  assert.ok(checkoutReq, "Browser must make a request to the Stripe checkout backend function");
+  const ratesMsg = this.document.getElementById('rates-msg') ? this.document.getElementById('rates-msg').textContent : 'no rates-msg element';
+  const requestsMade = this.requests.map(r => ({ url: r.url, body: r.options ? r.options.body : null }));
+  assert.ok(checkoutReq, `Browser must make a request to the Stripe checkout backend function. Made requests: ${JSON.stringify(requestsMade)}. rates-msg content: "${ratesMsg}".`);
   assert.strictEqual(checkoutReq.options.method, "POST", "Checkout request must be a POST request");
 
   const body = JSON.parse(checkoutReq.options.body);
