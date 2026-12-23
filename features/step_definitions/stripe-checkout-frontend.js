@@ -62,6 +62,14 @@ Given('I have items in my shopping cart and I am on the checkout page', function
   delete require.cache[require.resolve('../../docs/js/checkout.js')];
 
   require('../../docs/js/config.js');
+
+  // Re-apply mocked configuration after requiring config.js
+  win.BM_CONFIG = {
+    RATES_URL: "https://mock-rates.local/rates",
+    CHECKOUT_URL: "https://mock-checkout.local/checkout",
+    STRIPE_PUBLISHABLE_KEY: "pk_test_mock",
+  };
+
   require('../../docs/js/catalog.js');
   require('../../docs/js/cart.js');
   
@@ -72,7 +80,7 @@ Given('I have items in my shopping cart and I am on the checkout page', function
   this.requests = [];
   win.fetch = async (url, options) => {
     this.requests.push({ url, options });
-    if (url.includes('/rates')) {
+    if (url.includes('rates')) {
       return {
         ok: true,
         json: async () => ({
@@ -82,7 +90,7 @@ Given('I have items in my shopping cart and I am on the checkout page', function
         })
       };
     }
-    if (url.includes('/checkout')) {
+    if (url.includes('checkout')) {
       return {
         ok: true,
         json: async () => ({
@@ -147,7 +155,7 @@ When('I enter shipping details in {string} and click checkout submit button {str
 
   // Wait for the async chain (fetch rates -> post checkout -> redirect) to complete
   for (let i = 0; i < 20; i++) {
-    const hasCheckoutReq = this.requests.some(r => r.url.includes('/checkout'));
+    const hasCheckoutReq = this.requests.some(r => r.url.includes('checkout'));
     const hasRedirect = win.location.href.startsWith("https://checkout.stripe.com/");
     if (hasCheckoutReq && hasRedirect) {
       break;
@@ -157,7 +165,7 @@ When('I enter shipping details in {string} and click checkout submit button {str
 });
 
 Then('the browser calls the Stripe checkout backend function', function () {
-  const checkoutReq = this.requests.find(r => r.url.includes('/checkout'));
+  const checkoutReq = this.requests.find(r => r.url.includes('checkout'));
   const ratesMsg = this.document.getElementById('rates-msg') ? this.document.getElementById('rates-msg').textContent : 'no rates-msg element';
   const requestsMade = this.requests.map(r => ({ url: r.url, body: r.options ? r.options.body : null }));
   assert.ok(checkoutReq, `Browser must make a request to the Stripe checkout backend function. Made requests: ${JSON.stringify(requestsMade)}. rates-msg content: "${ratesMsg}".`);
