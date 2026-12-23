@@ -30,6 +30,17 @@ When('I view the curated {string} section {string}', function (sectionName, test
   global.localStorage = win.localStorage;
   global.bmMoney = (cents) => "$" + (cents / 100).toFixed(2).replace(/\.00$/, "");
 
+  // Mock matchMedia on window/win for theme.js to load without error in JSDOM
+  win.matchMedia = win.matchMedia || function() {
+    return {
+      matches: false,
+      addListener: function() {},
+      removeListener: function() {},
+      addEventListener: function() {},
+      removeEventListener: function() {}
+    };
+  };
+
   // Clear cache for JS files to execute freshly in this JSDOM context
   delete require.cache[require.resolve('../../docs/js/config.js')];
   delete require.cache[require.resolve('../../docs/js/catalog.js')];
