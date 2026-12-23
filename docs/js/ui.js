@@ -112,7 +112,7 @@
         <div class="subtotal">
           <span>Subtotal</span>
           <span class="amt">${bmMoney(subtotal)}</span>
-        </div>
+        </div >
         <p class="ship-hint ${met ? "met" : ""}">
           ${met ? "You've got free shipping." : `Add ${bmMoney(remaining)} more for free shipping.`}
         </p>
@@ -134,5 +134,23 @@
     // No drawer on this page — still keep the count badge current.
     document.addEventListener("bm:cart-changed", syncCount);
     syncCount();
+  }
+
+  // ---- Homepage Gallery switcher ----
+  const mainGalleryImg = document.getElementById("main-gallery-img");
+  const homepageThumbs = document.querySelectorAll(".gallery-thumbs .thumb-btn");
+  if (mainGalleryImg && homepageThumbs.length) {
+    homepageThumbs.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const newImgSrc = btn.getAttribute("data-img");
+        const newImgAlt = btn.getAttribute("data-alt");
+        if (newImgSrc && mainGalleryImg) {
+          mainGalleryImg.setAttribute("src", newImgSrc);
+          mainGalleryImg.setAttribute("alt", newImgAlt || "");
+        }
+        homepageThumbs.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
   }
 })();

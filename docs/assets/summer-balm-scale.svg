@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#F2E8DC"/>
+  <circle cx="460" cy="140" r="180" fill="#F9EBE6" opacity="0.7"/>
+  <rect x="40" y="40" width="520" height="520" fill="none" stroke="#E6D5C3" stroke-width="1.5"/>
+  <!-- Scale Dimension Guides -->
+  <line x1="185" y1="145" x2="185" y2="435" stroke="#A43F29" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="177" y1="145" x2="193" y2="145" stroke="#A43F29" stroke-width="1.5"/>
+  <line x1="177" y1="435" x2="193" y2="435" stroke="#A43F29" stroke-width="1.5"/>
+  <text x="168" y="295" text-anchor="end" font-family="sans-serif" font-size="12" letter-spacing="1" fill="#A43F29">67 mm HEIGHT</text>
+  <!-- Summer Balm Tube -->
+  <rect x="235" y="145" width="96" height="290" rx="12" fill="#FCFAF6" stroke="#C86D51" stroke-width="2.5"/>
+  <rect x="235" y="145" width="96" height="68" rx="10" fill="#F5E6E2" stroke="#C86D51" stroke-width="2"/>
+  <rect x="252" y="242" width="62" height="145" fill="#F9EBE6" stroke="#E6D5C3" stroke-width="1"/>
+  <text x="283" y="296" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#2B2825">Summer</text>
+  <text x="283" y="318" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#2B2825">Balm</text>
+  <text x="283" y="346" text-anchor="middle" font-family="sans-serif" font-size="9" letter-spacing="1.5" fill="#A43F29">CANDELILLA WAX</text>
+  <text x="283" y="366" text-anchor="middle" font-family="sans-serif" font-size="9" letter-spacing="1" fill="#6B6258">0.15 OZ · 4.25G</text>
+  <!-- Diameter marker -->
+  <line x1="235" y1="468" x2="331" y2="468" stroke="#A43F29" stroke-width="1.5"/>
+  <text x="283" y="490" text-anchor="middle" font-family="sans-serif" font-size="12" letter-spacing="1" fill="#A43F29">Ø 16 mm BARREL</text>
+  <!-- Shea & Coconut Swatch beside tube -->
+  <path d="M380,290 C425,260 465,305 445,355 C425,405 365,390 370,340 Z" fill="#DF7E64" opacity="0.28" stroke="#C86D51" stroke-width="1.5"/>
+  <text x="412" y="420" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="15" fill="#2B2825">Melt-tested to 118°F</text>
+</svg>
