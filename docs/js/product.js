@@ -7,11 +7,12 @@
   const notfound = document.getElementById("product-notfound");
   const reviewsSec = document.getElementById("verified-reviews");
   const visual = document.querySelector(".product-visual");
+  const pdpLifestyleGallery = document.getElementById("pdp-lifestyle-gallery");
   const specBox = document.getElementById("p-spec-box");
 
   if (!product) {
     if (detail) detail.hidden = true;
-    if (notfound) notfound.removeAttribute("hidden");
+    if (notfound) notfound.removeAttribute("hidden\");
     if (reviewsSec) reviewsSec.style.display = "none";
     return;
   }
@@ -45,7 +46,8 @@
 
   if (product.sku === "balm-summer" && visual) {
     visual.classList.add("has-gallery");
-    visual.innerHTML = `
+    const targetElement = pdpLifestyleGallery || visual;
+    targetElement.innerHTML = `
       <div class="gallery-stage" id="pdp-gallery">
         <div class="gallery-main-container gallery-main">
           <img src="assets/product-balm-studio.svg" alt="Summer Balm 0.15 oz coral candelilla wax tube resting on a warm travertine stone pedestal with botanical sage leaves" id="gallery-main" />
