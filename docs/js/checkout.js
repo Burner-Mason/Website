@@ -52,7 +52,7 @@
             breakdown = `<div class="constituent-breakdown" style="font-size: 0.85em; opacity: 0.8; margin-top: 4px;">Includes: ${names.join(", ")}</div>`;
           }
           return `<div class="line">
-            <span class="name">${l.name}${l.qty > 1 ? ` ×${l.qty}` : ""}</span>
+            <span class="name">${l.name}${l.qty > 1 ? ` ×${l.qty}` : ""}${breakdown}</span>
             <span class="lt">${bmMoney(l.lineTotal)}</span>
           </div>`;
         }
