@@ -52,7 +52,7 @@
             <div class="ece-divider"><span>or enter your details</span></div>
           </div>
 
-          <form id="address-form" novalidate>
+          <form id="address-form" data-testid="checkout-form" novalidate>
             <h2 class="serif" style="font-size:22px; margin:0 0 16px;">Shipping address</h2>
             <div class="field-row">
               <div class="field">
@@ -96,7 +96,7 @@
               </div>
             </div>
 
-            <button type="submit" class="btn" id="rates-btn">Get shipping options</button>
+            <button type="submit" class="btn" id="rates-btn" data-testid="checkout-submit">Proceed to checkout</button>
           </form>
 
           <div id="rates-msg"></div>
