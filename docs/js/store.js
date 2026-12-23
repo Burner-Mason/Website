@@ -40,8 +40,9 @@
 
     const row = document.createElement("div");
     row.className = "row";
+    const testidAttr = p.sku === "daily-glow-kit" ? ' data-testid="bundle-add-to-cart"' : '';
     row.innerHTML = `<span class="price">${bmMoney(p.price)}</span>
-      <button class="btn" data-add="${p.sku}">Add</button>`;
+      <button class="btn"${testidAttr} data-add="${p.sku}">Add</button>`;
 
     el.append(link, row);
     return el;

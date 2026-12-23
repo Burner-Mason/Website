@@ -45,8 +45,9 @@
 
   if (product.sku === "balm-summer" && visual) {
     visual.classList.add("has-gallery");
+    visual.setAttribute("data-testid", "lifestyle-gallery");
     visual.innerHTML = `
-      <div class="gallery-stage" data-testid="product-image-gallery" id="pdp-gallery">
+      <div class="gallery-stage" data-testid="lifestyle-gallery" id="pdp-gallery">
         <div class="gallery-main-container gallery-main">
           <img src="assets/product-balm-studio.svg" alt="Summer Balm 0.15 oz coral candelilla wax tube resting on a warm travertine stone pedestal with botanical sage leaves" id="gallery-main" />
           <div class="gallery-scale-badge">

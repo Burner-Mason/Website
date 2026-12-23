@@ -43,13 +43,17 @@
 
       <div id="product-detail">
         <div class="product-grid">
-          <div class="product-visual">
+          <div class="product-visual" data-testid="lifestyle-gallery">
             <span class="mark big" id="p-mark"></span>
           </div>
           <div class="product-info">
             <div class="eyebrow" id="p-group"></div>
             <h1 id="p-name"></h1>
             <p class="price" id="p-price"></p>
+            <div class="pdp-rating-highlight" style="margin-bottom: 16px; cursor: pointer;" onclick="document.getElementById('verified-reviews').scrollIntoView({behavior: 'smooth'})">
+              <span class="rating-stars" style="color: var(--terracotta); font-size: 1.1em;">★★★★★</span>
+              <span style="font-size: 14px; margin-left: 4px; color: var(--ink-soft); font-weight: 500;">4.9 (64 reviews)</span>
+            </div>
             <div data-testid="product-blurb">
               <p class="lead" id="p-desc"></p>
               <p class="detail" id="p-detail"></p>
@@ -57,22 +61,47 @@
 
             <div class="scale-spec-box" aria-label="Physical dimensions and texture specifications" id="p-spec-box" style="display: none;">
               <div class="scale-spec-item">
-                <span>Net Weight</span>
-                <strong>0.15 oz (4.25g)</strong>
+                <span class="sub-label">Net Weight</span>
+                <strong class="spec-value">0.15 oz (4.25g)</strong>
               </div>
               <div class="scale-spec-item">
-                <span>Tube Dimensions</span>
-                <strong>67 mm × Ø 16 mm</strong>
+                <span class="sub-label">Tube Dimensions</span>
+                <strong class="spec-value">67 mm × Ø 16 mm</strong>
               </div>
               <div class="scale-spec-item">
-                <span>Melt Threshold</span>
-                <strong>Up to 118°F (48°C)</strong>
+                <span class="sub-label">Melt Threshold</span>
+                <strong class="spec-value">Up to 118°F (48°C)</strong>
               </div>
             </div>
 
             <div class="buy">
               <button class="btn block" id="p-buy" data-buy="">Buy it now</button>
               <button class="btn block ghost" id="p-add" data-add="">Add to cart</button>
+            </div>
+
+            <!-- @testid:trust-badges -->
+            <div class="trust-badges-bar" style="margin-top:16px;" data-testid="trust-badges" data-od-id="pdp-trust-badges">
+              <div class="trust-badge-item border-rose-beige">
+                <span class="trust-badge-icon" aria-hidden="true">🌿</span>
+                <div>
+                  <strong>100% Natural</strong>
+                  <div style="color:var(--ink-soft);font-size:11px;">Plant oils &amp; waxes</div>
+                </div>
+              </div>
+              <div class="trust-badge-item border-rose-beige">
+                <span class="trust-badge-icon" aria-hidden="true">✨</span>
+                <div>
+                  <strong>Small-Batch</strong>
+                  <div style="color:var(--ink-soft);font-size:11px;">Hand-poured in WA</div>
+                </div>
+              </div>
+              <div class="trust-badge-item border-rose-beige">
+                <span class="trust-badge-icon" aria-hidden="true">♥</span>
+                <div>
+                  <strong>Zero Fillers</strong>
+                  <div style="color:var(--ink-soft);font-size:11px;">Unscented &amp; clean</div>
+                </div>
+              </div>
             </div>
 
             <ul class="product-meta">
@@ -126,7 +155,7 @@
               “I left this tube in my car console during a 94°F weekend in Chelan and expected a melted mess. Not only did it hold its shape, it still glided on like warm silk.”
             </blockquote>
             <div class="pullquote-attribution">
-              <strong style="color:var(--ink);">Maya Lin, 26</strong> · <span class="verified-badge">✓ Verified Buyer</span> · <span>Seattle, WA</span>
+              <strong style="color:var(--ink);">Maya Lin, 22</strong> · <span class="verified-badge">✓ Verified Buyer</span> · <span>Seattle, WA</span>
             </div>
           </div>
         </div>
