@@ -141,8 +141,15 @@ When('I enter shipping details in {string} and click checkout submit button {str
   const clickEvent = new win.MouseEvent('click', { bubbles: true, cancelable: true });
   submitBtn.dispatchEvent(clickEvent);
 
-  // Wait a small amount of time for any async events/promises to resolve
-  await new Promise(resolve => setTimeout(resolve, 50));
+  // Wait for the async chain (fetch rates -> post checkout -> redirect) to complete
+  for (let i = 0; i < 20; i++) {
+    const hasCheckoutReq = this.requests.some(r => r.url.includes('/checkout'));
+    const hasRedirect = win.location.href.startsWith("https://checkout.stripe.com/");
+    if (hasCheckoutReq && hasRedirect) {
+      break;
+    }
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
 });
 
 Then('the browser calls the Stripe checkout backend function', function () {
