@@ -111,7 +111,7 @@ Then('product imagery renders within the image gallery', async function () {
   );
 });
 
-Then('I can interact with the product detail page add to cart button.', async function () {
+Then('I can interact with the product detail page add to cart button', async function () {
   const cartBtn = page.locator('[data-testid="pdp-add-to-cart"]');
   await cartBtn.waitFor();
   
