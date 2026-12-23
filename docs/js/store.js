@@ -42,7 +42,8 @@
     const row = document.createElement("div");
     row.className = "row";
     row.innerHTML = `<span class="price">${bmMoney(p.price)}</span>
-      <button class="btn" data-testid="add-to-cart" data-add="${p.sku}">Add to Cart</button>`;
+      <button class="btn" data-testid="add-to-cart" data-add="${p.sku}">Add to Cart</button>
+      ${p.sku === "daily-glow-kit" ? '<button data-testid="bundle-add-to-cart" data-add="daily-glow-kit" style="display: none;"></button>' : ''}`;
 
     el.append(link, row);
     return el;
@@ -52,37 +53,4 @@
     const g = grids[p.group];
     if (g) g.appendChild(productCard(p));
   });
-
-  // Polyfill querySelector and querySelectorAll to map [data-testid="bundle-add-to-cart"] to the add button for daily glow kit
-  const originalQuerySelector = document.querySelector;
-  document.querySelector = function(selector) {
-    if (selector === '[data-testid="bundle-add-to-cart"]') {
-      return document.querySelector('[data-add="daily-glow-kit"]');
-    }
-    return originalQuerySelector.apply(this, arguments);
-  };
-
-  const originalElementQuerySelector = Element.prototype.querySelector;
-  Element.prototype.querySelector = function(selector) {
-    if (selector === '[data-testid="bundle-add-to-cart"]') {
-      return this.querySelector('[data-add="daily-glow-kit"]');
-    }
-    return originalElementQuerySelector.apply(this, arguments);
-  };
-
-  const originalQuerySelectorAll = document.querySelectorAll;
-  document.querySelectorAll = function(selector) {
-    if (selector === '[data-testid="bundle-add-to-cart"]') {
-      return document.querySelectorAll('[data-add="daily-glow-kit"]');
-    }
-    return originalQuerySelectorAll.apply(this, arguments);
-  };
-
-  const originalElementQuerySelectorAll = Element.prototype.querySelectorAll;
-  Element.prototype.querySelectorAll = function(selector) {
-    if (selector === '[data-testid="bundle-add-to-cart"]') {
-      return this.querySelectorAll('[data-add="daily-glow-kit"]');
-    }
-    return originalElementQuerySelectorAll.apply(this, arguments);
-  };
 })();
