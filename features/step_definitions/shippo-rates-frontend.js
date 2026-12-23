@@ -111,7 +111,7 @@ Then('the carrier options are displayed in {string}', function (testid) {
   assert.ok(textContent.includes('USPS Priority Mail'), 'Should render USPS Priority Mail');
 });
 
-And('rate selection can be made through {string}', function (testid) {
+Then('rate selection can be made through {string}', function (testid) {
   const actualTestId = testid.replace(/^@testid:/, '');
   const selectors = Array.from(this.document.querySelectorAll(`[data-testid="${actualTestId}"]`));
   assert.ok(selectors.length > 0, `At least one element with data-testid="${actualTestId}" must exist`);
