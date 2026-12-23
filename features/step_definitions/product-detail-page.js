@@ -1,0 +1,134 @@
+const { Given, When, Then, BeforeAll, AfterAll, Before, After } = require('@cucumber/cucumber');
+const { chromium } = require('playwright');
+const assert = require('assert');
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+let server;
+const PORT = 4100;
+
+BeforeAll(async function () {
+  await new Promise((resolve) => {
+    server = http.createServer((req, res) => {
+      const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
+      let reqPath = parsedUrl.pathname;
+      if (reqPath === '/' || reqPath.endsWith('/')) {
+        reqPath += 'index.html';
+      }
+      const filePath = path.join(__dirname, '../../docs', reqPath);
+      const ext = path.extname(filePath);
+      const contentType = {
+        '.html': 'text/html',
+        '.js': 'text/javascript',
+        '.css': 'text/css',
+        '.svg': 'image/svg+xml',
+        '.json': 'application/json'
+      }[ext] || 'application/octet-stream';
+
+      fs.readFile(filePath, (err, data) => {
+        if (err) {
+          res.statusCode = 404;
+          res.end('Not Found');
+        } else {
+          res.setHeader('Content-Type', contentType);
+          res.end(data);
+        }
+      });
+    });
+    server.listen(PORT, '127.0.0.1', () => {
+      resolve();
+    });
+  });
+});
+
+AfterAll(async function () {
+  await new Promise((resolve) => {
+    if (server) {
+      server.close(() => resolve());
+    } else {
+      resolve();
+    }
+  });
+});
+
+let browser;
+let page;
+
+async function initPlaywright() {
+  browser = await chromium.launch();
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 }, // Mobile phone size
+    isMobile: true
+  });
+  page = await context.newPage();
+}
+
+async function closePlaywright() {
+  if (page) await page.close();
+  if (browser) await browser.close();
+}
+
+Before({ tags: '@task:product-detail-page or @story:product-detail-page-update' }, initPlaywright);
+After({ tags: '@task:product-detail-page or @story:product-detail-page-update' }, closePlaywright);
+
+Given('I navigate to a product detail page for a specific item', async function () {
+  await page.goto(`http://127.0.0.1:${PORT}/product.html?sku=balm-summer`, { waitUntil: 'domcontentloaded' });
+});
+
+When('the product detail view loads', async function () {
+  await page.waitForSelector('#p-name');
+  const nameText = await page.textContent('#p-name');
+  assert.strictEqual(nameText, 'Summer Balm', 'Should display Summer Balm product name');
+});
+
+Then('the product description container displays honest ingredient listings and benefit highlights', async function () {
+  const blurb = page.locator('[data-testid="product-blurb"]');
+  await blurb.waitFor();
+  const text = await blurb.innerText();
+  const textLower = text.toLowerCase();
+  
+  // Check for ingredients (coconut oil, candelilla wax, shea butter)
+  assert.ok(
+    textLower.includes('candelilla wax') ||
+    textLower.includes('shea butter') ||
+    textLower.includes('coconut oil'),
+    'Description must contain ingredients like candelilla wax, shea butter, coconut oil'
+  );
+});
+
+Then('product imagery renders within the image gallery', async function () {
+  const gallery = page.locator('[data-testid="product-image-gallery"]');
+  await gallery.waitFor();
+  
+  // Check that there is at least one image inside
+  const imgs = gallery.locator('img');
+  const count = await imgs.count();
+  assert.ok(count > 0, 'Image gallery must contain at least one product image');
+  
+  // Let's check that we have summer-balm-scale or product-balm SVG
+  const html = await gallery.innerHTML();
+  assert.ok(
+    html.includes('product-balm') || html.includes('summer-balm-scale'),
+    'Image gallery must render appropriate product imagery'
+  );
+});
+
+Then('I can interact with the product detail page add to cart button.', async function () {
+  const cartBtn = page.locator('[data-testid="pdp-add-to-cart"]');
+  await cartBtn.waitFor();
+  
+  const initialCount = await page.textContent('#cart-count');
+  assert.strictEqual(initialCount.trim(), '0', 'Cart count should initially be 0');
+  
+  await cartBtn.click();
+  
+  // Wait for cart-count to update to 1
+  await page.waitForFunction(() => {
+    const el = document.getElementById('cart-count');
+    return el && el.textContent.trim() === '1';
+  }, { timeout: 3000 });
+  
+  const nextCount = await page.textContent('#cart-count');
+  assert.strictEqual(nextCount.trim(), '1', 'Cart count should update to 1 after clicking add to cart');
+});
