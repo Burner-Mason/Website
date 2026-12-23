@@ -250,7 +250,7 @@ a:hover { color: var(--clay-deep); }
 .card-media img { transition: transform 0.4s ease; }
 .card:hover .card-media img { transform: scale(1.04); }
 .card-media.is-mark { display: grid; place-items: center; }
-/* "Coming soon" placeholder (cards + product hero). */
+/* \"Coming soon\" placeholder (cards + product hero). */
 .card-media.is-soon, .product-visual.is-soon {
   display: grid; place-items: center;
   background:
@@ -514,9 +514,15 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 /* Phone refinements — keep the header from crowding and cards compact. */
 @media (max-width: 560px) {
   .wrap { padding: 0 18px; }
-  .site-header .wrap { height: 58px; }
-  .brand { font-size: 18px; letter-spacing: 0.1em; }
-  .nav { gap: 14px; }
+  .site-header .wrap {
+    height: auto;
+    flex-direction: column;
+    padding: 10px 18px;
+    gap: 10px;
+    align-items: center;
+  }
+  .brand { font-size: 18px; letter-spacing: 0.1em; margin: 0; }
+  .nav { gap: 14px; justify-content: center; flex-wrap: wrap; width: 100%; }
   .nav a { font-size: 13px; }
   .theme-toggle { width: 40px; height: 40px; } /* bigger touch target */
   .card { min-height: auto; }                  /* no empty space in single column */
@@ -935,140 +941,4 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 /* ---- Product Detail & In-Scale Image Gallery ---- */
 .gallery-stage {
-  display: flex; 
-  flex-direction: column;
-  gap: 14px;
-}
-.gallery-main {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  background: var(--cream-2);
-  border: 1px solid var(--line);
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-}
-.gallery-main img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.gallery-scale-badge {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
-  right: 16px;
-  background: rgba(252, 250, 246, 0.95);
-  border: 1px solid var(--terracotta);
-  padding: 10px 14px;
-  display: flex; 
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  font-size: 13px;
-}
-.gallery-scale-badge strong {
-  font-family: "EB Garamond", Georgia, serif;
-  font-size: 16px; 
-  color: var(--ink);
-}
-.gallery-thumbs {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-.thumb-btn {
-  appearance: none;
-  padding: 0;
-  background: var(--cream-2);
-  border: 1px solid var(--line);
-  cursor: pointer;
-  text-align: left;
-  display: flex; 
-  flex-direction: column;
-  transition: border-color 0.2s ease, transform 0.15s ease;
-}
-.thumb-btn img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  display: block;
-  border-bottom: 1px solid var(--line);
-}
-.thumb-btn span {
-  padding: 6px 8px;
-  font-size: 11px;
-  color: var(--ink-soft); 
-  letter-spacing: 0.03em;
-  line-height: 1.25;
-  background: var(--cream);
-  width: 100%;
-}
-.thumb-btn.active, .thumb-btn:hover {
-  border-color: var(--terracotta);
-  box-shadow: inset 0 0 0 1px var(--terracotta);
-}
-.thumb-btn.active span {
-  color: var(--clay-deep);
-  font-weight: 600;
-  background: var(--pastel-peach-soft);
-}
-.scale-spec-box {
-  background: var(--cream-2);
-  border: 1px solid var(--line);
-  padding: 16px 18px;
-  margin: 22px 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-.scale-spec-item span {
-  display: block;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-soft);
-}
-.scale-spec-item strong {
-  font-family: "EB Garamond", Georgia, serif;
-  font-size: 18px;
-  color: var(--ink);
-}
-@media (max-width: 560px) {
-  .gallery-thumbs { grid-template-columns: repeat(2, 1fr); }
-  .scale-spec-box { grid-template-columns: 1fr; }
-}
-
-/* ---- Trust Badges Bar (@testid:trust-badges) ---- */
-.trust-badges-bar {
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid var(--rose-beige);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-.trust-badge-item {
-  background: var(--cream);
-  border: 1px solid var(--rose-beige);
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12.5px;
-  line-height: 1.35;
-}
-.trust-badge-icon {
-  width: 28px;
-  height: 28px;
-  background: var(--pastel-sage-soft);
-  border: 1px solid var(--pastel-sage);
-  color: var(--pastel-sage-deep);
-  display: inline-grid;
-  place-items: center;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-@media (max-width: 560px) {
-  .trust-badges-bar { grid-template-columns: 1fr; }
-}
+  display: flex; \n  flex-direction: column;\n  gap: 14px;\n}\n.gallery-main {\n  position: relative;\n  aspect-ratio: 1 / 1;\n  background: var(--cream-2);\n  border: 1px solid var(--line);\n  overflow: hidden;\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);\n}\n.gallery-main img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  display: block;\n}\n.gallery-scale-badge {\n  position: absolute;\n  bottom: 16px;\n  left: 16px;\n  right: 16px;\n  background: rgba(252, 250, 246, 0.95);\n  border: 1px solid var(--terracotta);\n  padding: 10px 14px;\n  display: flex; \n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n  font-size: 13px;\n}\n.gallery-scale-badge strong {\n  font-family: \"EB Garamond\", Georgia, serif;\n  font-size: 16px; \n  color: var(--ink);\n}\n.gallery-thumbs {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 10px;\n}\n.thumb-btn {\n  appearance: none;\n  padding: 0;\n  background: var(--cream-2);\n  border: 1px solid var(--line);\n  cursor: pointer;\n  text-align: left;\n  display: flex; \n  flex-direction: column;\n  transition: border-color 0.2s ease, transform 0.15s ease;\n}\n.thumb-btn img {\n  width: 100%;\n  aspect-ratio: 1 / 1;\n  object-fit: cover;\n  display: block;\n  border-bottom: 1px solid var(--line);\n}\n.thumb-btn span {\n  padding: 6px 8px;\n  font-size: 11px;\n  color: var(--ink-soft); \n  letter-spacing: 0.03em;\n  line-height: 1.25;\n  background: var(--cream);\n  width: 100%;\n}\n.thumb-btn.active, .thumb-btn:hover {\n  border-color: var(--terracotta);\n  box-shadow: inset 0 0 0 1px var(--terracotta);\n}\n.thumb-btn.active span {\n  color: var(--clay-deep);\n  font-weight: 600;\n  background: var(--pastel-peach-soft);\n}\n.scale-spec-box {\n  background: var(--cream-2);\n  border: 1px solid var(--line);\n  padding: 16px 18px;\n  margin: 22px 0;\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 12px;\n}\n.scale-spec-item span {\n  display: block;\n  font-size: 11px;\n  text-transform: uppercase;\n  letter-spacing: 0.1em;\n  color: var(--ink-soft);\n}\n.scale-spec-item strong {\n  font-family: \"EB Garamond\", Georgia, serif;\n  font-size: 18px;\n  color: var(--ink);\n}\n@media (max-width: 560px) {\n  .gallery-thumbs { grid-template-columns: repeat(2, 1fr); }\n  .scale-spec-box { grid-template-columns: 1fr; }\n}\n\n/* ---- Trust Badges Bar (@testid:trust-badges) ---- */\n.trust-badges-bar {\n  margin-top: 28px;\n  padding-top: 20px;\n  border-top: 1px solid var(--rose-beige);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 12px;\n}\n.trust-badge-item {\n  background: var(--cream);\n  border: 1px solid var(--rose-beige);\n  padding: 10px 12px;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  font-size: 12.5px;\n  line-height: 1.35;\n}\n.trust-badge-icon {\n  width: 28px;\n  height: 28px;\n  background: var(--pastel-sage-soft);\n  border: 1px solid var(--pastel-sage);\n  color: var(--pastel-sage-deep);\n  display: inline-grid;\n  place-items: center;\n  font-weight: 700;\n  flex-shrink: 0;\n}\n@media (max-width: 560px) {\n  .trust-badges-bar { grid-template-columns: 1fr; }\n}\n
