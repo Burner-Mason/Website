@@ -62,15 +62,21 @@ async function initPlaywright() {
     isMobile: true
   });
   page = await context.newPage();
+  global.page = page;
+  global.context = context;
+  global.browser = browser;
 }
 
 async function closePlaywright() {
   if (page) await page.close();
   if (browser) await browser.close();
+  global.page = null;
+  global.context = null;
+  global.browser = null;
 }
 
-Before({ tags: '@task:product-detail-page or @task:product-page-titles or @task:product-page-descriptions or @story:product-detail-page-update or @task:product-page-card-styling or @task:product-ingredients-dynamic' }, initPlaywright);
-After({ tags: '@task:product-detail-page or @task:product-page-titles or @task:product-page-descriptions or @story:product-detail-page-update or @task:product-page-card-styling or @task:product-ingredients-dynamic' }, closePlaywright);
+Before({ tags: '@task:product-detail-page or @task:product-page-titles or @task:product-page-descriptions or @story:product-detail-page-update or @task:product-page-card-styling or @task:product-ingredients-dynamic or @task:recently-viewed-products or @story:recently-viewed-products' }, initPlaywright);
+After({ tags: '@task:product-detail-page or @task:product-page-titles or @task:product-page-descriptions or @story:product-detail-page-update or @task:product-page-card-styling or @task:product-ingredients-dynamic or @task:recently-viewed-products or @story:recently-viewed-products' }, closePlaywright);
 
 Given('I navigate to a product detail page for a specific item', async function () {
   await page.goto(`http://127.0.0.1:${PORT}/product.html?sku=balm-summer`, { waitUntil: 'domcontentloaded' });

@@ -253,4 +253,104 @@
       });
     });
   });
+
+  // --- Recently Viewed Products Implementation ---
+  (function initRecentlyViewed() {
+    const container = document.getElementById("recently-viewed-section");
+    const itemsContainer = document.getElementById("recently-viewed-items");
+    if (!container || !itemsContainer) return;
+
+    const storageKey = "bm_recently_viewed_v1";
+
+    // Helper to create a recently viewed product card
+    function createRecentlyViewedCard(p) {
+      const el = document.createElement("div");
+      el.className = "product-card border-rose-beige";
+      el.setAttribute("data-testid", "recently-viewed-item");
+
+      const link = document.createElement("a");
+      link.href = `product.html?sku=${p.sku}`;
+      link.className = "card-link";
+
+      const media = document.createElement("div");
+      media.className = "card-media";
+      if (p.image) {
+        media.appendChild(window.bmProductImage(p, "card", false));
+      } else if (p.comingSoon) {
+        media.classList.add("is-soon");
+        media.appendChild(window.bmComingSoon(p, false));
+      } else {
+        media.classList.add("is-mark");
+        const mark = document.createElement("span");
+        mark.className = "mark";
+        const initials = (name) => name.replace(/^Hand .*—\s*/, "").trim()[0] || name[0];
+        mark.textContent = initials(p.name);
+        media.appendChild(mark);
+      }
+
+      link.innerHTML = `<h3>${p.name}</h3><p class="blurb">${p.blurb || ""}</p>`;
+      link.prepend(media);
+
+      const row = document.createElement("div");
+      row.className = "row";
+      const formattedPrice = typeof window.bmMoney === "function" ? window.bmMoney(p.price) : `$${(p.price / 100).toFixed(2)}`;
+      row.innerHTML = `<span class="price">${formattedPrice}</span>
+        <button class="btn" data-testid="add-to-cart" data-add="${p.sku}">Add to Cart</button>`;
+
+      el.append(link, row);
+      return el;
+    }
+
+    // 1. Read history first
+    let history = [];
+    try {
+      const stored = localStorage.getItem(storageKey);
+      if (stored) {
+        history = JSON.parse(stored);
+      }
+    } catch (e) {
+      console.error("Failed to parse recently viewed history", e);
+    }
+    if (!Array.isArray(history)) {
+      history = [];
+    }
+
+    // Filter out the current product's SKU (if any) so the current product is never displayed in its own list
+    const displayList = history.filter(itemSku => itemSku !== sku);
+
+    // Take up to 4 items
+    const itemsToDisplay = displayList.slice(0, 4);
+
+    if (itemsToDisplay.length === 0) {
+      // Hide the recently viewed section if empty
+      container.style.display = "none";
+    } else {
+      // Show the recently viewed section
+      container.style.display = "block";
+      // Clear container and render each item
+      itemsContainer.innerHTML = "";
+      itemsToDisplay.forEach(itemSku => {
+        const p = window.BM_CATALOG ? window.BM_CATALOG.find(prod => prod.sku === itemSku) : null;
+        if (p) {
+          itemsContainer.appendChild(createRecentlyViewedCard(p));
+        }
+      });
+    }
+
+    // 2. Update localStorage history with the current product SKU
+    if (product && product.sku) {
+      // Remove current SKU if already in list to deduplicate
+      history = history.filter(itemSku => itemSku !== product.sku);
+      // Prepend current SKU
+      history.unshift(product.sku);
+      // Slice history to keep at most 5 items (as per ERD)
+      history = history.slice(0, 5);
+      // Write back to localStorage
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(history));
+      } catch (e) {
+        console.error("Failed to save recently viewed history", e);
+      }
+    }
+  })();
 })();
