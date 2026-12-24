@@ -367,7 +367,7 @@ a:hover { color: var(--clay-deep); }
 .patron-note { font-style: italic; color: var(--ink-soft); font-size: 15px; }
 .notfound { text-align: center; padding: 80px 0; }
 
-/* Highlighted ingredients box */
+/* Dynamic highlighted ingredients box container */
 .ingredient-box {
   background-color: #fff9e6;
   border: 2px dashed #ffbe0b;
