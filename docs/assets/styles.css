@@ -291,7 +291,7 @@ a:hover { color: var(--clay-deep); }
   display: block; margin-bottom: 18px;
   aspect-ratio: 1 / 1; border-radius: calc(var(--radius) - 6px);
   overflow: hidden; background: var(--cream-2); border: 1px solid var(--line);
-  width: 100%;
+  width: 100%; position: relative;
 }
 .card-media picture, .card-media img {
   display: block; width: 100%; height: 100%; object-fit: cover;
@@ -299,6 +299,34 @@ a:hover { color: var(--clay-deep); }
 .card-media img { transition: transform 0.4s ease; }
 .card:hover .card-media img { transform: scale(1.04); }
 .card-media.is-mark { display: grid; place-items: center; }
+
+/* Save/unsave heart toggle button */
+.card-save-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--color-primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s, background-color 0.2s;
+  z-index: 10;
+  padding: 0;
+}
+.card-save-btn:hover {
+  transform: scale(1.1);
+}
+.card-save-btn.saved {
+  background: #ffffff;
+  color: var(--color-primary);
+}
 /* "Coming soon" placeholder (cards + product hero). */
 .card-media.is-soon, .product-visual.is-soon {
   display: grid; place-items: center;
@@ -342,6 +370,7 @@ a:hover { color: var(--clay-deep); }
 .back:hover { color: var(--ink); }
 .product-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
 .product-visual {
+  position: relative;
   aspect-ratio: 1 / 1; display: grid; place-items: center;
   background: var(--cream-2); border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden;

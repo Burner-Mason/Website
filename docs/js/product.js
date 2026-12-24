@@ -194,6 +194,38 @@
     }
   }
 
+  // Append round heart save button to the product visual block
+  if (visual && product) {
+    const pdpSaveBtn = document.createElement("button");
+    pdpSaveBtn.className = "card-save-btn";
+    pdpSaveBtn.setAttribute("data-testid", "save-product-btn");
+    pdpSaveBtn.setAttribute("data-sku", product.sku);
+    pdpSaveBtn.setAttribute("aria-label", "Save product");
+    
+    // Style adjustments for PDP visual layout
+    pdpSaveBtn.style.top = "16px";
+    pdpSaveBtn.style.right = "16px";
+    pdpSaveBtn.style.width = "44px";
+    pdpSaveBtn.style.height = "44px";
+    pdpSaveBtn.style.fontSize = "20px";
+    
+    const isSaved = window.BMSaved && window.BMSaved.has(product.sku);
+    pdpSaveBtn.textContent = isSaved ? "♥" : "♡";
+    if (isSaved) {
+      pdpSaveBtn.classList.add("saved");
+    }
+    
+    pdpSaveBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (window.BMSaved) {
+        window.BMSaved.toggle(product.sku);
+      }
+    });
+    
+    visual.appendChild(pdpSaveBtn);
+  }
+
   // Show specs for Summer Balm, hide otherwise
   if (specBox) {
     if (product.sku === "balm-summer") {
