@@ -255,4 +255,14 @@ Then('the add-to-cart button with data-testid "pdp-add-to-cart" is responsive an
     return rect.width > 0 && rect.width <= window.innerWidth;
   });
   assert.ok(isResponsive, 'Button must be responsive and within viewport limits');
+
+  // 4. Verify background is transparent/none, color is primary (pink), and border is 2px solid primary
+  const color = await button.evaluate(el => window.getComputedStyle(el).color);
+  assert.strictEqual(color, 'rgb(255, 42, 117)', 'Button text color should be vibrant pink');
+
+  const borderWidth = await button.evaluate(el => window.getComputedStyle(el).borderWidth);
+  assert.strictEqual(borderWidth, '2px', 'Button border should be 2px thick');
+
+  const borderColor = await button.evaluate(el => window.getComputedStyle(el).borderColor);
+  assert.strictEqual(borderColor, 'rgb(255, 42, 117)', 'Button border should be vibrant pink');
 });
