@@ -18,9 +18,34 @@
     }
   }
 
+  function syncSavedHearts() {
+    if (!window.BMSaved) return;
+    const btns = document.querySelectorAll('[data-testid="save-product-btn"]');
+    btns.forEach((btn) => {
+      const sku = btn.getAttribute("data-sku");
+      if (sku) {
+        const saved = BMSaved.has(sku);
+        if (btn.classList.contains("card-save-btn")) {
+          btn.textContent = saved ? "♥" : "♡";
+        } else {
+          btn.textContent = saved ? "Saved to Favorites ♥" : "Save to Favorites ♡";
+        }
+        if (saved) {
+          btn.classList.add("saved");
+        } else {
+          btn.classList.remove("saved");
+        }
+      }
+    });
+  }
+
   // Register saved items count updates
-  document.addEventListener("bm:saved-changed", syncSavedCount);
+  document.addEventListener("bm:saved-changed", () => {
+    syncSavedCount();
+    syncSavedHearts();
+  });
   syncSavedCount();
+  syncSavedHearts();
 
   // ---- Add-to-cart (global delegation) ----
   // Product cards are wrapped in links, so prevent navigation when the Add

@@ -77,6 +77,28 @@
     if (product.comingSoon) addBtn.style.display = "none";
   }
 
+  const buyDiv = document.querySelector(".buy");
+  if (buyDiv && product) {
+    const pdpSaveBtn = document.createElement("button");
+    pdpSaveBtn.className = "btn block ghost";
+    pdpSaveBtn.setAttribute("data-testid", "save-product-btn");
+    pdpSaveBtn.setAttribute("data-sku", product.sku);
+    
+    const isSaved = window.BMSaved && window.BMSaved.has(product.sku);
+    pdpSaveBtn.textContent = isSaved ? "Saved to Favorites ♥" : "Save to Favorites ♡";
+    if (isSaved) {
+      pdpSaveBtn.classList.add("saved");
+    }
+    
+    pdpSaveBtn.addEventListener("click", () => {
+      if (window.BMSaved) {
+        window.BMSaved.toggle(product.sku);
+      }
+    });
+    
+    buyDiv.appendChild(pdpSaveBtn);
+  }
+
   if (product.sku === "balm-summer" && visual) {
     visual.classList.add("has-gallery");
     const targetElement = pdpLifestyleGallery || visual;

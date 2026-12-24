@@ -35,6 +35,24 @@
       mark.textContent = initials(p.name);
       media.appendChild(mark);
     }
+
+    const saveBtn = document.createElement("button");
+    saveBtn.className = "card-save-btn";
+    saveBtn.setAttribute("data-testid", "save-product-btn");
+    saveBtn.setAttribute("data-sku", p.sku);
+    const isSaved = window.BMSaved && window.BMSaved.has(p.sku);
+    saveBtn.textContent = isSaved ? "♥" : "♡";
+    if (isSaved) {
+      saveBtn.classList.add("saved");
+    }
+    saveBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (window.BMSaved) {
+        window.BMSaved.toggle(p.sku);
+      }
+    });
+    media.appendChild(saveBtn);
     // Card data is from our own catalog (trusted), so templating is safe here.
     link.innerHTML = `<h3>${p.name}</h3><p class="blurb">${p.blurb}</p>`;
     link.prepend(media);
