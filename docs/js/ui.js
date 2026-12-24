@@ -103,13 +103,30 @@
     if (backdrop) backdrop.addEventListener("click", close);
     document.addEventListener("keydown", (e) => e.key === "Escape" && close());
 
+    let progressContainer = drawer.querySelector('[data-testid="shipping-progress-container"]');
+    if (!progressContainer) {
+      progressContainer = document.createElement("div");
+      progressContainer.setAttribute("data-testid", "shipping-progress-container");
+      progressContainer.className = "shipping-progress";
+      progressContainer.style.padding = "16px 24px";
+      progressContainer.style.background = "var(--cream-2)";
+      progressContainer.style.borderBottom = "1px solid var(--line)";
+      progressContainer.style.fontSize = "14px";
+      progressContainer.innerHTML = `<span data-testid="shipping-progress-text"></span>`;
+      drawer.insertBefore(progressContainer, itemsEl);
+    }
+
     function renderCart() {
       const lines = BMCart.lines();
       syncCount();
 
+      const progressContainer = drawer.querySelector('[data-testid="shipping-progress-container"]');
       if (!lines.length) {
         itemsEl.innerHTML = `<p class="empty">Your cart is empty.</p>`;
         footerEl.innerHTML = "";
+        if (progressContainer) {
+          progressContainer.style.display = "none";
+        }
         return;
       }
 
@@ -143,6 +160,18 @@
       const threshold = window.BM_CONFIG.FREE_SHIPPING_THRESHOLD;
       const met = subtotal >= threshold;
       const remaining = threshold - subtotal;
+
+      if (progressContainer) {
+        progressContainer.style.display = "";
+        const progressText = progressContainer.querySelector('[data-testid="shipping-progress-text"]');
+        if (progressText) {
+          if (met) {
+            progressText.textContent = "You've got free shipping";
+          } else {
+            progressText.textContent = `You're ${bmMoney(remaining)} away from free shipping`;
+          }
+        }
+      }
 
       footerEl.innerHTML = `
         <div class="subtotal">
