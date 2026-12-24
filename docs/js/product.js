@@ -11,11 +11,14 @@
   const specBox = document.getElementById("p-spec-box");
 
   if (!product) {
+    document.title = "Product — Burner Mason";
     if (detail) detail.hidden = true;
     if (notfound) notfound.removeAttribute("hidden");
     if (reviewsSec) reviewsSec.style.display = "none";
     return;
   }
+
+  document.title = product.name + " — Burner Mason";
 
   // Render text content
   const group = document.getElementById("p-group");
