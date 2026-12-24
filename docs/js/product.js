@@ -40,6 +40,31 @@
   if (desc) desc.textContent = product.desc;
   if (pDetail) pDetail.textContent = product.detail || "";
 
+  // Dynamic ingredients mapping and box population
+  const ingredientsBox = document.getElementById("p-ingredients-box");
+  const ingredientsText = document.getElementById("p-ingredients-text");
+
+  const ingredientsMap = {
+    "balm-summer": "Made with organic coconut oil, candelilla wax, and shea butter.",
+    "balm-original": "Crafted from beeswax, jojoba oil, and Vitamin E.",
+    "balm-winter": "We loaded this up with extra almond oil and hydrating mango butter so it stays silky and spreadable in freezing weather.",
+    "lip-oil": "Made with rosehip, jojoba, and Vitamin E to naturally plump and lock in moisture.",
+    "sanitizer": "Most sanitizers dry you out, but this one uses pure aloe vera juice and light vegetable glycerin to replenish moisture.",
+    "salve-day": "Formulated with grapeseed oil and chamomile extract to soothe dry skin fast.",
+    "salve-night": "A deeply moisturizing blend of thick shea butter, avocado oil, and lavender.",
+    "daily-glow-kit": "A curated set featuring our essential Balm, glossy Lip Oil, and fast-absorbing Hand Salve — Day."
+  };
+
+  if (ingredientsBox && ingredientsText) {
+    const text = ingredientsMap[product.sku];
+    if (text) {
+      ingredientsText.textContent = text;
+      ingredientsBox.style.display = "block";
+    } else {
+      ingredientsBox.style.display = "none";
+    }
+  }
+
   if (buyBtn) {
     buyBtn.setAttribute("data-buy", product.sku);
     if (product.comingSoon) {

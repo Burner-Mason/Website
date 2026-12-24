@@ -69,8 +69,8 @@ async function closePlaywright() {
   if (browser) await browser.close();
 }
 
-Before({ tags: '@task:product-detail-page or @task:product-page-titles or @task:product-page-descriptions or @story:product-detail-page-update or @task:product-page-card-styling' }, initPlaywright);
-After({ tags: '@task:product-detail-page or @task:product-page-titles or @task:product-page-descriptions or @story:product-detail-page-update or @task:product-page-card-styling' }, closePlaywright);
+Before({ tags: '@task:product-detail-page or @task:product-page-titles or @task:product-page-descriptions or @story:product-detail-page-update or @task:product-page-card-styling or @task:product-ingredients-dynamic' }, initPlaywright);
+After({ tags: '@task:product-detail-page or @task:product-page-titles or @task:product-page-descriptions or @story:product-detail-page-update or @task:product-page-card-styling or @task:product-ingredients-dynamic' }, closePlaywright);
 
 Given('I navigate to a product detail page for a specific item', async function () {
   await page.goto(`http://127.0.0.1:${PORT}/product.html?sku=balm-summer`, { waitUntil: 'domcontentloaded' });
@@ -265,4 +265,50 @@ Then('the add-to-cart button with data-testid "pdp-add-to-cart" is responsive an
 
   const borderColor = await button.evaluate(el => window.getComputedStyle(el).borderColor);
   assert.strictEqual(borderColor, 'rgb(255, 42, 117)', 'Button border should be vibrant pink');
+});
+
+When('the product detail page loads', async function () {
+  await page.waitForSelector('#product-detail');
+  await page.waitForSelector('#p-name');
+});
+
+Then('the ingredients box with data-testid "product-ingredients" is visible and highlighted', async function () {
+  const box = page.locator('[data-testid="product-ingredients"]');
+  await box.waitFor();
+
+  const isVisible = await box.isVisible();
+  assert.ok(isVisible, 'Ingredients box should be visible');
+
+  // Verify styling
+  const bg = await box.evaluate(el => window.getComputedStyle(el).backgroundColor);
+  assert.strictEqual(bg, 'rgb(255, 249, 230)', 'Background color must be soft yellow (#fff9e6)');
+
+  const borderStyle = await box.evaluate(el => window.getComputedStyle(el).borderStyle);
+  assert.strictEqual(borderStyle, 'dashed', 'Border style must be dashed');
+
+  const borderColor = await box.evaluate(el => window.getComputedStyle(el).borderColor);
+  assert.strictEqual(borderColor, 'rgb(255, 190, 11)', 'Border color must be sunny yellow (#ffbe0b)');
+
+  const borderWidth = await box.evaluate(el => window.getComputedStyle(el).borderWidth);
+  assert.strictEqual(borderWidth, '2px', 'Border width must be 2px');
+
+  const borderRadius = await box.evaluate(el => window.getComputedStyle(el).borderRadius);
+  assert.strictEqual(borderRadius, '16px', 'Border radius must be 16px');
+
+  const padding = await box.evaluate(el => window.getComputedStyle(el).padding);
+  assert.strictEqual(padding, '24px', 'Padding must be 24px');
+});
+
+Then('the ingredients box with data-testid "product-ingredients" contains the text {string}', async function (expectedText) {
+  const box = page.locator('[data-testid="product-ingredients"]');
+  await box.waitFor();
+  const text = await box.innerText();
+  assert.ok(text.includes(expectedText), `Ingredients box must contain text: "${expectedText}". Found: "${text}"`);
+});
+
+Then('the ingredients box contains the text {string}', async function (expectedText) {
+  const box = page.locator('[data-testid="product-ingredients"]');
+  await box.waitFor();
+  const text = await box.innerText();
+  assert.ok(text.includes(expectedText), `Ingredients box must contain text: "${expectedText}". Found: "${text}"`);
 });
