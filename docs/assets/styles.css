@@ -370,6 +370,7 @@ a:hover { color: var(--clay-deep); }
 .back:hover { color: var(--ink); }
 .product-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
 .product-visual {
+  position: relative;
   aspect-ratio: 1 / 1; display: grid; place-items: center;
   background: var(--cream-2); border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden;
