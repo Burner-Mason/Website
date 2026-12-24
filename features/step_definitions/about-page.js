@@ -126,6 +126,14 @@ Then('the origin story container with data-testid {string} is a clear white card
     const h2Color = await h2s.nth(i).evaluate((el) => window.getComputedStyle(el).color);
     assert.ok(h2Color.includes('rgb(255, 42, 117)'), `Heading color must be pink (#ff2a75), got: ${h2Color}`);
   }
+
+  const lead = narrative.locator('.story-lead');
+  const leadColor = await lead.evaluate((el) => window.getComputedStyle(el).color);
+  assert.ok(leadColor.includes('rgb(255, 42, 117)'), `Lead paragraph color must be pink (#ff2a75), got: ${leadColor}`);
+
+  const pullquote = narrative.locator('.pullquote');
+  const pullquoteColor = await pullquote.evaluate((el) => window.getComputedStyle(el).color);
+  assert.ok(pullquoteColor.includes('rgb(255, 42, 117)'), `Pullquote text color must be pink (#ff2a75), got: ${pullquoteColor}`);
 });
 
 Then('the page is fully responsive without horizontal overflow on a {int}px wide mobile screen', async function (width) {

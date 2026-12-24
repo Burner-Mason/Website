@@ -552,7 +552,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .story-lead {
   font-family: "EB Garamond", Georgia, serif;
   font-size: clamp(23px, 3.4vw, 30px); line-height: 1.42;
-  margin: 0 0 16px; color: var(--ink);
+  margin: 0 0 16px; color: var(--color-primary);
 }
 .story-body > p { margin: 0 0 20px; font-size: 18px; }
 .story-body strong { font-weight: 600; color: var(--ink); }
@@ -565,7 +565,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   margin: 56px 0; padding: 4px 0 4px 28px;
   border-left: 2px solid var(--clay);
   font-family: "EB Garamond", Georgia, serif; font-style: italic;
-  font-size: clamp(26px, 4.4vw, 40px); line-height: 1.22; color: var(--ink);
+  font-size: clamp(26px, 4.4vw, 40px); line-height: 1.22; color: var(--color-primary);
 }
 
 .manifesto { list-style: none; padding: 0; margin: 32px 0 8px; border-top: 1px solid var(--line); }
