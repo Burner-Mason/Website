@@ -69,8 +69,8 @@ async function closePlaywright() {
   if (browser) await browser.close();
 }
 
-Before({ tags: '@task:product-detail-page or @story:product-detail-page-update' }, initPlaywright);
-After({ tags: '@task:product-detail-page or @story:product-detail-page-update' }, closePlaywright);
+Before({ tags: '@task:product-detail-page or @task:product-page-titles or @story:product-detail-page-update' }, initPlaywright);
+After({ tags: '@task:product-detail-page or @task:product-page-titles or @story:product-detail-page-update' }, closePlaywright);
 
 Given('I navigate to a product detail page for a specific item', async function () {
   await page.goto(`http://127.0.0.1:${PORT}/product.html?sku=balm-summer`, { waitUntil: 'domcontentloaded' });
@@ -131,4 +131,40 @@ Then('I can interact with the product detail page add to cart button.', async fu
   
   const nextCount = await page.textContent('#cart-count');
   assert.strictEqual(nextCount.trim(), '1', 'Cart count should update to 1 after clicking add to cart');
+});
+
+Given('I navigate to the product detail page for {string}', async function (productName) {
+  let sku;
+  if (productName === "Winter Balm") {
+    sku = "balm-winter";
+  } else if (productName === "Summer Balm") {
+    sku = "balm-summer";
+  } else if (productName === "Balm") {
+    sku = "balm-original";
+  } else {
+    sku = productName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  }
+  await page.goto(`http://127.0.0.1:${PORT}/product.html?sku=${sku}`, { waitUntil: 'domcontentloaded' });
+});
+
+When('the product loads successfully from the catalog', async function () {
+  await page.waitForSelector('#product-detail');
+});
+
+Then('the browser title is {string}', async function (expectedTitle) {
+  const title = await page.title();
+  assert.strictEqual(title, expectedTitle);
+});
+
+Given('I navigate to the product detail page with an invalid product ID', async function () {
+  await page.goto(`http://127.0.0.1:${PORT}/product.html?sku=invalid-sku-123`, { waitUntil: 'domcontentloaded' });
+});
+
+When('the catalog cannot find the product', async function () {
+  await page.waitForSelector('#product-notfound');
+});
+
+Then('the browser title remains {string}', async function (expectedTitle) {
+  const title = await page.title();
+  assert.strictEqual(title, expectedTitle);
 });
