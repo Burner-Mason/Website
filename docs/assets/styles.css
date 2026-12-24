@@ -332,6 +332,12 @@ a:hover { color: var(--clay-deep); }
 
 /* ---- Product detail page ---- */
 .product { padding: 40px 0 72px; }
+.product-detail-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: 50px;
+  box-shadow: var(--shadow-pop);
+}
 .back { display: inline-block; margin-bottom: 28px; font-size: 14px; color: var(--ink-soft); letter-spacing: 0.04em; }
 .back:hover { color: var(--ink); }
 .product-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
@@ -363,6 +369,9 @@ a:hover { color: var(--clay-deep); }
 
 @media (max-width: 760px) {
   .product-grid { grid-template-columns: 1fr; gap: 28px; }
+  .product-detail-card {
+    padding: 24px;
+  }
 }
 
 /* Playful, Pill-shaped Button with Pop styling */
