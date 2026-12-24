@@ -506,10 +506,12 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 /* ---- About page (editorial) ---- */
 .about-hero {
   padding: 104px 0 60px;
-  border-bottom: 3px solid var(--color-primary);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  background: linear-gradient(135deg, #ff2a75 0%, #ff7000 50%, #ffbe0b 100%);
   color: #1a1a1a;
   text-align: center;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+  box-shadow: 0 10px 30px rgba(255, 42, 117, 0.2);
 }
 .about-hero .eyebrow {
   text-transform: uppercase; letter-spacing: 0.24em;
@@ -530,7 +532,23 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 }
 
 .story { padding: 64px 0 8px; }
-.story-body { max-width: 680px; }
+.story-body {
+  max-width: 800px;
+  margin: 0 auto 60px auto;
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: 50px;
+  box-shadow: var(--shadow-pop);
+}
+@media (max-width: 768px) {
+  .story-body {
+    padding: 24px;
+    margin: 0 auto 40px auto;
+  }
+}
+.story-body h1, .story-body h2, .story-body h3, .story-body h4 {
+  color: var(--color-primary);
+}
 .story-lead {
   font-family: "EB Garamond", Georgia, serif;
   font-size: clamp(23px, 3.4vw, 30px); line-height: 1.42;
@@ -540,6 +558,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .story-body strong { font-weight: 600; color: var(--ink); }
 .story h2 {
   font-size: clamp(25px, 3.2vw, 32px); margin: 52px 0 14px;
+  color: var(--color-primary);
 }
 
 .pullquote {
