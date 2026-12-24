@@ -1,4 +1,4 @@
-const { Given, When, Then, Before, After } = require('@cucumber/cucumber');
+const { Given, When, Then, Before, After, BeforeAll, AfterAll } = require('@cucumber/cucumber');
 const assert = require('assert');
 const path = require('path');
 const http = require('http');
@@ -10,9 +10,7 @@ let browser;
 let page;
 const PORT = 4200;
 
-// Start server and launch browser for this feature specifically
-Before({ tags: '@task:product-save-toggle' }, async function () {
-  // Start HTTP server on PORT 4200
+BeforeAll(async function () {
   await new Promise((resolve) => {
     server = http.createServer((req, res) => {
       const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
@@ -44,13 +42,27 @@ Before({ tags: '@task:product-save-toggle' }, async function () {
       resolve();
     });
   });
-
-  browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext();
-  page = await context.newPage();
 });
 
-After({ tags: '@task:product-save-toggle' }, async function () {
+AfterAll(async function () {
+  await new Promise((resolve) => {
+    if (server) {
+      server.close(() => resolve());
+    } else {
+      resolve();
+    }
+  });
+});
+
+async function initPlaywright() {
+  if (!browser) {
+    browser = await chromium.launch({ headless: true });
+    const context = await browser.newContext();
+    page = await context.newPage();
+  }
+}
+
+async function closePlaywright() {
   if (page) {
     await page.close();
     page = null;
@@ -59,16 +71,18 @@ After({ tags: '@task:product-save-toggle' }, async function () {
     await browser.close();
     browser = null;
   }
-  if (server) {
-    await new Promise((resolve) => {
-      server.close(() => resolve());
-    });
-    server = null;
-  }
-});
+}
+
+Before({ tags: '@task:product-save-toggle or @story:save-products or @scenario:save-from-shop or @scenario:save-from-product or @scenario:save-persists-reload or @scenario:unsave-product' }, initPlaywright);
+After(closePlaywright);
+
+async function ensurePage() {
+  await initPlaywright();
+}
 
 // Given I am on the shop page with product cards
 Given('I am on the shop page with product cards', async function () {
+  await ensurePage();
   await page.goto(`http://127.0.0.1:${PORT}/index.html`);
   const card = page.locator('[data-testid="product-card"]').first();
   await card.waitFor({ state: 'visible' });
@@ -108,6 +122,7 @@ Then('the product is saved to my favorites', async function () {
 
 // Given I am on a product detail page
 Given('I am on a product detail page', async function () {
+  await ensurePage();
   // Let's visit the product detail page for a specific item (e.g. balm-summer)
   await page.goto(`http://127.0.0.1:${PORT}/product.html?sku=balm-summer`);
   const buyBtn = page.locator('#p-buy');
@@ -124,6 +139,7 @@ When('I tap the save button on the product page', async function () {
 
 // Given I have saved a product
 Given('I have saved a product', async function () {
+  await ensurePage();
   // Setup: open the shop page, save the first product
   await page.goto(`http://127.0.0.1:${PORT}/index.html`);
   const saveBtn = page.locator('[data-testid="save-product-btn"]').first();
@@ -163,6 +179,7 @@ Then('the product remains saved', async function () {
 
 // Given I have a product currently saved
 Given('I have a product currently saved', async function () {
+  await ensurePage();
   await page.goto(`http://127.0.0.1:${PORT}/index.html`);
   const saveBtn = page.locator('[data-testid="save-product-btn"]').first();
   await saveBtn.waitFor({ state: 'visible' });
