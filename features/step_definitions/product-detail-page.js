@@ -69,8 +69,8 @@ async function closePlaywright() {
   if (browser) await browser.close();
 }
 
-Before({ tags: '@task:product-detail-page or @task:product-page-titles or @story:product-detail-page-update' }, initPlaywright);
-After({ tags: '@task:product-detail-page or @task:product-page-titles or @story:product-detail-page-update' }, closePlaywright);
+Before({ tags: '@task:product-detail-page or @task:product-page-titles or @task:product-page-descriptions or @story:product-detail-page-update' }, initPlaywright);
+After({ tags: '@task:product-detail-page or @task:product-page-titles or @task:product-page-descriptions or @story:product-detail-page-update' }, closePlaywright);
 
 Given('I navigate to a product detail page for a specific item', async function () {
   await page.goto(`http://127.0.0.1:${PORT}/product.html?sku=balm-summer`, { waitUntil: 'domcontentloaded' });
@@ -167,4 +167,15 @@ When('the catalog cannot find the product', async function () {
 Then('the browser title remains {string}', async function (expectedTitle) {
   const title = await page.title();
   assert.strictEqual(title, expectedTitle);
+});
+
+Then('the page\'s meta description is set to that product\'s description from the catalog', async function () {
+  const expectedDesc = "A softer, ultra-moisturizing blend of sweet almond oil and shea butter that glides on easily, even when the cold starts biting.";
+  const metaDescription = await page.locator('meta[name="description"]').getAttribute('content');
+  assert.strictEqual(metaDescription, expectedDesc);
+});
+
+Then('the page\'s meta description remains {string}', async function (expectedDesc) {
+  const metaDescription = await page.locator('meta[name="description"]').getAttribute('content');
+  assert.strictEqual(metaDescription, expectedDesc);
 });

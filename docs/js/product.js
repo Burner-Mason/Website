@@ -20,6 +20,11 @@
 
   document.title = product.name + " — Burner Mason";
 
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc && product.desc) {
+    metaDesc.setAttribute("content", product.desc);
+  }
+
   // Render text content
   const group = document.getElementById("p-group");
   const name = document.getElementById("p-name");
