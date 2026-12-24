@@ -7,11 +7,7 @@ let browser;
 let page;
 const savedItems = ["balm-summer", "lip-oil"];
 
-Before({ tags: '@task:saved-page-display' }, async function () {
-  browser = await chromium.launch({ headless: true });
-});
-
-After({ tags: '@task:saved-page-display' }, async function () {
+After(async function () {
   if (browser) {
     await browser.close();
     browser = null;
@@ -20,6 +16,9 @@ After({ tags: '@task:saved-page-display' }, async function () {
 });
 
 Given('I have saved products and navigate to the Saved page', async function () {
+  if (!browser) {
+    browser = await chromium.launch({ headless: true });
+  }
   const context = await browser.newContext();
   await context.addInitScript((items) => {
     window.localStorage.setItem('bm_saved_v1', JSON.stringify(items));
@@ -45,6 +44,9 @@ Then('my saved products are listed within the saved container', async function (
 });
 
 Given('I have a saved product in my saved list on the Saved page', async function () {
+  if (!browser) {
+    browser = await chromium.launch({ headless: true });
+  }
   const context = await browser.newContext();
   await context.addInitScript((items) => {
     window.localStorage.setItem('bm_saved_v1', JSON.stringify(items));
@@ -102,6 +104,9 @@ Then('the product remains in my saved list', async function () {
 });
 
 Given('I have no saved products and navigate to the Saved page', async function () {
+  if (!browser) {
+    browser = await chromium.launch({ headless: true });
+  }
   const context = await browser.newContext();
   await context.addInitScript(() => {
     window.localStorage.setItem('bm_saved_v1', JSON.stringify([]));
