@@ -38,6 +38,10 @@
       $("address-form").hidden = true;
       $("summary-lines").innerHTML = "";
       $("summary-totals").innerHTML = "";
+      const progressContainer = $("checkout-shipping-progress");
+      if (progressContainer) {
+        progressContainer.style.display = "none";
+      }
       return false;
     }
     $("summary-lines").innerHTML = lines
@@ -73,6 +77,19 @@
     );
     rows.push(`<div class="row grand"><span>Total</span><span>${bmMoney(subtotal + (ship || 0))}</span></div>`);
     $("summary-totals").innerHTML = rows.join("");
+
+    const container = $("checkout-shipping-progress");
+    const textEl = $("checkout-shipping-text");
+    if (container && textEl) {
+      const threshold = window.BM_CONFIG.FREE_SHIPPING_THRESHOLD || 3500;
+      if (subtotal >= threshold) {
+        textEl.textContent = "You've got free shipping";
+      } else {
+        const remaining = threshold - subtotal;
+        textEl.textContent = `You're ${bmMoney(remaining)} away from free shipping`;
+      }
+      container.style.display = "";
+    }
   }
 
   function msgInto(boxId, text, isError) {
