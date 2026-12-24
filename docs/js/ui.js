@@ -5,11 +5,22 @@
 (function () {
   const drawer = document.getElementById("drawer");
   const countEl = document.getElementById("cart-count");
+  const savedCountEl = document.getElementById("saved-count");
 
   // Keep the header count in sync even on pages without a drawer.
   function syncCount() {
     if (countEl) countEl.textContent = BMCart.count();
   }
+
+  function syncSavedCount() {
+    if (savedCountEl && window.BMSaved) {
+      savedCountEl.textContent = BMSaved.count();
+    }
+  }
+
+  // Register saved items count updates
+  document.addEventListener("bm:saved-changed", syncSavedCount);
+  syncSavedCount();
 
   // ---- Add-to-cart (global delegation) ----
   // Product cards are wrapped in links, so prevent navigation when the Add
