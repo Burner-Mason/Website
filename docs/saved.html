@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Saved — Burner Mason</title>
+  <meta name="description" content="Your saved products on Burner Mason." />
+  <script>
+    // Apply the saved theme before first paint to avoid a flash of the wrong mode.
+    (function () {
+      try {
+        var t = localStorage.getItem("bm_theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-cream editorial-body font-modern-sans">
+  <div class="strip">Free shipping on orders over $35</div>
+
+  <header class="site-header" data-testid="navigation">
+    <div class="wrap editorial-container">
+      <a class="brand" href="index.html">Burner&nbsp;Mason</a>
+      <nav class="nav">
+        <a href="index.html#glow-sets">Glow Sets</a>
+        <a href="index.html#lips">Lips</a>
+        <a href="index.html#hands">Hands</a>
+        <a href="about.html">About</a>
+        <a href="saved.html" class="saved-link" data-testid="header-saved-link">Saved <span class="cart-count" id="saved-count">0</span></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" data-testid="theme-toggle"></button>
+        <button class="cart-btn" id="open-cart" type="button" aria-label="Open shopping cart">Cart <span class="cart-count" id="cart-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="editorial-section bg-pastel-cream">
+      <div class="wrap editorial-container">
+        <div class="section-head">
+          <h2 class="editorial-h2 font-editorial-serif">Saved Products</h2>
+          <p class="editorial-lead">Your favorite pieces from our hand-poured collections.</p>
+        </div>
+
+        <div class="grid" id="saved-container" data-testid="saved-container"></div>
+
+        <div id="empty-saved" data-testid="empty-saved" style="display: none; text-align: center; padding: 60px 20px;">
+          <span style="font-size: 48px; color: var(--clay);">♡</span>
+          <h2 class="font-editorial-serif" style="margin-top: 16px;">Your saved list is empty</h2>
+          <p style="color: var(--ink-soft); margin-bottom: 24px;">Explore our small-batch formulas and save your favorites.</p>
+          <a href="index.html" class="btn" data-testid="empty-shop-link">Go to Shop</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap editorial-container">
+      <span>© Burner Mason Inc.</span>
+      <span class="footer-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+      <span>Made with 🌲🌲🌲 in Cascadia</span>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Shopping cart">
+    <header>
+      <h2>Your cart</h2>
+      <button class="x" id="close-cart" aria-label="Close cart">&times;</button>
+    </header>
+    <div class="items" id="cart-items"></div>
+    <footer id="cart-footer"></footer>
+  </aside>
+
+  <script src="js/config.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/saved.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/theme.js"></script>
+  
+  <script>
+    (function () {
+      const container = document.getElementById("saved-container");
+      const emptyState = document.getElementById("empty-saved");
+
+      function renderSaved() {
+        if (!window.BMSaved) return;
+        const items = BMSaved.items();
+        container.innerHTML = "";
+
+        if (items.length === 0) {
+          container.style.display = "none";
+          emptyState.style.display = "block";
+        } else {
+          container.style.display = "grid";
+          emptyState.style.display = "none";
+
+          items.forEach((p) => {
+            container.appendChild(savedProductCard(p));
+          });
+        }
+      }
+
+      const initials = (name) => name.replace(/^Hand .*—\s*/, "").trim()[0] || name[0];
+
+      function savedProductCard(p) {
+        const el = document.createElement("article");
+        el.className = "card";
+        el.setAttribute("data-testid", "saved-item");
+        const href = `product.html?sku=${encodeURIComponent(p.sku)}`;
+
+        const link = document.createElement("a");
+        link.className = "card-link";
+        link.href = href;
+        
+        const media = document.createElement("span");
+        media.className = "card-media";
+        if (p.image) {
+          media.appendChild(window.bmProductImage(p, "card", false));
+        } else if (p.comingSoon) {
+          media.classList.add("is-soon");
+          media.appendChild(window.bmComingSoon(p, false));
+        } else {
+          media.classList.add("is-mark");
+          const mark = document.createElement("span");
+          mark.className = "mark";
+          mark.textContent = initials(p.name);
+          media.appendChild(mark);
+        }
+        
+        link.innerHTML = `<h3>${p.name}</h3><p class="blurb">${p.blurb}</p>`;
+        link.prepend(media);
+
+        const row = document.createElement("div");
+        row.className = "row";
+        
+        const priceSpan = document.createElement("span");
+        priceSpan.className = "price";
+        priceSpan.textContent = typeof window.bmMoney === "function" ? window.bmMoney(p.price) : `$${(p.price / 100).toFixed(2)}`;
+        row.appendChild(priceSpan);
+        
+        const addBtn = document.createElement("button");
+        addBtn.className = "btn";
+        addBtn.setAttribute("data-testid", "saved-add-to-bag");
+        addBtn.textContent = "Add to Bag";
+        addBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          BMCart.add(p.sku, 1);
+        });
+        row.appendChild(addBtn);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "btn ghost";
+        removeBtn.style.border = "none";
+        removeBtn.style.background = "none";
+        removeBtn.style.color = "var(--ink-soft)";
+        removeBtn.style.textDecoration = "underline";
+        removeBtn.style.cursor = "pointer";
+        removeBtn.style.padding = "4px 8px";
+        removeBtn.setAttribute("data-testid", "saved-remove");
+        removeBtn.textContent = "Remove";
+        removeBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          BMSaved.toggle(p.sku);
+        });
+        row.appendChild(removeBtn);
+
+        el.append(link, row);
+        return el;
+      }
+
+      document.addEventListener("bm:saved-changed", renderSaved);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderSaved);
+      } else {
+        renderSaved();
+      }
+    })();
+  </script>
+</body>
+</html>
