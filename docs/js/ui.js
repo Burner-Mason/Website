@@ -421,7 +421,8 @@
   }
 
   function updateSearchAndFilters() {
-    const query = (document.querySelector('[data-testid="search-input"]')?.value || "").trim().toLowerCase();
+    const rawQuery = (document.querySelector('[data-testid="search-input"]')?.value || "").trim();
+    const query = rawQuery.toLowerCase();
     const category = categoryFilter ? categoryFilter.value : "all";
     const priceVal = priceFilter ? priceFilter.value : "any";
 
@@ -431,6 +432,20 @@
     const isAnyActive = isSearchActive || isCategoryFilterActive || isPriceFilterActive;
 
     if (catalogContainer && searchResultsContainer) {
+      const params = new URLSearchParams();
+      if (rawQuery) {
+        params.set("q", rawQuery);
+      }
+      if (category && category !== "all") {
+        params.set("category", category);
+      }
+      if (priceVal && priceVal !== "any") {
+        params.set("price", priceVal);
+      }
+      const queryString = params.toString() ? "?" + params.toString() : "";
+      const newUrl = window.location.pathname + queryString;
+      history.replaceState(null, "", newUrl);
+
       if (!isAnyActive) {
         catalogContainer.style.display = "block";
         searchResultsContainer.style.display = "none";
