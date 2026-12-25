@@ -528,6 +528,62 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .ship-hint.met { color: var(--ok); }
 .empty { color: var(--ink-soft); text-align: center; padding: 48px 0; }
 
+.btn.quiet-empty {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: underline;
+  padding: 4px 0;
+  margin: 8px 0 12px 0;
+  justify-self: start;
+  cursor: pointer;
+  min-height: auto;
+  letter-spacing: normal;
+}
+.btn.quiet-empty:hover {
+  color: var(--color-primary);
+  background: transparent;
+  border-color: transparent;
+  transform: none;
+  box-shadow: none;
+}
+
+.confirmation-prompt {
+  background: var(--cream-2);
+  border: 2px dashed var(--color-primary);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 12px 0;
+  text-align: center;
+}
+.confirmation-prompt p {
+  margin: 0 0 14px 0;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+.prompt-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.btn.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--line);
+  box-shadow: none;
+}
+.btn.btn-secondary:hover {
+  background: var(--cream);
+  border-color: var(--ink-soft);
+  color: var(--ink);
+  transform: scale(1.05);
+  box-shadow: none;
+}
+
 /* ---- Checkout page ---- */
 .checkout { padding: 56px 0; }
 .checkout-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: start; }
