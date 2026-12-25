@@ -3,13 +3,17 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
+const http = require('http');
+
+// Capture Node's native global fetch at require time
+const nativeFetch = global.fetch;
 
 // Helper to clean testid strings (e.g. "@testid:glow-bundles-section" -> "glow-bundles-section")
 function parseTestId(id) {
   return id.replace(/^@testid:/, '').replace(/^"|\\\"$/g, '');
 }
 
-function initCheckoutPage(context) {
+async function initCheckoutPage(context) {
   const checkoutPath = path.join(__dirname, '../../docs/checkout.html');
   const checkoutHtml = fs.readFileSync(checkoutPath, 'utf8');
 
@@ -71,10 +75,81 @@ function initCheckoutPage(context) {
   // Pre-populate cart in localStorage
   win.localStorage.setItem('bm_cart_v1', JSON.stringify({ "balm-original": 2 }));
 
+  context.requests = [];
+  context.checkoutWillFail = false;
+
+  // Start HTTP stand-in server
+  context.server = http.createServer((req, res) => {
+    let bodyChunks = [];
+    req.on('data', chunk => {
+      bodyChunks.push(chunk);
+    }).on('end', () => {
+      const bodyText = Buffer.concat(bodyChunks).toString();
+      let bodyJson = null;
+      try {
+        bodyJson = JSON.parse(bodyText);
+      } catch (e) {}
+
+      context.requests.push({
+        url: req.url,
+        method: req.method,
+        body: bodyJson,
+        options: {
+          method: req.method,
+          body: bodyText
+        }
+      });
+
+      // Headers for CORS/JSON
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
+
+      if (req.method === 'OPTIONS') {
+        res.writeHead(204);
+        res.end();
+        return;
+      }
+
+      if (req.url.includes('rates')) {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          rates: [
+            { id: "rate_123", label: "Standard Shipping", amount: 500, eta: "3-5 days" }
+          ]
+        }));
+        return;
+      }
+
+      if (req.url === '/' || req.url.includes('checkout')) {
+        if (context.checkoutWillFail) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: "Stripe service failed" }));
+          return;
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          url: "https://checkout.stripe.com/pay/mock_session_abc123"
+        }));
+        return;
+      }
+
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: "Not found" }));
+    });
+  });
+
+  await new Promise((resolve) => {
+    context.server.listen(0, '127.0.0.1', () => {
+      context.serverPort = context.server.address().port;
+      resolve();
+    });
+  });
+
   // Mock window.BM_CONFIG
   win.BM_CONFIG = {
-    RATES_URL: "https://mock-rates.local/rates",
-    CHECKOUT_URL: "https://mock-checkout.local/checkout",
+    RATES_URL: `http://127.0.0.1:${context.serverPort}/rates`,
+    CHECKOUT_URL: `http://127.0.0.1:${context.serverPort}/`,
     STRIPE_PUBLISHABLE_KEY: "pk_test_mock",
   };
 
@@ -89,8 +164,8 @@ function initCheckoutPage(context) {
 
   // Re-apply mocked configuration after requiring config.js
   win.BM_CONFIG = {
-    RATES_URL: "https://mock-rates.local/rates",
-    CHECKOUT_URL: "https://mock-checkout.local/checkout",
+    RATES_URL: `http://127.0.0.1:${context.serverPort}/rates`,
+    CHECKOUT_URL: `http://127.0.0.1:${context.serverPort}/`,
     STRIPE_PUBLISHABLE_KEY: "pk_test_mock",
   };
 
@@ -100,41 +175,9 @@ function initCheckoutPage(context) {
   global.BMCart = win.BMCart;
   require('../../docs/js/theme.js');
 
-  // Let's set up a spy/mock for fetch and location redirection!
-  context.requests = [];
-  win.fetch = async (url, options) => {
-    context.requests.push({ url, options });
-    if (url.includes('rates')) {
-      return {
-        ok: true,
-        json: async () => ({
-          rates: [
-            { id: "rate_123", label: "Standard Shipping", amount: 500, eta: "3-5 days" }
-          ]
-        })
-      };
-    }
-    if (url.includes('checkout')) {
-      if (context.checkoutWillFail) {
-        return {
-          ok: false,
-          status: 500,
-          json: async () => ({ error: "Stripe service failed" })
-        };
-      }
-      return {
-        ok: true,
-        json: async () => ({
-          url: "https://checkout.stripe.com/pay/mock_session_abc123"
-        })
-      };
-    }
-    return { ok: false, json: async () => ({ error: "Not found" }) };
-  };
-
-  // Map win.fetch to global.fetch in Node so checkout.js script can call it
-  context.originalFetch = global.fetch;
-  global.fetch = win.fetch;
+  // Ensure Node global fetch and JSDOM window fetch point to nativeFetch
+  global.fetch = nativeFetch;
+  win.fetch = nativeFetch;
 
   // Mock Stripe on window
   win.Stripe = function() {
@@ -184,7 +227,7 @@ async function submitForm(context) {
 
   // Wait for the async chain (fetch rates -> post checkout -> redirect) to complete
   for (let i = 0; i < 20; i++) {
-    const hasCheckoutReq = context.requests.some(r => r.url.includes('checkout') && r.options && r.options.method === "POST");
+    const hasCheckoutReq = context.requests.some(r => (r.url.includes('checkout') || r.url === '/') && r.options && r.options.method === "POST");
     const hasRedirect = win.location.href.startsWith("https://checkout.stripe.com/");
     if (hasCheckoutReq && (hasRedirect || context.checkoutWillFail)) {
       // Small timeout to allow event queue to process error rendering
@@ -195,8 +238,8 @@ async function submitForm(context) {
   }
 }
 
-Given('I have items in my shopping cart and I am on the checkout page', function () {
-  initCheckoutPage(this);
+Given('I have items in my shopping cart and I am on the checkout page', async function () {
+  await initCheckoutPage(this);
 });
 
 When('I enter shipping details in {string} and click checkout submit button {string}', async function (formTestId, submitTestId) {
@@ -230,7 +273,7 @@ When('I enter shipping details in {string} and click checkout submit button {str
 
   // Wait for the async chain (fetch rates -> post checkout -> redirect) to complete
   for (let i = 0; i < 20; i++) {
-    const hasCheckoutReq = this.requests.some(r => r.url.includes('checkout') && r.options && r.options.method === "POST");
+    const hasCheckoutReq = this.requests.some(r => (r.url.includes('checkout') || r.url === '/') && r.options && r.options.method === "POST");
     const hasRedirect = win.location.href.startsWith("https://checkout.stripe.com/");
     if (hasCheckoutReq && (hasRedirect || this.checkoutWillFail)) {
       // Small timeout to allow event queue to process error rendering
@@ -242,7 +285,7 @@ When('I enter shipping details in {string} and click checkout submit button {str
 });
 
 Then('the browser calls the Stripe checkout backend function', function () {
-  const checkoutReq = this.requests.find(r => r.url.includes('checkout') && r.options && r.options.method === "POST");
+  const checkoutReq = this.requests.find(r => (r.url.includes('checkout') || r.url === '/') && r.options && r.options.method === "POST");
   const ratesMsg = this.document.getElementById('rates-msg') ? this.document.getElementById('rates-msg').textContent : 'no rates-msg element';
   const requestsMade = this.requests.map(r => ({ url: r.url, body: r.options ? r.options.body : null }));
   assert.ok(checkoutReq, `Browser must make a request to the Stripe checkout backend function. Made requests: ${JSON.stringify(requestsMade)}. rates-msg content: \"${ratesMsg}\".`);
@@ -275,8 +318,8 @@ Then('the error message element {string} displays {string}', function (errorTest
 });
 
 // Story (PRD) Scenario Step Definitions
-Given('I have items in my cart and valid shipping address and method selected', function () {
-  initCheckoutPage(this);
+Given('I have items in my cart and valid shipping address and method selected', async function () {
+  await initCheckoutPage(this);
 });
 
 When('I submit the checkout form or proceed to payment', async function () {
@@ -287,8 +330,8 @@ Then("the browser redirects to Stripe's hosted payment page URL provided by the 
   assert.ok(this.window.location.href.startsWith("https://checkout.stripe.com/"), `Expected redirection to Stripe, but got: ${this.window.location.href}`);
 });
 
-Given('I am on the checkout page', function () {
-  initCheckoutPage(this);
+Given('I am on the checkout page', async function () {
+  await initCheckoutPage(this);
 });
 
 When('the checkout service returns an error response', async function () {
@@ -304,10 +347,9 @@ Then('I remain on the checkout page and a descriptive error message is displayed
 });
 
 After(function () {
-  if (this.originalFetch) {
-    global.fetch = this.originalFetch;
-  } else {
-    delete global.fetch;
+  global.fetch = nativeFetch;
+  if (this.server) {
+    this.server.close();
   }
   if (this.jsdomWindow) {
     this.jsdomWindow.close();
