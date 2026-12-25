@@ -412,18 +412,18 @@
       }
     });
 
-    // Sync URL query parameters without reloading
-    const params = new URLSearchParams();
-    if (q) params.set("q", q);
-    if (category !== "all") params.set("category", category);
-    if (price !== "any") params.set("price", price);
-    
-    const newSearch = params.toString() ? "?" + params.toString() : window.location.pathname;
-    history.replaceState(null, "", newSearch);
-
     const isDefaultState = (q === "" && category === "all" && price === "any");
 
     if (catalogContainer && searchResultsContainer) {
+      // Sync URL query parameters without reloading
+      const params = new URLSearchParams();
+      if (q) params.set("q", q);
+      if (category !== "all") params.set("category", category);
+      if (price !== "any") params.set("price", price);
+      
+      const newSearch = params.toString() ? "?" + params.toString() : window.location.pathname;
+      history.replaceState(null, "", newSearch);
+
       if (isDefaultState) {
         catalogContainer.style.display = "block";
         searchResultsContainer.style.display = "none";
