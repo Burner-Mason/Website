@@ -63,6 +63,20 @@
       <button class="btn" data-testid="add-to-cart" data-add="${p.sku}">Add to Cart</button>
       ${p.sku === "daily-glow-kit" ? '<button data-testid="bundle-add-to-cart" data-add="daily-glow-kit" style="display: none;"></button>' : ''}`;
 
+    if (p.comingSoon) {
+      const badge = document.createElement("span");
+      badge.className = "coming-soon-badge";
+      badge.setAttribute("data-testid", "coming-soon-badge");
+      badge.textContent = "Coming Soon";
+      media.appendChild(badge);
+
+      const btn = row.querySelector('[data-testid="add-to-cart"]');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Coming Soon";
+      }
+    }
+
     el.append(link, row);
     return el;
   }

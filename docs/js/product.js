@@ -74,7 +74,10 @@
   }
   if (addBtn) {
     addBtn.setAttribute("data-add", product.sku);
-    if (product.comingSoon) addBtn.style.display = "none";
+    if (product.comingSoon) {
+      addBtn.disabled = true;
+      addBtn.style.display = "none";
+    }
   }
 
   if (product.sku === "balm-summer" && visual) {
@@ -296,6 +299,20 @@
       const formattedPrice = typeof window.bmMoney === "function" ? window.bmMoney(p.price) : `$${(p.price / 100).toFixed(2)}`;
       row.innerHTML = `<span class="price">${formattedPrice}</span>
         <button class="btn" data-testid="add-to-cart" data-add="${p.sku}">Add to Cart</button>`;
+
+      if (p.comingSoon) {
+        const badge = document.createElement("span");
+        badge.className = "coming-soon-badge";
+        badge.setAttribute("data-testid", "coming-soon-badge");
+        badge.textContent = "Coming Soon";
+        media.appendChild(badge);
+
+        const btn = row.querySelector('[data-testid="add-to-cart"]');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "Coming Soon";
+        }
+      }
 
       el.append(link, row);
       return el;

@@ -257,11 +257,13 @@
     });
   }
 
-  // ---- Storefront Search Implementation ----
+  // ---- Storefront Search and Filtering Implementation ----
   const searchInputs = document.querySelectorAll('[data-testid="search-input"]');
   const catalogContainer = document.querySelector('[data-testid="product-catalog"]');
   const searchResultsContainer = document.querySelector('[data-testid="search-results"]');
   const heroSection = document.querySelector('[data-testid="hero-section"]');
+  const categoryFilter = document.querySelector('[data-testid="category-filter"]');
+  const priceFilter = document.querySelector('[data-testid="price-filter"]');
 
   const formatMoney = (cents) => typeof window.bmMoney === "function" ? window.bmMoney(cents) : `$${(cents / 100).toFixed(2)}`;
   const getInitials = (name) => name.replace(/^Hand .*—\s*/, "").trim()[0] || name[0];
@@ -270,6 +272,9 @@
     const el = document.createElement("article");
     el.className = "card";
     el.setAttribute("data-testid", "search-product-card");
+    el.setAttribute("data-sku", p.sku);
+    el.setAttribute("data-category", p.group);
+    el.setAttribute("data-price", p.price);
     const href = `product.html?sku=${encodeURIComponent(p.sku)}`;
 
     const link = document.createElement("a");
@@ -317,6 +322,20 @@
       <button class="btn" data-testid="add-to-cart" data-add="${p.sku}">Add to Cart</button>
       ${p.sku === "daily-glow-kit" ? '<button data-testid="bundle-add-to-cart" data-add="daily-glow-kit" style="display: none;"></button>' : ''}`;
 
+    if (p.comingSoon) {
+      const badge = document.createElement("span");
+      badge.className = "coming-soon-badge";
+      badge.setAttribute("data-testid", "coming-soon-badge");
+      badge.textContent = "Coming Soon";
+      media.appendChild(badge);
+
+      const btn = row.querySelector('[data-testid="add-to-cart"]');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Coming Soon";
+      }
+    }
+
     el.append(link, row);
     return el;
   }
@@ -339,7 +358,9 @@
         if (clearBtn) {
           clearBtn.onclick = () => {
             searchInputs.forEach(input => input.value = "");
-            handleSearch("");
+            if (categoryFilter) categoryFilter.value = "all";
+            if (priceFilter) priceFilter.value = "any";
+            updateSearchAndFilters();
           };
         }
       }
@@ -373,7 +394,9 @@
         clearBtn.onclick = (e) => {
           e.stopPropagation();
           searchInputs.forEach(input => input.value = "");
-          handleSearch("");
+          if (categoryFilter) categoryFilter.value = "all";
+          if (priceFilter) priceFilter.value = "any";
+          updateSearchAndFilters();
         };
       }
       dropdown.appendChild(emptyDiv);
@@ -457,7 +480,6 @@
 
           return matchesKeyword && matchesCategory && matchesPrice;
         });
-
         renderHomepageResults(matches);
       }
     } else {
@@ -616,6 +638,16 @@
       if (dropdown) dropdown.remove();
     }
   });
+
+  const clearSearchBtn = document.getElementById("clear-search-btn");
+  if (clearSearchBtn) {
+    clearSearchBtn.addEventListener("click", () => {
+      searchInputs.forEach(input => input.value = "");
+      if (categoryFilter) categoryFilter.value = "all";
+      if (priceFilter) priceFilter.value = "any";
+      handleSearchAndFilter();
+    });
+  }
 
   // On page load, check URL params
   const urlParams = new URLSearchParams(window.location.search);
