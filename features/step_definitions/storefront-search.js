@@ -172,3 +172,51 @@ Then('the search results display a friendly message stating no products match an
     `Expected friendly empty message, got: ${text}`
   );
 });
+
+Given('there is a product marked as coming soon in the catalog', async function () {
+  const pageInstance = await getPage(this);
+  await pageInstance.goto(`http://127.0.0.1:${PORT}/index.html`);
+  const comingSoonExists = await pageInstance.evaluate(() => {
+    return Array.isArray(window.BM_CATALOG) && window.BM_CATALOG.some(p => p.comingSoon);
+  });
+  assert.ok(comingSoonExists, "Expected at least one product with comingSoon: true in catalog");
+});
+
+When('I search for or view that product in search results', async function () {
+  const pageInstance = await getPage(this);
+  const product = await pageInstance.evaluate(() => {
+    return window.BM_CATALOG.find(p => p.comingSoon);
+  });
+  assert.ok(product, "No coming soon product found in catalog");
+  this.comingSoonProduct = product;
+
+  const input = pageInstance.locator('[data-testid="search-input"]');
+  await input.waitFor({ state: 'visible' });
+  await input.fill(product.name);
+});
+
+Then('the product displays a "Coming Soon" badge', async function () {
+  const pageInstance = await getPage(this);
+  const results = pageInstance.locator('[data-testid="search-results"]');
+  await results.waitFor({ state: 'visible' });
+
+  const productCard = results.locator(`[data-testid="search-product-card"]:has-text("${this.comingSoonProduct.name}")`);
+  await productCard.waitFor({ state: 'visible' });
+
+  const badge = productCard.locator('[data-testid="coming-soon-badge"]');
+  await badge.waitFor({ state: 'visible' });
+  const badgeText = await badge.innerText();
+  assert.match(badgeText, /coming soon/i, `Expected badge text to contain "Coming Soon", got "${badgeText}"`);
+});
+
+Then('the add-to-cart or buy button for that product is disabled', async function () {
+  const pageInstance = await getPage(this);
+  const results = pageInstance.locator('[data-testid="search-results"]');
+  const productCard = results.locator(`[data-testid="search-product-card"]:has-text("${this.comingSoonProduct.name}")`);
+  
+  const button = productCard.locator('[data-testid="add-to-cart"]');
+  await button.waitFor({ state: 'visible' });
+  
+  const isDisabled = await button.isDisabled();
+  assert.ok(isDisabled, "Expected Add to Cart button to be disabled for coming soon product");
+});
