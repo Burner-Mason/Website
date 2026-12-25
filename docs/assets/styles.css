@@ -1387,3 +1387,110 @@ button:focus-visible, input:focus-visible, select:focus-visible {
     max-width: none;
   }
 }
+
+/* ---- Mobile Search & Filter Accessibility Styles ---- */
+.filters-section {
+  width: 100%;
+  margin-top: 16px;
+}
+.filters-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Filter Options Container */
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 120px;
+}
+
+.filter-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.filter-select {
+  width: 100%;
+  height: 44px; /* Touch friendly standard size */
+  padding: 8px 12px;
+  font-size: 15px;
+  font-family: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  background: var(--cream);
+  color: var(--ink);
+  cursor: pointer;
+  appearance: none; /* remove default arrow */
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a453f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 36px;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--clay);
+}
+
+/* By default, on desktop, hide the toggle button and show options */
+.filter-toggle {
+  display: none;
+  width: 100%;
+  height: 44px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  font-weight: 500;
+  cursor: pointer;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+/* Responsive Styles for Mobile */
+@media (max-width: 560px) {
+  .search-input {
+    height: 44px;
+    font-size: 16px; /* Prevents iOS auto-zoom on input focus */
+    padding: 10px 16px;
+  }
+  
+  .filter-toggle {
+    display: flex; /* Show toggle on mobile */
+  }
+  
+  .filter-options {
+    display: none; /* Hide filters by default on mobile */
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  
+  .filter-options.open {
+    display: flex; /* Show when open */
+  }
+  
+  .filter-group {
+    width: 100%;
+  }
+}

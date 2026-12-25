@@ -77,6 +77,36 @@
   </section>
 
   <main>
+    <!-- Search and Filter Controls -->
+    <section class="filters-section bg-pastel-cream" style="padding: 20px 0 0 0;">
+      <div class="wrap editorial-container">
+        <div class="filters-container">
+          <button id="mobile-filter-toggle" class="filter-toggle" data-testid="filter-toggle" aria-expanded="false">
+            Filters <span>▼</span>
+          </button>
+          <div class="filter-options" id="filter-options">
+            <div class="filter-group">
+              <label for="category-filter" class="filter-label">Category</label>
+              <select id="category-filter" data-testid="category-filter" class="filter-select">
+                <option value="all">All Categories</option>
+                <option value="Lips">Lips</option>
+                <option value="Hands">Hands</option>
+                <option value="Glow Sets">Glow Sets</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="price-filter" class="filter-label">Price</label>
+              <select id="price-filter" data-testid="price-filter" class="filter-select">
+                <option value="any">Any Price</option>
+                <option value="10">Under $10</option>
+                <option value="20">Under $20</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div data-testid="product-catalog">
     <section class="editorial-section bg-pastel-cream" id="glow-sets" data-testid="glow-bundles-section" data-od-id="section-glow-sets">
       <div class="wrap editorial-container">
