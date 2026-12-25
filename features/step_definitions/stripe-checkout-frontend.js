@@ -248,7 +248,7 @@ async function submitForm(context) {
   }
 }
 
-Given('I have items in my shopping cart and I am on the checkout page', async function () {
+Given(/^I have items in my (?:shopping )?cart and I am on the checkout page$/, async function () {
   await initCheckoutPage(this);
 });
 
@@ -332,7 +332,7 @@ Given('I have items in my cart and valid shipping address and method selected', 
   await initCheckoutPage(this);
 });
 
-When('I submit the checkout form or proceed to payment', async function () {
+When(/^I submit the checkout form(?: or proceed to payment)?$/, async function () {
   await submitForm(this);
 });
 
@@ -349,15 +349,12 @@ When('the checkout service returns an error response', async function () {
   await submitForm(this);
 });
 
-Then('I remain on the checkout page and a descriptive error message is displayed', function () {
+Then(/^I remain on the checkout page and (?:a descriptive error message is displayed|the error message element displays "([^"]+)")$/, function (expectedMsg) {
   assert.strictEqual(this.window.location.href, "http://localhost/checkout.html");
   const element = this.document.querySelector('[data-testid="checkout-error"]');
   assert.ok(element, 'Expected to find element with data-testid="checkout-error"');
-  assert.strictEqual(element.textContent.trim(), "The payment page could not be opened. Please try again.");
-});
-
-Given('I have items in my cart and I am on the checkout page', async function () {
-  await initCheckoutPage(this);
+  const expected = expectedMsg || "The payment page could not be opened. Please try again.";
+  assert.strictEqual(element.textContent.trim(), expected);
 });
 
 When('I trigger the express checkout button', async function () {
@@ -403,17 +400,6 @@ Then("the page displays a message showing the order total before redirecting to 
   assert.ok(element.textContent.includes(expectedFormattedAmount), `Expected element text "${element.textContent}" to contain "${expectedFormattedAmount}"`);
   
   assert.ok(win.location.href.startsWith("https://checkout.stripe.com/"), `Expected redirection to Stripe, but got: ${win.location.href}`);
-});
-
-When('I submit the checkout form', async function () {
-  await submitForm(this);
-});
-
-Then('I remain on the checkout page and the error message element displays {string}', function (expectedMsg) {
-  assert.strictEqual(this.window.location.href, "http://localhost/checkout.html");
-  const element = this.document.querySelector('[data-testid="checkout-error"]');
-  assert.ok(element, 'Expected to find element with data-testid="checkout-error"');
-  assert.strictEqual(element.textContent.trim(), expectedMsg);
 });
 
 After(function () {
