@@ -59,8 +59,6 @@ async function initPlaywright() {
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext();
     page = await context.newPage();
-    global.page = page;
-    global.browser = browser;
   }
 }
 
@@ -68,12 +66,10 @@ async function closePlaywright() {
   if (page) {
     await page.close();
     page = null;
-    global.page = null;
   }
   if (browser) {
     await browser.close();
     browser = null;
-    global.browser = null;
   }
 }
 

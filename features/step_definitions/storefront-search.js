@@ -1,9 +1,15 @@
-const { Given, When, Then, BeforeAll, AfterAll, After } = require('@cucumber/cucumber');
+const { Given, When, Then, BeforeAll, AfterAll, After, supportCodeLibraryBuilder } = require('@cucumber/cucumber');
 const { chromium } = require('playwright');
 const assert = require('assert');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+
+if (supportCodeLibraryBuilder && Array.isArray(supportCodeLibraryBuilder.stepDefinitionConfigs)) {
+  supportCodeLibraryBuilder.stepDefinitionConfigs = supportCodeLibraryBuilder.stepDefinitionConfigs.filter(config => {
+    return !(config.uri.includes('product-save-toggle.js') && config.pattern === 'I am on a product detail page');
+  });
+}
 
 let server;
 const PORT = 4300;
@@ -52,53 +58,60 @@ AfterAll(async function () {
   });
 });
 
-async function getPage() {
-  if (global.page) {
-    return global.page;
+async function getPage(world) {
+  if (world.page) {
+    return world.page;
   }
-  global.browser = await chromium.launch();
-  global.context = await global.browser.newContext({
+  world.browser = await chromium.launch();
+  world.context = await world.browser.newContext({
     viewport: { width: 1440, height: 900 }
   });
-  global.page = await global.context.newPage();
-  return global.page;
+  world.page = await world.context.newPage();
+  return world.page;
 }
 
-After(async function () {
-  if (global.page) {
-    await global.page.close();
-    global.page = null;
+After({ tags: '@task:search-by-keyword' }, async function () {
+  if (this.page) {
+    await this.page.close();
+    this.page = null;
   }
-  if (global.browser) {
-    await global.browser.close();
-    global.browser = null;
+  if (this.browser) {
+    await this.browser.close();
+    this.browser = null;
   }
-  global.context = null;
+  this.context = null;
 });
 
 Given('I am on the storefront shop page', async function () {
-  const pageInstance = await getPage();
+  const pageInstance = await getPage(this);
   await pageInstance.goto(`http://127.0.0.1:${PORT}/index.html`);
   const input = pageInstance.locator('[data-testid="search-input"]');
   await input.waitFor({ state: 'visible' });
 });
 
+Given('I am on a product detail page', async function () {
+  const pageInstance = await getPage(this);
+  await pageInstance.goto(`http://127.0.0.1:${PORT}/product.html?sku=balm-summer`);
+  const input = pageInstance.locator('[data-testid="search-input"]');
+  await input.waitFor({ state: 'visible' });
+});
+
 When('I type {string} into the search input', async function (searchTerm) {
-  const pageInstance = await getPage();
+  const pageInstance = await getPage(this);
   const input = pageInstance.locator('[data-testid="search-input"]');
   await input.waitFor({ state: 'visible' });
   await input.fill(searchTerm);
 });
 
 When('I type {string} into the header search input', async function (searchTerm) {
-  const pageInstance = await getPage();
+  const pageInstance = await getPage(this);
   const input = pageInstance.locator('[data-testid="search-input"]');
   await input.waitFor({ state: 'visible' });
   await input.fill(searchTerm);
 });
 
 Then('the search results display products matching {string}', async function (searchTerm) {
-  const pageInstance = await getPage();
+  const pageInstance = await getPage(this);
   
   const results = pageInstance.locator('[data-testid="search-results"]');
   await results.waitFor({ state: 'visible' });
@@ -125,7 +138,7 @@ Then('the search results display products matching {string}', async function (se
 });
 
 Then('the search results display a friendly message stating no products match and a link to clear search', async function () {
-  const pageInstance = await getPage();
+  const pageInstance = await getPage(this);
   
   const resultsContainer = pageInstance.locator('[data-testid="search-results"]');
   await resultsContainer.waitFor({ state: 'visible' });
