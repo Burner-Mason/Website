@@ -1307,3 +1307,83 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 @media (max-width: 560px) {
   .trust-badges-bar { grid-template-columns: 1fr; }
 }
+
+/* ---- Storefront Search Styles ---- */
+.header-search {
+  flex: 1;
+  max-width: 300px;
+  margin: 0 20px;
+  position: relative;
+}
+.search-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  background: var(--cream);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+}
+.search-input:focus {
+  outline: none;
+  border-color: var(--clay);
+}
+.header-search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 100;
+  margin-top: 4px;
+}
+.header-search-item {
+  display: block;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  color: var(--ink);
+}
+.header-search-item:last-child {
+  border-bottom: none;
+}
+.header-search-item:hover {
+  background: var(--cream-2);
+}
+.header-search-item .name {
+  font-weight: bold;
+}
+.header-search-item .group-price {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+  display: flex;
+  justify-content: space-between;
+}
+.header-search-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.header-search-empty button {
+  margin-left: 8px;
+  background: none;
+  border: none;
+  color: var(--terracotta);
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 560px) {
+  .header-search {
+    width: 100%;
+    margin: 10px 0;
+    max-width: none;
+  }
+}

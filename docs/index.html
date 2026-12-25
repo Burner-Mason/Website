@@ -26,6 +26,9 @@
   <header class="site-header" data-testid="navigation" data-od-id="site-header">
     <div class="wrap editorial-container">
       <a class="brand" href="index.html" data-od-id="brand-logo">Burner&nbsp;Mason</a>
+      <div class="header-search">
+        <input type="search" placeholder="Search..." data-testid="search-input" class="search-input" />
+      </div>
       <nav class="nav" aria-label="Primary Storefront Navigation" data-od-id="primary-nav">
         <a href="#glow-sets">Glow Sets</a>
         <a href="#lips">Lips</a>
@@ -104,6 +107,21 @@
         <div class="grid" id="grid-hands"></div>
       </div>
     </section>
+    </div>
+
+    <!-- Search Results Container -->
+    <div data-testid="search-results" class="editorial-section bg-pastel-cream" style="display: none; padding: 80px 0;">
+      <div class="wrap editorial-container">
+        <div class="section-head">
+          <h2 class="editorial-h2 font-editorial-serif">Search Results</h2>
+          <p class="editorial-lead" id="search-results-count-text">Products matching your search query.</p>
+        </div>
+        <div class="grid" id="search-results-grid"></div>
+        <div data-testid="search-empty" id="search-empty-container" style="display: none; text-align: center; padding: 40px 0;">
+          <p class="editorial-lead" style="margin-bottom: 24px;">No products match your search query.</p>
+          <button data-testid="clear-search" id="clear-search-btn" class="btn" style="display: inline-block;">Clear search</button>
+        </div>
+      </div>
     </div>
 
     <!-- @story:lifestyle-imagery (@testid:lifestyle-gallery) -->

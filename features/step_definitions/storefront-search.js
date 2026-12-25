@@ -1,0 +1,147 @@
+const { Given, When, Then, BeforeAll, AfterAll, After } = require('@cucumber/cucumber');
+const { chromium } = require('playwright');
+const assert = require('assert');
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+let server;
+const PORT = 4300;
+
+BeforeAll(async function () {
+  await new Promise((resolve) => {
+    server = http.createServer((req, res) => {
+      const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
+      let reqPath = parsedUrl.pathname;
+      if (reqPath === '/' || reqPath.endsWith('/')) {
+        reqPath += 'index.html';
+      }
+      const filePath = path.join(__dirname, '../../docs', reqPath);
+      const ext = path.extname(filePath);
+      const contentType = {
+        '.html': 'text/html',
+        '.js': 'text/javascript',
+        '.css': 'text/css',
+        '.svg': 'image/svg+xml',
+        '.json': 'application/json'
+      }[ext] || 'application/octet-stream';
+
+      fs.readFile(filePath, (err, data) => {
+        if (err) {
+          res.statusCode = 404;
+          res.end('Not Found');
+        } else {
+          res.setHeader('Content-Type', contentType);
+          res.end(data);
+        }
+      });
+    });
+    server.listen(PORT, '127.0.0.1', () => {
+      resolve();
+    });
+  });
+});
+
+AfterAll(async function () {
+  await new Promise((resolve) => {
+    if (server) {
+      server.close(() => resolve());
+    } else {
+      resolve();
+    }
+  });
+});
+
+async function getPage() {
+  if (global.page) {
+    return global.page;
+  }
+  global.browser = await chromium.launch();
+  global.context = await global.browser.newContext({
+    viewport: { width: 1440, height: 900 }
+  });
+  global.page = await global.context.newPage();
+  return global.page;
+}
+
+After(async function () {
+  if (global.page) {
+    await global.page.close();
+    global.page = null;
+  }
+  if (global.browser) {
+    await global.browser.close();
+    global.browser = null;
+  }
+  global.context = null;
+});
+
+Given('I am on the storefront shop page', async function () {
+  const pageInstance = await getPage();
+  await pageInstance.goto(`http://127.0.0.1:${PORT}/index.html`);
+  const input = pageInstance.locator('[data-testid="search-input"]');
+  await input.waitFor({ state: 'visible' });
+});
+
+When('I type {string} into the search input', async function (searchTerm) {
+  const pageInstance = await getPage();
+  const input = pageInstance.locator('[data-testid="search-input"]');
+  await input.waitFor({ state: 'visible' });
+  await input.fill(searchTerm);
+});
+
+When('I type {string} into the header search input', async function (searchTerm) {
+  const pageInstance = await getPage();
+  const input = pageInstance.locator('[data-testid="search-input"]');
+  await input.waitFor({ state: 'visible' });
+  await input.fill(searchTerm);
+});
+
+Then('the search results display products matching {string}', async function (searchTerm) {
+  const pageInstance = await getPage();
+  
+  const results = pageInstance.locator('[data-testid="search-results"]');
+  await results.waitFor({ state: 'visible' });
+  
+  const dropdownItem = results.locator('.header-search-item');
+  const dropdownCount = await dropdownItem.count();
+  
+  if (dropdownCount > 0) {
+    for (let i = 0; i < dropdownCount; i++) {
+      const text = await dropdownItem.nth(i).locator('.name').innerText();
+      assert.ok(text.toLowerCase().includes(searchTerm.toLowerCase()), `Expected dropdown item "${text}" to match "${searchTerm}"`);
+    }
+  } else {
+    const cards = results.locator('[data-testid="search-product-card"]');
+    await cards.first().waitFor({ state: 'visible' });
+    const count = await cards.count();
+    assert.ok(count > 0, `Expected search product cards for "${searchTerm}", got 0`);
+    
+    for (let i = 0; i < count; i++) {
+      const text = await cards.nth(i).locator('h3').innerText();
+      assert.ok(text.toLowerCase().includes(searchTerm.toLowerCase()), `Expected card title "${text}" to match "${searchTerm}"`);
+    }
+  }
+});
+
+Then('the search results display a friendly message stating no products match and a link to clear search', async function () {
+  const pageInstance = await getPage();
+  
+  const resultsContainer = pageInstance.locator('[data-testid="search-results"]');
+  await resultsContainer.waitFor({ state: 'visible' });
+  
+  const emptyContainer = pageInstance.locator('[data-testid="search-empty"]');
+  await emptyContainer.waitFor({ state: 'visible' });
+  
+  const clearBtn = emptyContainer.locator('[data-testid="clear-search"]');
+  await clearBtn.waitFor({ state: 'visible' });
+  
+  const text = await emptyContainer.innerText();
+  assert.ok(
+    text.toLowerCase().includes("no") || 
+    text.toLowerCase().includes("couldn't") || 
+    text.toLowerCase().includes("friendly") ||
+    text.toLowerCase().includes("not match"), 
+    `Expected friendly empty message, got: ${text}`
+  );
+});
