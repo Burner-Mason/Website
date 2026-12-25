@@ -422,16 +422,21 @@
 
   function updateSearchAndFilters() {
     const rawQuery = (document.querySelector('[data-testid="search-input"]')?.value || "").trim();
-    const query = rawQuery.toLowerCase();
-    const category = categoryFilter ? categoryFilter.value : "all";
-    const priceVal = priceFilter ? priceFilter.value : "any";
+    const q = rawQuery.toLowerCase();
+    const category = (categoryFilter ? categoryFilter.value : "all");
+    const price = (priceFilter ? priceFilter.value : "any");
 
-    const isSearchActive = query !== "";
-    const isCategoryFilterActive = category !== "all";
-    const isPriceFilterActive = priceVal !== "any";
-    const isAnyActive = isSearchActive || isCategoryFilterActive || isPriceFilterActive;
+    // Sync other search inputs if needed
+    searchInputs.forEach(input => {
+      if (input.value !== q && input.value.trim().toLowerCase() !== q) {
+        input.value = q;
+      }
+    });
+
+    const isDefaultState = (q === "" && category === "all" && price === "any");
 
     if (catalogContainer && searchResultsContainer) {
+      // Sync URL query parameters without reloading
       const params = new URLSearchParams();
       if (rawQuery) {
         params.set("q", rawQuery);
@@ -439,14 +444,14 @@
       if (category && category !== "all") {
         params.set("category", category);
       }
-      if (priceVal && priceVal !== "any") {
-        params.set("price", priceVal);
+      if (price && price !== "any") {
+        params.set("price", price);
       }
       const queryString = params.toString() ? "?" + params.toString() : "";
       const newUrl = window.location.pathname + queryString;
       history.replaceState(null, "", newUrl);
 
-      if (!isAnyActive) {
+      if (isDefaultState) {
         catalogContainer.style.display = "block";
         searchResultsContainer.style.display = "none";
         if (heroSection) {
@@ -458,34 +463,33 @@
         if (heroSection) {
           heroSection.style.display = "none";
         }
-        
+
         const matches = (window.BM_CATALOG || []).filter(p => {
-          let matchesQuery = true;
-          if (isSearchActive) {
-            matchesQuery = p.name.toLowerCase().includes(query) ||
-                           p.group.toLowerCase().includes(query) ||
-                           (p.blurb && p.blurb.toLowerCase().includes(query));
-          }
+          // Keyword filter
+          const matchesKeyword = q === "" || (
+            p.name.toLowerCase().includes(q) ||
+            p.group.toLowerCase().includes(q) ||
+            (p.blurb && p.blurb.toLowerCase().includes(q))
+          );
 
-          let matchesCategory = true;
-          if (isCategoryFilterActive) {
-            matchesCategory = p.group === category;
-          }
+          // Category filter
+          const matchesCategory = category === "all" || p.group.toLowerCase() === category.toLowerCase();
 
+          // Price filter
           let matchesPrice = true;
-          if (isPriceFilterActive) {
-            const maxPrice = parseFloat(priceVal);
+          if (price !== "any") {
+            const maxPrice = parseFloat(price);
             matchesPrice = p.price <= maxPrice * 100;
           }
 
-          return matchesQuery && matchesCategory && matchesPrice;
+          return matchesKeyword && matchesCategory && matchesPrice;
         });
-        
         renderHomepageResults(matches);
       }
     } else {
+      // Dropdown results for non-homepage (such as product page, etc.)
       let dropdown = document.querySelector(".header-search-results");
-      if (!isSearchActive) {
+      if (q === "") {
         if (dropdown) dropdown.remove();
       } else {
         if (!dropdown) {
@@ -499,15 +503,108 @@
             activeInput.parentElement.appendChild(dropdown);
           }
         }
-        
-        const matches = (window.BM_CATALOG || []).filter(p => 
-          p.name.toLowerCase().includes(query) ||
-          p.group.toLowerCase().includes(query) ||
-          (p.blurb && p.blurb.toLowerCase().includes(query))
-        );
-        
-        renderDropdownResults(dropdown, matches, query);
+
+        const matches = (window.BM_CATALOG || []).filter(p => {
+          // Keyword filter
+          const matchesKeyword = p.name.toLowerCase().includes(q) ||
+            p.group.toLowerCase().includes(q) ||
+            (p.blurb && p.blurb.toLowerCase().includes(q));
+
+          // Category filter
+          const matchesCategory = category === "all" || p.group.toLowerCase() === category.toLowerCase();
+
+          // Price filter
+          let matchesPrice = true;
+          if (price !== "any") {
+            const maxPrice = parseFloat(price);
+            matchesPrice = p.price <= maxPrice * 100;
+          }
+
+          return matchesKeyword && matchesCategory && matchesPrice;
+        });
+
+        renderDropdownResults(dropdown, matches, q);
       }
+    }
+  }
+
+  function renderHomepageResults(matches) {
+    const grid = document.getElementById("search-results-grid");
+    const countText = document.getElementById("search-results-count-text");
+    const emptyContainer = document.getElementById("search-empty-container");
+    
+    if (!grid) return;
+    
+    grid.innerHTML = "";
+    
+    if (matches.length === 0) {
+      grid.style.display = "none";
+      if (countText) countText.style.display = "none";
+      if (emptyContainer) {
+        emptyContainer.style.display = "block";
+        const clearBtn = emptyContainer.querySelector('[data-testid="clear-search"]');
+        if (clearBtn) {
+          clearBtn.onclick = () => {
+            searchInputs.forEach(input => input.value = "");
+            if (categoryFilter) categoryFilter.value = "all";
+            if (priceFilter) priceFilter.value = "any";
+            updateSearchAndFilters();
+          };
+        }
+      }
+    } else {
+      grid.style.display = "grid";
+      if (countText) {
+        countText.style.display = "block";
+        countText.textContent = `${matches.length} product${matches.length > 1 ? "s" : ""} found.`;
+      }
+      if (emptyContainer) emptyContainer.style.display = "none";
+      
+      matches.forEach(p => {
+        grid.appendChild(createSearchProductCard(p));
+      });
+    }
+  }
+
+  function renderDropdownResults(dropdown, matches, query) {
+    dropdown.innerHTML = "";
+    
+    if (matches.length === 0) {
+      const emptyDiv = document.createElement("div");
+      emptyDiv.className = "header-search-empty";
+      emptyDiv.setAttribute("data-testid", "search-empty");
+      emptyDiv.innerHTML = `
+        <span>No results found</span>
+        <button data-testid="clear-search">Clear</button>
+      `;
+      const clearBtn = emptyDiv.querySelector('[data-testid="clear-search"]');
+      if (clearBtn) {
+        clearBtn.onclick = (e) => {
+          e.stopPropagation();
+          searchInputs.forEach(input => input.value = "");
+          if (categoryFilter) categoryFilter.value = "all";
+          if (priceFilter) priceFilter.value = "any";
+          updateSearchAndFilters();
+        };
+      }
+      dropdown.appendChild(emptyDiv);
+    } else {
+      matches.forEach(p => {
+        const item = document.createElement("a");
+        item.className = "header-search-item";
+        item.href = `product.html?sku=${encodeURIComponent(p.sku)}`;
+        
+        const nameDiv = document.createElement("div");
+        nameDiv.className = "name";
+        nameDiv.textContent = p.name;
+        
+        const gpDiv = document.createElement("div");
+        gpDiv.className = "group-price";
+        gpDiv.innerHTML = `<span>${p.group}</span><span>${formatMoney(p.price)}</span>`;
+        
+        item.append(nameDiv, gpDiv);
+        dropdown.appendChild(item);
+      });
     }
   }
 
@@ -523,14 +620,19 @@
   });
 
   if (categoryFilter) {
-    categoryFilter.addEventListener("change", () => {
-      updateSearchAndFilters();
-    });
+    categoryFilter.addEventListener("change", updateSearchAndFilters);
+  }
+  if (priceFilter) {
+    priceFilter.addEventListener("change", updateSearchAndFilters);
   }
 
-  if (priceFilter) {
-    priceFilter.addEventListener("change", () => {
-      updateSearchAndFilters();
+  const filterToggle = document.getElementById("mobile-filter-toggle");
+  const filterOptions = document.getElementById("filter-options");
+  if (filterToggle && filterOptions) {
+    filterToggle.addEventListener("click", () => {
+      const expanded = filterToggle.getAttribute("aria-expanded") === "true";
+      filterToggle.setAttribute("aria-expanded", !expanded);
+      filterOptions.classList.toggle("open");
     });
   }
 
@@ -554,16 +656,19 @@
   // On page load, check URL params
   const urlParams = new URLSearchParams(window.location.search);
   const qParam = urlParams.get("q");
-  if (qParam) {
-    searchInputs.forEach(input => input.value = qParam);
-  }
   const categoryParam = urlParams.get("category");
-  if (categoryParam && categoryFilter) {
-    categoryFilter.value = categoryParam;
-  }
   const priceParam = urlParams.get("price");
-  if (priceParam && priceFilter) {
-    priceFilter.value = priceParam;
+
+  if (qParam || categoryParam || priceParam) {
+    if (qParam) {
+      searchInputs.forEach(input => input.value = qParam);
+    }
+    if (categoryParam && categoryFilter) {
+      categoryFilter.value = categoryParam;
+    }
+    if (priceParam && priceFilter) {
+      priceFilter.value = priceParam;
+    }
+    updateSearchAndFilters();
   }
-  updateSearchAndFilters();
 })();
