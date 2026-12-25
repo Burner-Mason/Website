@@ -293,7 +293,7 @@
 
       window.location.href = data.url;
     } catch (err) {
-      setMsg(err.message || "Something went wrong starting payment.", true);
+      setMsg("The payment page could not be opened. Please try again.", true);
       ratesBtn.disabled = false;
       ratesBtn.textContent = "Proceed to checkout";
     }
