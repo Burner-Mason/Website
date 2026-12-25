@@ -212,14 +212,17 @@
       const cancelBtn = e.target.closest('[data-testid="empty-cart-cancel"]');
       const yesBtn = e.target.closest('[data-testid="empty-cart-yes"]');
       if (emptyBtn) {
+        // Open the empty cart confirmation prompt
         promptOpen = true;
         renderCart();
       }
       if (cancelBtn) {
+        // Close prompt and keep current items
         promptOpen = false;
         renderCart();
       }
       if (yesBtn) {
+        // Empty the cart, close the prompt, and clear local storage
         promptOpen = false;
         BMCart.clear();
       }
