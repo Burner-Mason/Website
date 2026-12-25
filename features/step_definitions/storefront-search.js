@@ -70,7 +70,7 @@ async function getPage(world) {
   return world.page;
 }
 
-After({ tags: '@task:search-by-keyword' }, async function () {
+After(async function () {
   if (this.page) {
     await this.page.close();
     this.page = null;
