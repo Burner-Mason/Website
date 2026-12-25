@@ -261,6 +261,7 @@
   const searchInputs = document.querySelectorAll('[data-testid="search-input"]');
   const catalogContainer = document.querySelector('[data-testid="product-catalog"]');
   const searchResultsContainer = document.querySelector('[data-testid="search-results"]');
+  const heroSection = document.querySelector('[data-testid="hero-section"]');
 
   const formatMoney = (cents) => typeof window.bmMoney === "function" ? window.bmMoney(cents) : `$${(cents / 100).toFixed(2)}`;
   const getInitials = (name) => name.replace(/^Hand .*—\s*/, "").trim()[0] || name[0];
@@ -401,9 +402,15 @@
       if (query === "") {
         catalogContainer.style.display = "block";
         searchResultsContainer.style.display = "none";
+        if (heroSection) {
+          heroSection.style.display = "block";
+        }
       } else {
         catalogContainer.style.display = "none";
         searchResultsContainer.style.display = "block";
+        if (heroSection) {
+          heroSection.style.display = "none";
+        }
         
         const matches = (window.BM_CATALOG || []).filter(p => 
           p.name.toLowerCase().includes(query) ||

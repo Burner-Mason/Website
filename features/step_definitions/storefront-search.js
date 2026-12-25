@@ -116,6 +116,13 @@ Then('the search results display products matching {string}', async function (se
   const results = pageInstance.locator('[data-testid="search-results"]');
   await results.waitFor({ state: 'visible' });
   
+  // Verify hero section is hidden if present
+  const hero = pageInstance.locator('[data-testid="hero-section"]');
+  if (await hero.count() > 0) {
+    const visible = await hero.isVisible();
+    assert.ok(!visible, "Expected hero section to be hidden when search is active");
+  }
+  
   const dropdownItem = results.locator('.header-search-item');
   const dropdownCount = await dropdownItem.count();
   
@@ -148,6 +155,13 @@ Then('the search results display a friendly message stating no products match an
   
   const clearBtn = emptyContainer.locator('[data-testid="clear-search"]');
   await clearBtn.waitFor({ state: 'visible' });
+  
+  // Verify hero section is hidden if present
+  const hero = pageInstance.locator('[data-testid="hero-section"]');
+  if (await hero.count() > 0) {
+    const visible = await hero.isVisible();
+    assert.ok(!visible, "Expected hero section to be hidden when search empty state is active");
+  }
   
   const text = await emptyContainer.innerText();
   assert.ok(
