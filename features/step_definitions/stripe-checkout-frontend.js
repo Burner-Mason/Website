@@ -9,7 +9,7 @@ function parseTestId(id) {
   return id.replace(/^@testid:/, '').replace(/^"|\\\"$/g, '');
 }
 
-Given('I have items in my shopping cart and I am on the checkout page', function () {
+function initCheckoutPage(context) {
   const checkoutPath = path.join(__dirname, '../../docs/checkout.html');
   const checkoutHtml = fs.readFileSync(checkoutPath, 'utf8');
 
@@ -101,9 +101,9 @@ Given('I have items in my shopping cart and I am on the checkout page', function
   require('../../docs/js/theme.js');
 
   // Let's set up a spy/mock for fetch and location redirection!
-  this.requests = [];
+  context.requests = [];
   win.fetch = async (url, options) => {
-    this.requests.push({ url, options });
+    context.requests.push({ url, options });
     if (url.includes('rates')) {
       return {
         ok: true,
@@ -115,7 +115,7 @@ Given('I have items in my shopping cart and I am on the checkout page', function
       };
     }
     if (url.includes('checkout')) {
-      if (this.checkoutWillFail) {
+      if (context.checkoutWillFail) {
         return {
           ok: false,
           status: 500,
@@ -133,7 +133,7 @@ Given('I have items in my shopping cart and I am on the checkout page', function
   };
 
   // Map win.fetch to global.fetch in Node so checkout.js script can call it
-  this.originalFetch = global.fetch;
+  context.originalFetch = global.fetch;
   global.fetch = win.fetch;
 
   // Mock Stripe on window
@@ -151,9 +151,52 @@ Given('I have items in my shopping cart and I am on the checkout page', function
 
   require('../../docs/js/checkout.js');
 
-  this.window = winProxy;
-  this.jsdomWindow = win;
-  this.document = win.document;
+  context.window = winProxy;
+  context.jsdomWindow = win;
+  context.document = win.document;
+}
+
+async function submitForm(context) {
+  const win = context.window;
+  const doc = context.document;
+
+  const form = doc.querySelector(`[data-testid="checkout-form"]`);
+  assert.ok(form, `Form with data-testid="checkout-form" must exist`);
+
+  const submitBtn = doc.querySelector(`[data-testid="checkout-submit"]`);
+  assert.ok(submitBtn, `Submit button with data-testid="checkout-submit" must exist`);
+
+  // Fill in required address fields
+  form.querySelector('#name').value = "Alex Smith";
+  form.querySelector('#email').value = "alex@example.com";
+  form.querySelector('#line1').value = "123 Main St";
+  form.querySelector('#city').value = "San Francisco";
+  form.querySelector('#state').value = "CA";
+  form.querySelector('#zip').value = "94105";
+
+  // Simulate standard mouse click event
+  const clickEvent = new win.MouseEvent('click', { bubbles: true, cancelable: true });
+  submitBtn.dispatchEvent(clickEvent);
+
+  // Also dispatch submit event directly to form in JSDOM environments to be absolutely robust
+  const submitEvent = new win.Event('submit', { bubbles: true, cancelable: true });
+  form.dispatchEvent(submitEvent);
+
+  // Wait for the async chain (fetch rates -> post checkout -> redirect) to complete
+  for (let i = 0; i < 20; i++) {
+    const hasCheckoutReq = context.requests.some(r => r.url.includes('checkout') && r.options && r.options.method === "POST");
+    const hasRedirect = win.location.href.startsWith("https://checkout.stripe.com/");
+    if (hasCheckoutReq && (hasRedirect || context.checkoutWillFail)) {
+      // Small timeout to allow event queue to process error rendering
+      await new Promise(resolve => setTimeout(resolve, 10));
+      break;
+    }
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+}
+
+Given('I have items in my shopping cart and I am on the checkout page', function () {
+  initCheckoutPage(this);
 });
 
 When('I enter shipping details in {string} and click checkout submit button {string}', async function (formTestId, submitTestId) {
@@ -229,6 +272,35 @@ Then('the error message element {string} displays {string}', function (errorTest
   const element = this.document.querySelector(`[data-testid="${cleanId}"]`);
   assert.ok(element, `Expected to find element with data-testid="${cleanId}"`);
   assert.strictEqual(element.textContent.trim(), expectedMessage);
+});
+
+// Story (PRD) Scenario Step Definitions
+Given('I have items in my cart and valid shipping address and method selected', function () {
+  initCheckoutPage(this);
+});
+
+When('I submit the checkout form or proceed to payment', async function () {
+  await submitForm(this);
+});
+
+Then("the browser redirects to Stripe's hosted payment page URL provided by the checkout service", function () {
+  assert.ok(this.window.location.href.startsWith("https://checkout.stripe.com/"), `Expected redirection to Stripe, but got: ${this.window.location.href}`);
+});
+
+Given('I am on the checkout page', function () {
+  initCheckoutPage(this);
+});
+
+When('the checkout service returns an error response', async function () {
+  this.checkoutWillFail = true;
+  await submitForm(this);
+});
+
+Then('I remain on the checkout page and a descriptive error message is displayed', function () {
+  assert.strictEqual(this.window.location.href, "http://localhost/checkout.html");
+  const element = this.document.querySelector('[data-testid="checkout-error"]');
+  assert.ok(element, 'Expected to find element with data-testid="checkout-error"');
+  assert.strictEqual(element.textContent.trim(), "The payment page could not be opened. Please try again.");
 });
 
 After(function () {
