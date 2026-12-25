@@ -124,6 +124,7 @@
       const progressContainer = drawer.querySelector('[data-testid="shipping-progress-container"]');
       if (!lines.length) {
         promptOpen = false;
+        drawer.classList.add("empty-cart");
         itemsEl.innerHTML = `<p class="empty" data-testid="cart-empty-message">Your cart is empty.</p>`;
         footerEl.innerHTML = "";
         if (progressContainer) {
@@ -131,6 +132,8 @@
         }
         return;
       }
+
+      drawer.classList.remove("empty-cart");
 
       let html = `<button class="btn quiet-empty" data-testid="empty-cart-btn" type="button">Empty cart</button>`;
       if (promptOpen) {

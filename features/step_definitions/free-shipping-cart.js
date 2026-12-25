@@ -261,6 +261,9 @@ Then('every item is removed from my cart', async function () {
   await items.first().waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
   const count = await items.count();
   assert.strictEqual(count, 0, "Cart items should be removed");
+
+  const drawerClass = await page.locator('#drawer').getAttribute('class');
+  assert.ok(drawerClass.includes('empty-cart'), "Drawer should have 'empty-cart' class when empty");
 });
 
 Then('the cart displays {string}', async function (expectedText) {
@@ -290,4 +293,7 @@ Then('the cart remains empty after page reload', async function () {
 
   const cartValue = await page.evaluate(() => localStorage.getItem("bm_cart_v1"));
   assert.ok(!cartValue || cartValue === "{}" || JSON.parse(cartValue) === null, "Cart state in localStorage should be empty");
+
+  const drawerClass = await page.locator('#drawer').getAttribute('class');
+  assert.ok(drawerClass.includes('empty-cart'), "Drawer should still have 'empty-cart' class after reload");
 });
