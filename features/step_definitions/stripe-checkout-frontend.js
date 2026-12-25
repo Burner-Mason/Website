@@ -15,8 +15,7 @@ Given('I have items in my shopping cart and I am on the checkout page', function
 
   const domOpts = {
     url: "http://localhost/checkout.html",
-    runScripts: "dangerously",
-    resources: "usable"
+    runScripts: "dangerously"
   };
   const jsdom = new JSDOM(checkoutHtml, domOpts);
   const win = jsdom.window;
@@ -116,6 +115,13 @@ Given('I have items in my shopping cart and I am on the checkout page', function
       };
     }
     if (url.includes('checkout')) {
+      if (this.checkoutWillFail) {
+        return {
+          ok: false,
+          status: 500,
+          json: async () => ({ error: "Stripe service failed" })
+        };
+      }
       return {
         ok: true,
         json: async () => ({
@@ -183,7 +189,9 @@ When('I enter shipping details in {string} and click checkout submit button {str
   for (let i = 0; i < 20; i++) {
     const hasCheckoutReq = this.requests.some(r => r.url.includes('checkout') && r.options && r.options.method === "POST");
     const hasRedirect = win.location.href.startsWith("https://checkout.stripe.com/");
-    if (hasCheckoutReq && hasRedirect) {
+    if (hasCheckoutReq && (hasRedirect || this.checkoutWillFail)) {
+      // Small timeout to allow event queue to process error rendering
+      await new Promise(resolve => setTimeout(resolve, 10));
       break;
     }
     await new Promise(resolve => setTimeout(resolve, 50));
@@ -206,6 +214,21 @@ Then('the browser calls the Stripe checkout backend function', function () {
 Then('redirects me to the Stripe secure payment page', function () {
   const win = this.window;
   assert.ok(win.location.href.startsWith("https://checkout.stripe.com/"), `Expected redirection to Stripe, but got: ${win.location.href}`);
+});
+
+Given('the Stripe checkout backend function will fail', function () {
+  this.checkoutWillFail = true;
+});
+
+Then('I remain on the checkout page', function () {
+  assert.strictEqual(this.window.location.href, "http://localhost/checkout.html");
+});
+
+Then('the error message element {string} displays {string}', function (errorTestId, expectedMessage) {
+  const cleanId = parseTestId(errorTestId);
+  const element = this.document.querySelector(`[data-testid="${cleanId}"]`);
+  assert.ok(element, `Expected to find element with data-testid="${cleanId}"`);
+  assert.strictEqual(element.textContent.trim(), expectedMessage);
 });
 
 After(function () {
