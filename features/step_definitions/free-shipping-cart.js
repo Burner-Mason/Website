@@ -129,3 +129,128 @@ Then('the shipping progress indicator is not displayed', async function () {
   const isHidden = await container.isHidden();
   assert.ok(isHidden, 'The shipping progress container should be hidden or not displayed');
 });
+
+Given('my cart has at least one item', async function () {
+  await startServer();
+  await startBrowser();
+  await page.goto(`http://127.0.0.1:${PORT}/index.html`);
+  await page.evaluate(() => {
+    localStorage.setItem("bm_cart_v1", JSON.stringify({
+      "balm-summer": 1
+    }));
+  });
+  await page.reload();
+});
+
+When('I open the cart drawer', async function () {
+  const openCartBtn = page.locator('#open-cart');
+  await openCartBtn.waitFor({ state: 'visible' });
+  await openCartBtn.click();
+  const drawer = page.locator('#drawer');
+  await drawer.waitFor({ state: 'visible' });
+});
+
+Then('an empty cart button with text "Empty cart" is displayed', async function () {
+  const btn = page.locator('[data-testid="empty-cart-btn"]');
+  await btn.waitFor({ state: 'visible' });
+  const text = await btn.textContent();
+  assert.strictEqual(text.trim(), "Empty cart");
+});
+
+Then('the empty cart button is not displayed', async function () {
+  const btn = page.locator('[data-testid="empty-cart-btn"]');
+  const isHidden = await btn.isHidden();
+  assert.ok(isHidden, "Empty cart button should not be displayed");
+});
+
+Given('my cart has at least one item and I am viewing the cart drawer', async function () {
+  await startServer();
+  await startBrowser();
+  await page.goto(`http://127.0.0.1:${PORT}/index.html`);
+  await page.evaluate(() => {
+    localStorage.setItem("bm_cart_v1", JSON.stringify({
+      "balm-summer": 1
+    }));
+  });
+  await page.reload();
+  const openCartBtn = page.locator('#open-cart');
+  await openCartBtn.waitFor({ state: 'visible' });
+  await openCartBtn.click();
+  const drawer = page.locator('#drawer');
+  await drawer.waitFor({ state: 'visible' });
+});
+
+When('I press the empty cart button', async function () {
+  const btn = page.locator('[data-testid="empty-cart-btn"]');
+  await btn.waitFor({ state: 'visible' });
+  await btn.click();
+});
+
+Then('a confirmation prompt appears with text "Remove everything from your cart?"', async function () {
+  const prompt = page.locator('[data-testid="empty-cart-prompt"]');
+  await prompt.waitFor({ state: 'visible' });
+  const text = await prompt.textContent();
+  assert.ok(text.includes("Remove everything from your cart?"));
+});
+
+Then('two options are shown: "Yes, empty it" and "Keep my items"', async function () {
+  const yesBtn = page.locator('[data-testid="empty-cart-yes"]');
+  await yesBtn.waitFor({ state: 'visible' });
+  const yesText = await yesBtn.textContent();
+  assert.strictEqual(yesText.trim(), "Yes, empty it");
+
+  const cancelBtn = page.locator('[data-testid="empty-cart-cancel"]');
+  await cancelBtn.waitFor({ state: 'visible' });
+  const cancelText = await cancelBtn.textContent();
+  assert.strictEqual(cancelText.trim(), "Keep my items");
+});
+
+Given('the empty cart confirmation prompt is open', async function () {
+  await startServer();
+  await startBrowser();
+  await page.goto(`http://127.0.0.1:${PORT}/index.html`);
+  await page.evaluate(() => {
+    localStorage.setItem("bm_cart_v1", JSON.stringify({
+      "balm-summer": 1
+    }));
+  });
+  await page.reload();
+  const openCartBtn = page.locator('#open-cart');
+  await openCartBtn.waitFor({ state: 'visible' });
+  await openCartBtn.click();
+  const btn = page.locator('[data-testid="empty-cart-btn"]');
+  await btn.waitFor({ state: 'visible' });
+  await btn.click();
+  const prompt = page.locator('[data-testid="empty-cart-prompt"]');
+  await prompt.waitFor({ state: 'visible' });
+});
+
+When(/^I press "([^"]+)"$/, async function (buttonText) {
+  if (buttonText === "Keep my items") {
+    const cancelBtn = page.locator('[data-testid="empty-cart-cancel"]');
+    await cancelBtn.waitFor({ state: 'visible' });
+    await cancelBtn.click();
+  } else if (buttonText === "Yes, empty it") {
+    const yesBtn = page.locator('[data-testid="empty-cart-yes"]');
+    await yesBtn.waitFor({ state: 'visible' });
+    await yesBtn.click();
+  } else {
+    throw new Error(`Unknown button: ${buttonText}`);
+  }
+});
+
+Then('the confirmation prompt closes', async function () {
+  const prompt = page.locator('[data-testid="empty-cart-prompt"]');
+  await prompt.waitFor({ state: 'hidden' });
+  const isHidden = await prompt.isHidden();
+  assert.ok(isHidden, "Confirmation prompt should be hidden");
+});
+
+Then('my cart items remain unchanged', async function () {
+  const items = page.locator('[data-testid="cart-item"]');
+  const count = await items.count();
+  assert.ok(count > 0, "Cart items should remain unchanged");
+
+  const cartValue = await page.evaluate(() => localStorage.getItem("bm_cart_v1"));
+  assert.ok(cartValue && cartValue.includes("balm-summer"), "Cart state in localStorage should remain unchanged");
+});

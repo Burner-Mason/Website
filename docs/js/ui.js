@@ -86,6 +86,7 @@
     const footerEl = document.getElementById("cart-footer");
     const openBtn = document.getElementById("open-cart");
     const closeBtn = document.getElementById("close-cart");
+    let promptOpen = false;
 
     const open = () => {
       drawer.classList.add("open");
@@ -122,7 +123,8 @@
 
       const progressContainer = drawer.querySelector('[data-testid="shipping-progress-container"]');
       if (!lines.length) {
-        itemsEl.innerHTML = `<p class="empty">Your cart is empty.</p>`;
+        promptOpen = false;
+        itemsEl.innerHTML = `<p class="empty" data-testid="cart-empty-message">Your cart is empty.</p>`;
         footerEl.innerHTML = "";
         if (progressContainer) {
           progressContainer.style.display = "none";
@@ -130,7 +132,19 @@
         return;
       }
 
-      itemsEl.innerHTML = lines
+      let html = `<button class="btn quiet-empty" data-testid="empty-cart-btn" type="button">Empty cart</button>`;
+      if (promptOpen) {
+        html += `
+      <div class="confirmation-prompt" data-testid="empty-cart-prompt">
+        <p>Remove everything from your cart?</p>
+        <div class="prompt-actions">
+          <button class="btn" data-testid="empty-cart-yes" type="button">Yes, empty it</button>
+          <button class="btn btn-secondary" data-testid="empty-cart-cancel" type="button">Keep my items</button>
+        </div>
+      </div>`;
+      }
+
+      html += lines
         .map(
           (l) => {
             let breakdown = "";
@@ -142,7 +156,7 @@
               breakdown = `<div class="constituent-breakdown" style="font-size: 0.85em; opacity: 0.8; margin-top: 4px;">Includes: ${names.join(", ")}</div>`;
             }
             return `
-        <div class="line">
+        <div class="line" data-testid="cart-item">
           <span class="name">${l.name}${breakdown}</span>
           <span class="lt">${bmMoney(l.lineTotal)}</span>
           <div class="qty">
@@ -155,6 +169,8 @@
           }
         )
         .join("");
+
+      itemsEl.innerHTML = html;
 
       const subtotal = BMCart.subtotal();
       const threshold = window.BM_CONFIG.FREE_SHIPPING_THRESHOLD;
@@ -191,6 +207,22 @@
       if (inc) BMCart.add(inc.dataset.inc, 1);
       if (dec) BMCart.add(dec.dataset.dec, -1);
       if (rm) BMCart.remove(rm.dataset.rm);
+
+      const emptyBtn = e.target.closest('[data-testid="empty-cart-btn"]');
+      const cancelBtn = e.target.closest('[data-testid="empty-cart-cancel"]');
+      const yesBtn = e.target.closest('[data-testid="empty-cart-yes"]');
+      if (emptyBtn) {
+        promptOpen = true;
+        renderCart();
+      }
+      if (cancelBtn) {
+        promptOpen = false;
+        renderCart();
+      }
+      if (yesBtn) {
+        promptOpen = false;
+        BMCart.clear();
+      }
     });
 
     document.addEventListener("bm:cart-changed", renderCart);
