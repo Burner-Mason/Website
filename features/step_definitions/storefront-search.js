@@ -172,3 +172,52 @@ Then('the search results display a friendly message stating no products match an
     `Expected friendly empty message, got: ${text}`
   );
 });
+
+Given('I have active search results or catalog items displayed', async function () {
+  const pageInstance = await getPage(this);
+  await pageInstance.goto(`http://127.0.0.1:${PORT}/index.html`);
+  const input = pageInstance.locator('[data-testid="search-input"]');
+  await input.waitFor({ state: 'visible' });
+});
+
+When('I select the {string} category filter', async function (category) {
+  const pageInstance = await getPage(this);
+  const filter = pageInstance.locator('[data-testid="category-filter"]');
+  await filter.waitFor({ state: 'visible' });
+  await filter.selectOption(category);
+});
+
+Then(/^only products belonging to the (.+?) category are displayed$/, async function (category) {
+  const pageInstance = await getPage(this);
+  const resultsContainer = pageInstance.locator('[data-testid="search-results"]');
+  await resultsContainer.waitFor({ state: 'visible' });
+  const cards = resultsContainer.locator('[data-testid="search-product-card"]');
+  const count = await cards.count();
+  assert.ok(count > 0, `Expected some product cards to be displayed for category "${category}", got 0`);
+  for (let i = 0; i < count; i++) {
+    const card = cards.nth(i);
+    const displayedCategory = await card.getAttribute('data-category');
+    assert.strictEqual(displayedCategory, category, `Expected product to belong to category "${category}", but got "${displayedCategory}"`);
+  }
+});
+
+When(/^I set the maximum price filter to \$(\d+)$/, async function (maxPrice) {
+  const pageInstance = await getPage(this);
+  const filter = pageInstance.locator('[data-testid="price-filter"]');
+  await filter.waitFor({ state: 'visible' });
+  await filter.selectOption(String(maxPrice));
+});
+
+Then(/^only products priced at or below \$(\d+) are displayed$/, async function (maxPrice) {
+  const pageInstance = await getPage(this);
+  const resultsContainer = pageInstance.locator('[data-testid="search-results"]');
+  await resultsContainer.waitFor({ state: 'visible' });
+  const cards = resultsContainer.locator('[data-testid="search-product-card"]');
+  const count = await cards.count();
+  assert.ok(count > 0, `Expected some product cards to be displayed for price limit $${maxPrice}, got 0`);
+  for (let i = 0; i < count; i++) {
+    const card = cards.nth(i);
+    const displayedPriceCents = parseInt(await card.getAttribute('data-price'), 10);
+    assert.ok(displayedPriceCents <= maxPrice * 100, `Expected product price to be <= $${maxPrice} (${maxPrice * 100} cents), but got ${displayedPriceCents} cents`);
+  }
+});

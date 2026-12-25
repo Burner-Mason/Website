@@ -77,6 +77,29 @@
   </section>
 
   <main>
+    <!-- Storefront Filters Bar -->
+    <div class="filters-bar" data-od-id="filters-bar">
+      <div class="wrap editorial-container filters-wrap">
+        <div class="filter-group" data-od-id="category-filter-group">
+          <label for="category-filter" class="filter-label">Category</label>
+          <select id="category-filter" data-testid="category-filter" class="filter-select">
+            <option value="all">All Categories</option>
+            <option value="Lips">Lips</option>
+            <option value="Hands">Hands</option>
+            <option value="Glow Sets">Glow Sets</option>
+          </select>
+        </div>
+        <div class="filter-group" data-od-id="price-filter-group">
+          <label for="price-filter" class="filter-label">Max Price</label>
+          <select id="price-filter" data-testid="price-filter" class="filter-select">
+            <option value="any">Any Price</option>
+            <option value="10">Under $10</option>
+            <option value="20">Under $20</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
     <div data-testid="product-catalog">
     <section class="editorial-section bg-pastel-cream" id="glow-sets" data-testid="glow-bundles-section" data-od-id="section-glow-sets">
       <div class="wrap editorial-container">
