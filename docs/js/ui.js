@@ -420,8 +420,9 @@
     }
   }
 
-  function handleSearchAndFilter() {
-    const q = (searchInputs[0] ? searchInputs[0].value.trim().toLowerCase() : "");
+  function updateSearchAndFilters() {
+    const rawQuery = (document.querySelector('[data-testid="search-input"]')?.value || "").trim();
+    const q = rawQuery.toLowerCase();
     const category = (categoryFilter ? categoryFilter.value : "all");
     const price = (priceFilter ? priceFilter.value : "any");
 
@@ -437,12 +438,18 @@
     if (catalogContainer && searchResultsContainer) {
       // Sync URL query parameters without reloading
       const params = new URLSearchParams();
-      if (q) params.set("q", q);
-      if (category !== "all") params.set("category", category);
-      if (price !== "any") params.set("price", price);
-      
-      const newSearch = params.toString() ? "?" + params.toString() : window.location.pathname;
-      history.replaceState(null, "", newSearch);
+      if (rawQuery) {
+        params.set("q", rawQuery);
+      }
+      if (category && category !== "all") {
+        params.set("category", category);
+      }
+      if (price && price !== "any") {
+        params.set("price", price);
+      }
+      const queryString = params.toString() ? "?" + params.toString() : "";
+      const newUrl = window.location.pathname + queryString;
+      history.replaceState(null, "", newUrl);
 
       if (isDefaultState) {
         catalogContainer.style.display = "block";
@@ -541,7 +548,7 @@
             searchInputs.forEach(input => input.value = "");
             if (categoryFilter) categoryFilter.value = "all";
             if (priceFilter) priceFilter.value = "any";
-            handleSearchAndFilter();
+            updateSearchAndFilters();
           };
         }
       }
@@ -577,7 +584,7 @@
           searchInputs.forEach(input => input.value = "");
           if (categoryFilter) categoryFilter.value = "all";
           if (priceFilter) priceFilter.value = "any";
-          handleSearchAndFilter();
+          updateSearchAndFilters();
         };
       }
       dropdown.appendChild(emptyDiv);
@@ -608,15 +615,15 @@
           input.value = e.target.value;
         }
       });
-      handleSearchAndFilter();
+      updateSearchAndFilters();
     });
   });
 
   if (categoryFilter) {
-    categoryFilter.addEventListener("change", handleSearchAndFilter);
+    categoryFilter.addEventListener("change", updateSearchAndFilters);
   }
   if (priceFilter) {
-    priceFilter.addEventListener("change", handleSearchAndFilter);
+    priceFilter.addEventListener("change", updateSearchAndFilters);
   }
 
   const filterToggle = document.getElementById("mobile-filter-toggle");
@@ -642,7 +649,7 @@
       searchInputs.forEach(input => input.value = "");
       if (categoryFilter) categoryFilter.value = "all";
       if (priceFilter) priceFilter.value = "any";
-      handleSearchAndFilter();
+      updateSearchAndFilters();
     });
   }
 
@@ -662,6 +669,6 @@
     if (priceParam && priceFilter) {
       priceFilter.value = priceParam;
     }
-    handleSearchAndFilter();
+    updateSearchAndFilters();
   }
 })();
