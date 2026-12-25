@@ -344,6 +344,25 @@ a:hover { color: var(--clay-deep); }
 .soon-big .soon-label { font-size: 28px; }
 @keyframes soon-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @media (prefers-reduced-motion: reduce) { .soon-mark { animation: none; } }
+
+.coming-soon-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: var(--clay-deep);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-family: system-ui, -apple-system, sans-serif;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 5;
+  pointer-events: none;
+}
+
 .card .mark {
   width: 44px; height: 44px;
   border: 1px solid var(--clay); border-radius: 999px;
