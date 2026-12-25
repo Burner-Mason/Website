@@ -420,9 +420,6 @@
     }
   }
 
-  const categoryFilter = document.querySelector('[data-testid="category-filter"]');
-  const priceFilter = document.querySelector('[data-testid="price-filter"]');
-
   function handleSearchAndFilter() {
     const q = (searchInputs[0] ? searchInputs[0].value.trim().toLowerCase() : "");
     const category = (categoryFilter ? categoryFilter.value : "all");
