@@ -254,3 +254,46 @@ Then('my cart items remain unchanged', async function () {
   const cartValue = await page.evaluate(() => localStorage.getItem("bm_cart_v1"));
   assert.ok(cartValue && cartValue.includes("balm-summer"), "Cart state in localStorage should remain unchanged");
 });
+
+Then('every item is removed from my cart', async function () {
+  const items = page.locator('[data-testid="cart-item"]');
+  // Wait for the items to be detached/removed
+  await items.first().waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
+  const count = await items.count();
+  assert.strictEqual(count, 0, "Cart items should be removed");
+
+  const drawerClass = await page.locator('#drawer').getAttribute('class');
+  assert.ok(drawerClass.includes('empty-cart'), "Drawer should have 'empty-cart' class when empty");
+});
+
+Then('the cart displays {string}', async function (expectedText) {
+  const emptyMsgEl = page.locator('[data-testid="cart-empty-message"]');
+  await emptyMsgEl.waitFor({ state: 'visible' });
+  const text = await emptyMsgEl.textContent();
+  assert.strictEqual(text.trim(), expectedText);
+});
+
+Then('the header cart count shows {int}', async function (expectedCount) {
+  const countEl = page.locator('[data-testid="header-cart-count"]');
+  await countEl.waitFor({ state: 'visible' });
+  const text = await countEl.textContent();
+  assert.strictEqual(parseInt(text.trim(), 10), expectedCount);
+});
+
+Then('the cart remains empty after page reload', async function () {
+  await page.reload();
+  const emptyMsgEl = page.locator('[data-testid="cart-empty-message"]');
+  await emptyMsgEl.waitFor({ state: 'visible' });
+  const text = await emptyMsgEl.textContent();
+  assert.strictEqual(text.trim(), "Your cart is empty.");
+
+  const items = page.locator('[data-testid="cart-item"]');
+  const count = await items.count();
+  assert.strictEqual(count, 0, "Cart items should still be removed after reload");
+
+  const cartValue = await page.evaluate(() => localStorage.getItem("bm_cart_v1"));
+  assert.ok(!cartValue || cartValue === "{}" || JSON.parse(cartValue) === null, "Cart state in localStorage should be empty");
+
+  const drawerClass = await page.locator('#drawer').getAttribute('class');
+  assert.ok(drawerClass.includes('empty-cart'), "Drawer should still have 'empty-cart' class after reload");
+});
