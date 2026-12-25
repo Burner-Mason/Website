@@ -206,7 +206,10 @@
   async function onExConfirm(event) {
     try {
       const { error: submitError } = await exElements.submit();
-      if (submitError) return exMsg(submitError.message, true);
+      if (submitError) {
+        setMsg("The payment page could not be opened. Please try again.", true);
+        return;
+      }
 
       const sa = event.shippingAddress || {};
       const aa = sa.address || {};
@@ -222,18 +225,15 @@
         body: JSON.stringify({ items: BMCart.payload(), address, shippingRateId: exRateId }),
       });
       const data = await res.json();
-      if (!res.ok || !data.clientSecret) throw new Error(data.error || "Could not start payment.");
+      if (!res.ok || !data.url) throw new Error();
 
-      const { error } = await getStripe().confirmPayment({
-        elements: exElements,
-        clientSecret: data.clientSecret,
-        confirmParams: { return_url: location.origin + "/success.html" },
-        redirect: "if_required",
-      });
-      if (error) return exMsg(error.message || "Payment failed. Please try again.", true);
-      window.location.href = "success.html";
+      const totalMsgEl = document.querySelector('[data-testid="order-total-message"]');
+      if (totalMsgEl) {
+        totalMsgEl.textContent = "Taking you to Stripe to pay " + bmMoney(data.amount);
+      }
+      window.location.href = data.url;
     } catch (e) {
-      exMsg(e.message || "Payment failed. Please try again.", true);
+      setMsg("The payment page could not be opened. Please try again.", true);
     }
   }
 
@@ -288,9 +288,13 @@
 
       const data = await res.json();
       if (!res.ok || !data.url) {
-        throw new Error(data.error || "Could not start payment session.");
+        throw new Error();
       }
 
+      const totalMsgEl = document.querySelector('[data-testid="order-total-message"]');
+      if (totalMsgEl) {
+        totalMsgEl.textContent = "Taking you to Stripe to pay " + bmMoney(data.amount);
+      }
       window.location.href = data.url;
     } catch (err) {
       setMsg("The payment page could not be opened. Please try again.", true);
@@ -299,98 +303,9 @@
     }
   });
 
-  function renderRates(rates) {
-    const list = $("rates-list");
-    list.innerHTML = "";
-    rates.forEach((rate, i) => {
-      const label = document.createElement("label");
-      label.className = "rate";
-      label.setAttribute("data-testid", "shipping-rate-selector");
-      const input = document.createElement("input");
-      input.type = "radio"; input.name = "shiprate"; input.value = rate.id;
-      input.setAttribute("data-testid", "shipping-rate-selector");
-      const meta = document.createElement("div");
-      meta.className = "meta";
-      const svc = document.createElement("div"); svc.className = "svc"; svc.textContent = rate.label;
-      meta.appendChild(svc);
-      if (rate.eta) { const eta = document.createElement("div"); eta.className = "eta"; eta.textContent = rate.eta; meta.appendChild(eta); }
-      const amt = document.createElement("span"); amt.className = "amt"; amt.textContent = rate.amount === 0 ? "Free" : bmMoney(rate.amount);
-      label.append(input, meta, amt);
-      input.addEventListener("change", () => {
-        document.querySelectorAll(".rate").forEach((r) => r.classList.remove("sel"));
-        label.classList.add("sel");
-        selectedRate = { id: rate.id, amount: rate.amount, label: rate.label };
-        renderTotals();
-        resetPayment();
-      });
-      list.appendChild(label);
-      if (i === 0) input.click();
-    });
-    $("rates-section").hidden = false;
-  }
-
-  $("pay-btn").addEventListener("click", async () => {
-    if (!selectedRate) return;
-    const payBtn = $("pay-btn");
-    payBtn.disabled = true;
-    payBtn.innerHTML = `<span class="spinner"></span> Loading payment…`;
-    setMsg("");
-    try {
-      const res = await fetch(CHECKOUT_URL, {
-        method: "POST", headers: JSON_H,
-        body: JSON.stringify({ items: BMCart.payload(), address: readAddress(), shippingRateId: selectedRate.id }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.clientSecret) throw new Error(data.error || "Could not start payment.");
-      await mountCard(data.clientSecret, data.amount);
-      payBtn.hidden = true;
-    } catch (err) {
-      setMsg(err.message || "Something went wrong starting payment.", true);
-      payBtn.disabled = false;
-      payBtn.textContent = "Continue to payment";
-    }
-  });
-
-  async function mountCard(clientSecret, amount) {
-    elements = getStripe().elements({ clientSecret, appearance: appearance() });
-    paymentEl = elements.create("payment", { layout: "tabs" });
-    paymentEl.mount("#payment-element");
-    const submit = $("submit-payment");
-    submit.disabled = false;
-    submit.textContent = amount != null ? `Pay ${bmMoney(amount)}` : "Pay";
-    submit.onclick = () => confirmCard();
-    $("payment-section").hidden = false;
-    $("payment-section").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  async function confirmCard() {
-    if (paying || !elements) return;
-    paying = true;
-    const submit = $("submit-payment");
-    submit.disabled = true;
-    submit.innerHTML = `<span class="spinner"></span> Processing…`;
-    payMsg("");
-    const { error, paymentIntent } = await getStripe().confirmPayment({
-      elements,
-      confirmParams: { return_url: location.origin + "/success.html" },
-      redirect: "if_required",
-    });
-    if (error) {
-      payMsg(error.message || "Payment failed. Please try another method.", true);
-      submit.disabled = false; submit.textContent = "Pay"; paying = false;
-      return;
-    }
-    if (paymentIntent && (paymentIntent.status === "succeeded" || paymentIntent.status === "processing")) {
-      window.location.href = "success.html";
-      return;
-    }
-    payMsg("Payment couldn't be completed (" + (paymentIntent ? paymentIntent.status : "unknown") + ").", true);
-    submit.disabled = false; submit.textContent = "Pay"; paying = false;
-  }
-
   // Pre-warm the Cloud Run functions on page load so a cold start doesn't
   // freeze the Apple Pay / Google Pay sheet while it waits for live shipping
-  // rates (and then the PaymentIntent). Fire-and-forget; no-cors so the GET
+  // rates. Fire-and-forget; no-cors so the GET
   // (which the functions answer 405 to) never trips CORS — the point is only
   // to spin the instances up before the wallet flow needs them.
   function warmBackends() {

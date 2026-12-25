@@ -129,7 +129,8 @@ async function initCheckoutPage(context) {
         }
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({
-          url: "https://checkout.stripe.com/pay/mock_session_abc123"
+          url: "https://checkout.stripe.com/pay/mock_session_abc123",
+          amount: 3299
         }));
         return;
       }
@@ -180,14 +181,23 @@ async function initCheckoutPage(context) {
   win.fetch = nativeFetch;
 
   // Mock Stripe on window
+  win._stripeOnHandlers = {};
+  win._stripeElementsMock = {
+    submit: async () => ({ error: null })
+  };
   win.Stripe = function() {
     return {
-      elements: () => ({
-        create: () => ({
-          mount: () => {},
-          on: () => {},
-        })
-      })
+      elements: function(opts) {
+        return win._stripeElementsMock;
+      }
+    };
+  };
+  win._stripeElementsMock.create = function(type, opts) {
+    return {
+      mount: function(selector) {},
+      on: function(event, handler) {
+        win._stripeOnHandlers[event] = handler;
+      }
     };
   };
   global.Stripe = win.Stripe;
@@ -344,6 +354,66 @@ Then('I remain on the checkout page and a descriptive error message is displayed
   const element = this.document.querySelector('[data-testid="checkout-error"]');
   assert.ok(element, 'Expected to find element with data-testid="checkout-error"');
   assert.strictEqual(element.textContent.trim(), "The payment page could not be opened. Please try again.");
+});
+
+Given('I have items in my cart and I am on the checkout page', async function () {
+  await initCheckoutPage(this);
+});
+
+When('I trigger the express checkout button', async function () {
+  const win = this.window;
+  const confirmHandler = win._stripeOnHandlers["confirm"];
+  assert.ok(confirmHandler, "Express checkout confirm handler must be registered");
+  
+  await confirmHandler({
+    shippingAddress: {
+      name: "Alex Smith",
+      address: {
+        line1: "123 Main St",
+        city: "San Francisco",
+        state: "CA",
+        postal_code: "94105",
+        country: "US"
+      }
+    },
+    billingDetails: {
+      email: "alex@example.com"
+    }
+  });
+
+  // Wait for the async checkout redirect to complete
+  for (let i = 0; i < 20; i++) {
+    const hasRedirect = win.location.href.startsWith("https://checkout.stripe.com/");
+    if (hasRedirect || this.checkoutWillFail) {
+      await new Promise(resolve => setTimeout(resolve, 10));
+      break;
+    }
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+});
+
+Then("the page displays a message showing the order total before redirecting to Stripe's payment page", function () {
+  const doc = this.document;
+  const win = this.window;
+  
+  const element = doc.querySelector('[data-testid="order-total-message"]');
+  assert.ok(element, 'Expected to find element with data-testid="order-total-message"');
+  
+  const expectedFormattedAmount = "$32.99";
+  assert.ok(element.textContent.includes(expectedFormattedAmount), `Expected element text "${element.textContent}" to contain "${expectedFormattedAmount}"`);
+  
+  assert.ok(win.location.href.startsWith("https://checkout.stripe.com/"), `Expected redirection to Stripe, but got: ${win.location.href}`);
+});
+
+When('I submit the checkout form', async function () {
+  await submitForm(this);
+});
+
+Then('I remain on the checkout page and the error message element displays {string}', function (expectedMsg) {
+  assert.strictEqual(this.window.location.href, "http://localhost/checkout.html");
+  const element = this.document.querySelector('[data-testid="checkout-error"]');
+  assert.ok(element, 'Expected to find element with data-testid="checkout-error"');
+  assert.strictEqual(element.textContent.trim(), expectedMsg);
 });
 
 After(function () {
