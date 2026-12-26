@@ -19,6 +19,40 @@
   <link rel="stylesheet" href="assets/styles.css" />
   <!-- Stripe.js (must be loaded from js.stripe.com — never bundled/self-hosted). -->
   <script src="https://js.stripe.com/v3/"></script>
+  <style>
+    .gift-section {
+      background: #fff0f5;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255, 42, 117, 0.2);
+    }
+    .gift-checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .gift-message-display-box {
+      background: #e6f9fa;
+      border: 1px dashed var(--color-secondary);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: #1a1a1a;
+    }
+    /* In dark mode, let's keep text readable in the display box and keep the pink background readable too */
+    [data-theme="dark"] .gift-section {
+      background: #25121c;
+      border-color: rgba(255, 42, 117, 0.4);
+    }
+    [data-theme="dark"] .gift-message-display-box {
+      background: #10252b;
+      color: #f0f0f2;
+    }
+  </style>
 </head>
 <body class="bg-cream editorial-body font-modern-sans">
   <header class="site-header">
@@ -96,13 +130,16 @@
               </div>
             </div>
 
-            <div class="field" style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
-              <input type="checkbox" id="gift-checkbox" data-testid="gift-checkbox" style="width: auto; margin: 0;" />
-              <label for="gift-checkbox" style="margin: 0; font-size: 14px; cursor: pointer; display: inline;">This is a gift</label>
-            </div>
-            <div class="field" id="gift-message-container" style="display: none; margin-bottom: 16px;">
-              <label for="gift-message-input">Gift message</label>
-              <input id="gift-message-input" data-testid="gift-message-input" maxlength="200" placeholder="Enter your gift message..." />
+            <!-- Gift Messaging Section -->
+            <div class="gift-section">
+              <label class="gift-checkbox-label" for="gift-checkbox">
+                <input type="checkbox" id="gift-checkbox" data-testid="gift-checkbox" style="width: auto; margin: 0;" />
+                This is a gift
+              </label>
+              <div class="field" id="gift-message-container" style="display: none; margin-top: 12px; margin-bottom: 0;">
+                <label for="gift-message-input" style="display: block; margin-bottom: 6px;">Gift message (max 200 characters)</label>
+                <textarea id="gift-message-input" data-testid="gift-message-input" rows="3" maxlength="200" placeholder="Write a personal note for the recipient..."></textarea>
+              </div>
             </div>
 
             <button type="submit" class="btn" id="rates-btn" data-testid="checkout-submit">Proceed to checkout</button>
@@ -110,7 +147,6 @@
 
           <div id="rates-msg" data-testid="checkout-error"></div>
           <div id="order-total-msg" data-testid="order-total-message" style="margin-top:16px;"></div>
-          <div id="gift-message-display" data-testid="gift-message-display" style="margin-top:16px;"></div>
 
           <div id="rates-section" hidden style="margin-top:28px;">
             <h2 class="serif" style="font-size:22px; margin:0 0 16px;">Shipping method</h2>
@@ -139,6 +175,7 @@
         <aside class="summary">
           <h2>Order summary</h2>
           <div id="summary-lines"></div>
+          <div id="gift-message-display" data-testid="gift-message-display" class="gift-message-display-box" style="display: none;"></div>
           <div class="totals" id="summary-totals"></div>
           <div data-testid="checkout-shipping-progress" id="checkout-shipping-progress" class="checkout-shipping-progress" style="margin-top: 16px;">
             <span data-testid="checkout-shipping-text" id="checkout-shipping-text"></span>

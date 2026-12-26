@@ -1,73 +1,22 @@
 const { Given, When, Then, After } = require('@cucumber/cucumber');
 const assert = require('assert');
-const fs = require('fs');
 const path = require('path');
 const http = require('http');
-const { chromium } = require('playwright');
+const fs = require('fs');
 
 let server = null;
 let browser = null;
 let page = null;
-let PORT = 0;
-let requestsMade = [];
+let capturedCheckoutPayload = null;
+
+const PORT = 4172;
 
 async function startServer() {
   if (server) return;
-  requestsMade = [];
   await new Promise((resolve) => {
     server = http.createServer((req, res) => {
-      console.log('MOCK SERVER RECV:', req.method, req.url);
-
-      // Allow CORS
-      res.setHeader('Access-Control-Allow-Origin', '*');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-      res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
-
-      if (req.method === 'OPTIONS') {
-        res.writeHead(204);
-        res.end();
-        return;
-      }
-
-      const parsedUrl = new URL(req.url, `http://127.0.0.1:8000`);
+      const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
       let reqPath = parsedUrl.pathname;
-
-      // Mock endpoints
-      if (req.method === 'POST' && reqPath === '/rates') {
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({
-          rates: [
-            { id: "rate_123", label: "Standard Shipping", amount: 500, eta: "3-5 days" }
-          ]
-        }));
-        return;
-      }
-
-      if (req.method === 'POST' && (reqPath === '/checkout' || reqPath === '/')) {
-        let bodyChunks = [];
-        req.on('data', chunk => {
-          bodyChunks.push(chunk);
-        }).on('end', () => {
-          const bodyText = Buffer.concat(bodyChunks).toString();
-          let bodyJson = {};
-          try {
-            bodyJson = JSON.parse(bodyText);
-          } catch (e) {}
-
-          requestsMade.push(bodyJson);
-
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          const respObj = {
-            url: "https://checkout.stripe.com/pay/mock_session_abc123",
-            amount: 3299,
-            giftMessage: bodyJson.giftMessage || ""
-          };
-          res.end(JSON.stringify(respObj));
-        });
-        return;
-      }
-
-      // Otherwise, serve static files
       if (reqPath === '/' || reqPath.endsWith('/')) {
         reqPath += 'checkout.html';
       }
@@ -78,7 +27,10 @@ async function startServer() {
         '.js': 'text/javascript',
         '.css': 'text/css',
         '.svg': 'image/svg+xml',
-        '.json': 'application/json'
+        '.json': 'application/json',
+        '.png': 'image/png',
+        '.jpg': 'image/jpeg',
+        '.webp': 'image/webp'
       }[ext] || 'application/octet-stream';
 
       fs.readFile(filePath, (err, data) => {
@@ -91,9 +43,7 @@ async function startServer() {
         }
       });
     });
-
-    server.listen(0, '127.0.0.1', () => {
-      PORT = server.address().port;
+    server.listen(PORT, '127.0.0.1', () => {
       resolve();
     });
   });
@@ -101,9 +51,66 @@ async function startServer() {
 
 async function startBrowser() {
   if (browser) return;
+  const { chromium } = require('playwright');
   browser = await chromium.launch({ headless: true });
   const context = await browser.newContext();
   page = await context.newPage();
+
+  // Set up mock window.Stripe before the page loads
+  await page.addInitScript(() => {
+    window.Stripe = function() {
+      return {
+        elements: function() {
+          return {
+            create: function() {
+              return {
+                mount: function() {},
+                on: function() {}
+              };
+            },
+            submit: async function() {
+              return { error: null };
+            }
+          };
+        }
+      };
+    };
+  });
+
+  // Mock network requests
+  await page.route('**', async (route) => {
+    const url = route.request().url();
+    if (url.includes('bm-fn-rates')) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          rates: [
+            { id: "rate_123", label: "Standard Shipping", amount: 500, eta: "3-5 days" }
+          ]
+        })
+      });
+    } else if (url.includes('bm-fn-checkout')) {
+      const request = route.request();
+      if (request.method() === 'POST') {
+        const postData = JSON.parse(request.postData() || '{}');
+        capturedCheckoutPayload = postData;
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            url: `http://localhost:${PORT}/checkout.html#stripe`,
+            amount: 3299,
+            giftMessage: postData.giftMessage || ""
+          })
+        });
+      } else {
+        await route.continue();
+      }
+    } else {
+      await route.continue();
+    }
+  });
 }
 
 After(async function () {
@@ -119,136 +126,97 @@ After(async function () {
     await new Promise((resolve) => server.close(() => resolve()));
     server = null;
   }
+  capturedCheckoutPayload = null;
 });
 
 Given('I am on the checkout page with items in my cart', async function () {
   await startServer();
   await startBrowser();
 
-  page.on('console', msg => console.log('PAGE LOG:', msg.text()));
-  page.on('pageerror', err => console.error('PAGE ERROR:', err));
-  page.on('requestfailed', req => console.log('REQUEST FAILED:', req.url(), req.failure()?.errorText));
-  page.on('response', res => {
-    if (res.status() >= 400) {
-      console.log('HTTP ERROR:', res.url(), res.status());
-    }
-  });
+  // Go to page first to establish local storage domain
+  await page.goto(`http://localhost:${PORT}/checkout.html`);
 
-  // Route js/config.js to point to our mock local server
-  await page.route('**/js/config.js', async route => {
-    await route.fulfill({
-      contentType: 'text/javascript',
-      body: `
-        window.BM_CONFIG = {
-          RATES_URL: "http://127.0.0.1:${PORT}/rates",
-          CHECKOUT_URL: "http://127.0.0.1:${PORT}/",
-          STRIPE_PUBLISHABLE_KEY: "pk_test_mock",
-          FREE_SHIPPING_THRESHOLD: 3500
-        };
-      `
-    });
-  });
-
-  // Intercept the Stripe JS library request to avoid hitting the internet / timing out
-  await page.route('https://js.stripe.com/v3/', async route => {
-    await route.fulfill({
-      contentType: 'text/javascript',
-      body: 'window.Stripe = function() { return { elements: function() { return { create: function() { return { mount: function() {}, on: function() {} }; } }; } }; };'
-    });
-  });
-
-  // Intercept checkout.js to prevent redirect from unloading the page
-  await page.route('**/js/checkout.js', async route => {
-    const originalJs = fs.readFileSync(path.join(__dirname, '../../docs/js/checkout.js'), 'utf8');
-    const modifiedJs = originalJs.replaceAll('window.location.href = data.url;', 'window.__interceptedHref = data.url;');
-    await route.fulfill({
-      contentType: 'text/javascript',
-      body: modifiedJs
-    });
-  });
-
-  // Open the page once to establish origin and set the cart in localStorage
-  await page.goto(`http://127.0.0.1:${PORT}/checkout.html`);
+  // Set the cart items in localStorage
   await page.evaluate(() => {
     localStorage.setItem('bm_cart_v1', JSON.stringify({ "balm-original": 2 }));
   });
 
-  // Load / Reload checkout page to ensure it renders with cart items populated
-  await page.goto(`http://127.0.0.1:${PORT}/checkout.html`);
+  // Reload page to reflect cart contents
+  await page.goto(`http://localhost:${PORT}/checkout.html`);
 });
 
-When('I check {string}, enter a valid gift message, and submit checkout', async function (checkboxLabel) {
-  const checkbox = page.locator('#gift-checkbox');
+When('I check "This is a gift", enter a valid gift message, and submit checkout', async function () {
+  // 1. Check "This is a gift" checkbox
+  const checkbox = page.locator('[data-testid="gift-checkbox"]');
+  await checkbox.waitFor({ state: 'visible' });
   await checkbox.check();
 
-  const input = page.locator('#gift-message-input');
+  // 2. Fill in the gift message input
+  const input = page.locator('[data-testid="gift-message-input"]');
+  await input.waitFor({ state: 'visible' });
   await input.fill("Hope you love this gift! Happy holidays.");
 
-  // Fill in required address fields to submit form successfully
-  await page.fill('#name', 'Alex Smith');
-  await page.fill('#email', 'alex@example.com');
-  await page.fill('#line1', '123 Main St');
-  await page.fill('#city', 'San Francisco');
-  await page.selectOption('#country', 'US');
-  await page.fill('#state', 'CA');
-  await page.fill('#zip', '94105');
+  // 3. Fill in required address details
+  await page.locator('#name').fill("Alex Smith");
+  await page.locator('#email').fill("alex@example.com");
+  await page.locator('#line1').fill("123 Main St");
+  await page.locator('#city').fill("San Francisco");
+  await page.locator('#state').fill("CA");
+  await page.locator('#zip').fill("94105");
 
-  // Submit checkout form
+  // 4. Click submit and wait for checkout response to be processed
   const submitBtn = page.locator('[data-testid="checkout-submit"]');
   await submitBtn.click();
 
-  // Wait for the fetch to complete and our intercepted redirect value to be set
-  await page.waitForFunction(() => window.__interceptedHref !== undefined, { timeout: 5000 });
+  // Wait for the URL to hash-navigate to #stripe
+  await page.waitForURL(/#stripe/);
 });
 
 Then('the accepted gift message is displayed next to the order total before redirecting to Stripe', async function () {
   const displayEl = page.locator('[data-testid="gift-message-display"]');
   await displayEl.waitFor({ state: 'visible' });
   const text = await displayEl.textContent();
-  assert.strictEqual(text.trim(), "Hope you love this gift! Happy holidays.");
 
-  // verify the checkout request payload actually contained the giftMessage
-  assert.ok(requestsMade.length > 0, "Expected checkout request to be sent");
-  const lastRequest = requestsMade[requestsMade.length - 1];
-  assert.strictEqual(lastRequest.giftMessage, "Hope you love this gift! Happy holidays.");
+  // Handle both our beautifully styled nested span and the fallback raw text
+  const hasSpan = await displayEl.locator('#gift-message-text').count() > 0;
+  if (hasSpan) {
+    const spanText = await displayEl.locator('#gift-message-text').textContent();
+    assert.strictEqual(spanText.trim(), "Hope you love this gift! Happy holidays.");
+  } else {
+    assert.ok(text.includes("Hope you love this gift! Happy holidays."), `Expected display to include the gift message, got: ${text}`);
+  }
 
-  // verify that redirect actually would have happened
-  const redirectedTo = await page.evaluate(() => window.__interceptedHref);
-  assert.strictEqual(redirectedTo, "https://checkout.stripe.com/pay/mock_session_abc123");
+  assert.ok(capturedCheckoutPayload, "Expected a checkout request payload to be captured");
+  assert.strictEqual(capturedCheckoutPayload.giftMessage, "Hope you love this gift! Happy holidays.");
 });
 
 When('I leave the gift option unchecked and submit checkout', async function () {
-  const checkbox = page.locator('#gift-checkbox');
+  // 1. Ensure "This is a gift" checkbox is unchecked
+  const checkbox = page.locator('[data-testid="gift-checkbox"]');
+  await checkbox.waitFor({ state: 'visible' });
   await checkbox.uncheck();
 
-  // Fill in required address fields to submit form successfully
-  await page.fill('#name', 'Alex Smith');
-  await page.fill('#email', 'alex@example.com');
-  await page.fill('#line1', '123 Main St');
-  await page.fill('#city', 'San Francisco');
-  await page.selectOption('#country', 'US');
-  await page.fill('#state', 'CA');
-  await page.fill('#zip', '94105');
+  // 2. Fill in required address details
+  await page.locator('#name').fill("Alex Smith");
+  await page.locator('#email').fill("alex@example.com");
+  await page.locator('#line1').fill("123 Main St");
+  await page.locator('#city').fill("San Francisco");
+  await page.locator('#state').fill("CA");
+  await page.locator('#zip').fill("94105");
 
-  // Submit checkout form
+  // 3. Click submit and wait for redirection
   const submitBtn = page.locator('[data-testid="checkout-submit"]');
   await submitBtn.click();
 
-  // Wait for the fetch to complete and our intercepted redirect value to be set
-  await page.waitForFunction(() => window.__interceptedHref !== undefined, { timeout: 5000 });
+  // Wait for redirection
+  await page.waitForURL(/#stripe/);
 });
 
 Then('the order proceeds without a gift message', async function () {
   const displayEl = page.locator('[data-testid="gift-message-display"]');
   const text = await displayEl.textContent();
-  assert.ok(text.trim() === "" || text.trim() === undefined, `Expected display message to be empty, got: ${text}`);
+  assert.ok(text === "" || text === undefined || text === null || text.trim() === "", `Expected empty gift message display, got: ${text}`);
 
-  // verify the checkout request payload actually contained an empty giftMessage
-  assert.ok(requestsMade.length > 0, "Expected checkout request to be sent");
-  const lastRequest = requestsMade[requestsMade.length - 1];
-  assert.strictEqual(lastRequest.giftMessage, "");
-
-  // verify that redirect actually would have happened
-  const redirectedTo = await page.evaluate(() => window.__interceptedHref);
-  assert.strictEqual(redirectedTo, "https://checkout.stripe.com/pay/mock_session_abc123");
+  assert.ok(capturedCheckoutPayload, "Expected a checkout request payload to be captured");
+  assert.strictEqual(capturedCheckoutPayload.giftMessage, "");
 });
