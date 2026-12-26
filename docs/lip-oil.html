@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lip Oil — Burner Mason</title>
+  <meta name="description" content="Dedicated landing page for the Lip Oil product with signature photography, product specifications, and instant cart integration." />
+  <script>
+    // Apply the saved theme before first paint to avoid a flash of the wrong mode.
+    (function () {
+      try {
+        var t = localStorage.getItem("bm_theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    /* Editorial Theme override for Lip Oil landing page */
+    :root {
+      --cream: #FCFAF6;
+      --cream-2: #F2E8DC;
+      --rose-beige: #E6D5C3;
+      --pastel-blush: #F5E6E2;
+      --pastel-peach: #DF7E64;
+      --pastel-peach-soft: #F9EBE6;
+      --pastel-sage: #7DA993;
+      --pastel-sage-soft: #E6EFEA;
+      --pastel-sage-deep: #3D6B56;
+      --ink: #2B2825;
+      --ink-soft: #6B6258;
+      --terracotta: #C86D51;
+      --rose-gold: #C86D51;
+      --rose-gold-deep: #A43F29;
+      --clay: #C86D51;
+      --clay-deep: #A43F29;
+      --line: #E8D8C8;
+      --ok: #3D6B56;
+      --ok-bg: #E6EFEA;
+      --surface: #FFFFFF;
+      --header-bg: rgba(252, 250, 246, 0.95);
+      --font-display: "EB Garamond", Georgia, "Times New Roman", serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --radius-card: 0px;
+      --radius-button: 0px;
+      --radius: 0px;
+    }
+
+    * {
+      border-radius: 0px !important;
+    }
+
+    .landing-container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    .product-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: stretch;
+    }
+    @media (max-width: 768px) {
+      .product-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+    .hero-image-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100%;
+      max-height: 600px;
+      object-fit: cover;
+    }
+    .product-details h1 {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      margin: 0 0 12px 0;
+    }
+    .price-tag {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      margin-bottom: 24px;
+    }
+    .benefits-box, .ingredients-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .benefits-box h3, .ingredients-box h3 {
+      font-family: var(--font-display);
+      margin-top: 0;
+      font-size: 1.25rem;
+    }
+    ul.benefit-list, ul.ingredient-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink-soft);
+    }
+    ul.benefit-list li, ul.ingredient-list li {
+      margin-bottom: 8px;
+    }
+    .btn-add {
+      display: block;
+      width: 100%;
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .btn-add:hover {
+      background: var(--rose-gold-deep);
+    }
+  </style>
+</head>
+<body class="bg-cream editorial-body font-modern-sans">
+  <div class="strip">Free shipping on orders over $35</div>
+
+  <header class="site-header" data-testid="navigation">
+    <div class="wrap editorial-container">
+      <a class="brand" href="index.html">Burner&nbsp;Mason</a>
+      <div class="header-search">
+        <input type="search" placeholder="Search..." data-testid="search-input" class="search-input" />
+      </div>
+      <nav class="nav">
+        <a href="index.html#glow-sets">Glow Sets</a>
+        <a href="index.html#lips">Lips</a>
+        <a href="index.html#hands">Hands</a>
+        <a href="about.html">About</a>
+        <a href="saved.html" class="saved-link" data-testid="header-saved-link">Saved <span class="cart-count" id="saved-count">0</span></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" data-testid="theme-toggle"></button>
+        <button class="cart-btn" id="open-cart">Cart <span class="cart-count" id="cart-count" data-testid="header-cart-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="landing-container">
+    <section data-screen-id="lip-oil" data-od-id="lip-oil-screen">
+      <div class="product-hero-grid">
+        <div class="hero-image-wrap" data-od-id="hero-image-wrap">
+          <img src="assets/lip-oil-hero-window.png" alt="Burner Mason Blue Bottle Lip Oil on Soft Window-Light Background" data-testid="hero-image" />
+        </div>
+        <div class="product-details">
+          <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft); margin-bottom: 8px;">Small-Batch Lip Care</div>
+          <h1>Lip Oil</h1>
+          <div class="price-tag" data-testid="product-price">$12</div>
+          <p style="color: var(--ink-soft); margin-bottom: 24px;">
+            A super lightweight oil with that glassy, high-shine finish, without the sticky glue feel. Mixed and poured by hand in small batches in Washington.
+          </p>
+
+          <div class="benefits-box" data-testid="product-benefits" data-od-id="product-benefits-box">
+            <h3>Formula Benefits</h3>
+            <ul class="benefit-list">
+              <li><strong>Non-sticky high shine:</strong> Ultra-glossy finish that stays comfortable and light on the lips all day.</li>
+              <li><strong>Treats your lips:</strong> Naturally plumps and locks in moisture. Wear it solo or over your favorite balm.</li>
+            </ul>
+          </div>
+
+          <div class="ingredients-box" data-testid="product-ingredients" data-od-id="product-ingredients-box">
+            <h3>Natural Ingredients</h3>
+            <ul class="ingredient-list">
+              <li><strong>Rosehip oil:</strong> Naturally plumps for a juicy finish.</li>
+              <li><strong>Jojoba oil:</strong> Nourishing and light.</li>
+              <li><strong>Vitamin E:</strong> Helps lock in moisture.</li>
+            </ul>
+          </div>
+
+          <button class="btn-add" data-testid="add-to-bag" data-add="lip-oil" data-od-id="add-to-bag-btn">Add to Bag — $12</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap editorial-container">
+      <span>© Burner Mason Inc.</span>
+      <span class="footer-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+      <span>Made with 🌲🌲🌲 in Cascadia</span>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Shopping cart">
+    <header>
+      <h2>Your cart</h2>
+      <button class="x" id="close-cart" aria-label="Close cart">&times;</button>
+    </header>
+    <div class="items" id="cart-items"></div>
+    <footer id="cart-footer"></footer>
+  </aside>
+
+  <script src="js/config.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/saved.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>
