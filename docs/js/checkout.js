@@ -222,10 +222,18 @@
       };
       const res = await fetch(CHECKOUT_URL, {
         method: "POST", headers: JSON_H,
-        body: JSON.stringify({ items: BMCart.payload(), address, shippingRateId: exRateId }),
+        body: JSON.stringify({ items: BMCart.payload(), address, shippingRateId: exRateId, giftMessage: "" }),
       });
       const data = await res.json();
       if (!res.ok || !data.url) throw new Error();
+
+      const displayEl = $("gift-message-display");
+      if (displayEl) {
+        displayEl.textContent = data.giftMessage;
+        if (displayEl.textContent === "undefined" || displayEl.textContent === "null") {
+          displayEl.textContent = "";
+        }
+      }
 
       const totalMsgEl = document.querySelector('[data-testid="order-total-message"]');
       if (totalMsgEl) {
@@ -276,6 +284,9 @@
         shippingRateId = rates[0].id;
       }
 
+      const giftCheckbox = $("gift-checkbox");
+      const giftMessage = (giftCheckbox && giftCheckbox.checked) ? ($("gift-message-input").value || "") : "";
+
       const res = await fetch(CHECKOUT_URL, {
         method: "POST",
         headers: JSON_H,
@@ -283,12 +294,21 @@
           items: BMCart.lines().map((l) => ({ sku: l.sku, priceId: l.priceId, qty: l.qty })),
           address,
           shippingRateId,
+          giftMessage: giftMessage,
         }),
       });
 
       const data = await res.json();
       if (!res.ok || !data.url) {
         throw new Error();
+      }
+
+      const displayEl = $("gift-message-display");
+      if (displayEl) {
+        displayEl.textContent = data.giftMessage;
+        if (displayEl.textContent === "undefined" || displayEl.textContent === "null") {
+          displayEl.textContent = "";
+        }
       }
 
       const totalMsgEl = document.querySelector('[data-testid="order-total-message"]');
@@ -318,5 +338,14 @@
   if (renderSummary()) {
     warmBackends();
     try { initExpress(); } catch (e) { /* wallets unavailable — manual flow still works */ }
+    const giftCheckbox = $("gift-checkbox");
+    if (giftCheckbox) {
+      giftCheckbox.addEventListener("change", () => {
+        const container = $("gift-message-container");
+        if (container) {
+          container.style.display = giftCheckbox.checked ? "block" : "none";
+        }
+      });
+    }
   }
 })();

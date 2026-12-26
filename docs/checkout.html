@@ -96,11 +96,21 @@
               </div>
             </div>
 
+            <div class="field" style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+              <input type="checkbox" id="gift-checkbox" data-testid="gift-checkbox" style="width: auto; margin: 0;" />
+              <label for="gift-checkbox" style="margin: 0; font-size: 14px; cursor: pointer; display: inline;">This is a gift</label>
+            </div>
+            <div class="field" id="gift-message-container" style="display: none; margin-bottom: 16px;">
+              <label for="gift-message-input">Gift message</label>
+              <input id="gift-message-input" data-testid="gift-message-input" maxlength="200" placeholder="Enter your gift message..." />
+            </div>
+
             <button type="submit" class="btn" id="rates-btn" data-testid="checkout-submit">Proceed to checkout</button>
           </form>
 
           <div id="rates-msg" data-testid="checkout-error"></div>
           <div id="order-total-msg" data-testid="order-total-message" style="margin-top:16px;"></div>
+          <div id="gift-message-display" data-testid="gift-message-display" style="margin-top:16px;"></div>
 
           <div id="rates-section" hidden style="margin-top:28px;">
             <h2 class="serif" style="font-size:22px; margin:0 0 16px;">Shipping method</h2>
