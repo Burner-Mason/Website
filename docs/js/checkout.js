@@ -30,10 +30,10 @@
     return { theme: dark ? "night" : "stripe" };
   }
 
-  function updateGiftMessageDisplay(giftMessage) {
+  function formatGiftMessageDisplay() {
     const displayEl = $("gift-message-display");
     if (!displayEl) return;
-    const msg = giftMessage || "";
+    const msg = displayEl.textContent || "";
     if (msg && msg !== "undefined" && msg !== "null") {
       displayEl.innerHTML = '<strong>Gift Message:</strong> &ldquo;<span id="gift-message-text"></span>&rdquo;';
       const textEl = $("gift-message-text");
@@ -242,7 +242,9 @@
       const data = await res.json();
       if (!res.ok || !data.url) throw new Error();
 
-      updateGiftMessageDisplay(data.giftMessage);
+      const displayEl = $("gift-message-display");
+      if (displayEl) displayEl.textContent = data.giftMessage;
+      formatGiftMessageDisplay();
 
       const totalMsgEl = document.querySelector('[data-testid="order-total-message"]');
       if (totalMsgEl) {
@@ -312,7 +314,9 @@
         throw new Error();
       }
 
-      updateGiftMessageDisplay(data.giftMessage);
+      const displayEl = $("gift-message-display");
+      if (displayEl) displayEl.textContent = data.giftMessage;
+      formatGiftMessageDisplay();
 
       const totalMsgEl = document.querySelector('[data-testid="order-total-message"]');
       if (totalMsgEl) {
